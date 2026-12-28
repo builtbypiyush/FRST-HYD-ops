@@ -1,0 +1,2669 @@
+{
+ "asOf": "2026-12-27",
+ "clubhouses": {
+  "CH01": {
+   "promise": {
+    "n": 4305,
+    "on30": 0.8787,
+    "onEta": 0.902,
+    "p50": 22.5,
+    "p90": 31.0,
+    "parts": {
+     "pick": 6.0,
+     "qc": 1.5,
+     "wait": 4.8,
+     "ride": 8.5,
+     "door": 2.2
+    },
+    "byHour": [
+     {
+      "h": 6,
+      "n": 139,
+      "on30": 1.0,
+      "wait": 3.5
+     },
+     {
+      "h": 7,
+      "n": 208,
+      "on30": 0.9423,
+      "wait": 4.5
+     },
+     {
+      "h": 8,
+      "n": 271,
+      "on30": 0.8672,
+      "wait": 4.5
+     },
+     {
+      "h": 9,
+      "n": 286,
+      "on30": 0.8427,
+      "wait": 4.0
+     },
+     {
+      "h": 10,
+      "n": 240,
+      "on30": 0.9458,
+      "wait": 3.8
+     },
+     {
+      "h": 11,
+      "n": 234,
+      "on30": 0.9274,
+      "wait": 4.5
+     },
+     {
+      "h": 12,
+      "n": 150,
+      "on30": 0.9733,
+      "wait": 3.0
+     },
+     {
+      "h": 13,
+      "n": 159,
+      "on30": 0.9371,
+      "wait": 4.1
+     },
+     {
+      "h": 14,
+      "n": 113,
+      "on30": 1.0,
+      "wait": 3.3
+     },
+     {
+      "h": 15,
+      "n": 150,
+      "on30": 0.9267,
+      "wait": 4.0
+     },
+     {
+      "h": 16,
+      "n": 228,
+      "on30": 0.8947,
+      "wait": 5.0
+     },
+     {
+      "h": 17,
+      "n": 255,
+      "on30": 0.9373,
+      "wait": 3.4
+     },
+     {
+      "h": 18,
+      "n": 403,
+      "on30": 0.8511,
+      "wait": 4.5
+     },
+     {
+      "h": 19,
+      "n": 493,
+      "on30": 0.7383,
+      "wait": 6.9
+     },
+     {
+      "h": 20,
+      "n": 460,
+      "on30": 0.7652,
+      "wait": 6.7
+     },
+     {
+      "h": 21,
+      "n": 253,
+      "on30": 0.8814,
+      "wait": 5.5
+     },
+     {
+      "h": 22,
+      "n": 156,
+      "on30": 0.9744,
+      "wait": 3.8
+     },
+     {
+      "h": 23,
+      "n": 106,
+      "on30": 0.9717,
+      "wait": 3.9
+     }
+    ],
+    "short": [
+     {
+      "h": 19,
+      "days": 3,
+      "need": 24.1,
+      "logged": 19.7,
+      "gap": 5
+     },
+     {
+      "h": 20,
+      "days": 4,
+      "need": 21.2,
+      "logged": 20.0,
+      "gap": 2
+     }
+    ]
+   },
+   "rain": [
+    {
+     "date": "2026-12-22",
+     "h": 18,
+     "n": 46,
+     "on30": 0.7391,
+     "wait": 5.4
+    },
+    {
+     "date": "2026-12-22",
+     "h": 19,
+     "n": 70,
+     "on30": 0.4571,
+     "wait": 10.8
+    },
+    {
+     "date": "2026-12-22",
+     "h": 20,
+     "n": 68,
+     "on30": 0.5,
+     "wait": 9.4
+    }
+   ],
+   "riders": [
+    {
+     "partner": "P1",
+     "requested": 1057,
+     "logged": 993,
+     "noShow": 0.0605,
+     "peakNoShow": 0.0743,
+     "slotsShort": 44,
+     "penalty": 15300,
+     "orders": 2688,
+     "waitMed": 4.1,
+     "costPerOrder": 51.7
+    },
+    {
+     "partner": "P2",
+     "requested": 628,
+     "logged": 528,
+     "noShow": 0.1592,
+     "peakNoShow": 0.4153,
+     "slotsShort": 42,
+     "penalty": 30000,
+     "orders": 1617,
+     "waitMed": 4.0,
+     "costPerOrder": 45.7
+    }
+   ],
+   "inventory": {
+    "availability": 0.9941,
+    "lostSales": 46647,
+    "wastage": 220017,
+    "byCause": {
+     "qc": 19429,
+     "expiry": 192894,
+     "damage": 5481,
+     "quality": 2213
+    },
+    "byCat": {
+     "Bakery": 30568,
+     "Dairy": 56514,
+     "Eggs": 10548,
+     "Fruits": 68521,
+     "Home & personal": 848,
+     "Leafy greens": 12655,
+     "Snacks & drinks": 908,
+     "Staples": 2904,
+     "Vegetables": 36552
+    },
+    "writeOffPct": 0.0762,
+    "overOrder": [
+     {
+      "sku": "K193",
+      "days": 5,
+      "sent": 8.3,
+      "sold": 5.7,
+      "woRs": 1788
+     }
+    ],
+    "accuracy": 0.9872,
+    "shrink": 1463
+   },
+   "quality": {
+    "coldBreach": 0.0187,
+    "refundsPer100": 0.6504,
+    "qcReject": 0.021
+   },
+   "pickfloor": {
+    "linesPerHour": 65.1,
+    "ordersRight": 0.9875,
+    "shiftFill": 0.9292,
+    "overtime": 7.9,
+    "subsPer100": 3.1359
+   },
+   "mornings": {
+    "history": {
+     "drops": 798,
+     "onTime": 0.9737,
+     "causes": {
+      "rider late": 14,
+      "stock not at ClubHouse": 20,
+      "address or gate": 5
+     }
+    },
+    "plan": {
+     "4-6": {
+      "drops": 115,
+      "routes": 5,
+      "routeMin": 52.1,
+      "riders": 5,
+      "overlap": 0,
+      "fits": true,
+      "costPerDrop": 19.6
+     },
+     "5-7": {
+      "drops": 115,
+      "routes": 5,
+      "routeMin": 62.2,
+      "riders": 5,
+      "overlap": 5,
+      "fits": true,
+      "costPerDrop": 19.6
+     },
+     "6-8": {
+      "drops": 115,
+      "routes": 5,
+      "routeMin": 81.0,
+      "riders": 5,
+      "overlap": 5,
+      "fits": true,
+      "costPerDrop": 19.6
+     }
+    }
+   },
+   "health": {
+    "score": 81.3,
+    "band": "green",
+    "comps": {
+     "promise": 0.5247,
+     "availability": 1.0,
+     "wastage": 0.8843,
+     "quality": 0.9398,
+     "picking": 0.9167
+    }
+   }
+  },
+  "CH02": {
+   "promise": {
+    "n": 4032,
+    "on30": 0.8854,
+    "onEta": 0.8874,
+    "p50": 21.9,
+    "p90": 30.6,
+    "parts": {
+     "pick": 6.1,
+     "qc": 1.5,
+     "wait": 4.6,
+     "ride": 8.2,
+     "door": 2.2
+    },
+    "byHour": [
+     {
+      "h": 6,
+      "n": 137,
+      "on30": 0.9562,
+      "wait": 4.3
+     },
+     {
+      "h": 7,
+      "n": 196,
+      "on30": 0.9082,
+      "wait": 5.2
+     },
+     {
+      "h": 8,
+      "n": 242,
+      "on30": 0.8595,
+      "wait": 4.2
+     },
+     {
+      "h": 9,
+      "n": 223,
+      "on30": 0.9148,
+      "wait": 3.5
+     },
+     {
+      "h": 10,
+      "n": 243,
+      "on30": 0.8807,
+      "wait": 4.3
+     },
+     {
+      "h": 11,
+      "n": 240,
+      "on30": 0.9333,
+      "wait": 4.2
+     },
+     {
+      "h": 12,
+      "n": 172,
+      "on30": 0.9302,
+      "wait": 4.9
+     },
+     {
+      "h": 13,
+      "n": 134,
+      "on30": 0.903,
+      "wait": 4.7
+     },
+     {
+      "h": 14,
+      "n": 113,
+      "on30": 0.9115,
+      "wait": 5.0
+     },
+     {
+      "h": 15,
+      "n": 104,
+      "on30": 1.0,
+      "wait": 2.8
+     },
+     {
+      "h": 16,
+      "n": 181,
+      "on30": 0.9834,
+      "wait": 3.5
+     },
+     {
+      "h": 17,
+      "n": 269,
+      "on30": 0.8773,
+      "wait": 3.8
+     },
+     {
+      "h": 18,
+      "n": 408,
+      "on30": 0.8113,
+      "wait": 5.2
+     },
+     {
+      "h": 19,
+      "n": 430,
+      "on30": 0.8163,
+      "wait": 4.7
+     },
+     {
+      "h": 20,
+      "n": 432,
+      "on30": 0.831,
+      "wait": 5.4
+     },
+     {
+      "h": 21,
+      "n": 253,
+      "on30": 0.8656,
+      "wait": 5.1
+     },
+     {
+      "h": 22,
+      "n": 143,
+      "on30": 0.972,
+      "wait": 4.3
+     },
+     {
+      "h": 23,
+      "n": 112,
+      "on30": 0.9821,
+      "wait": 4.7
+     }
+    ],
+    "short": []
+   },
+   "rain": [
+    {
+     "date": "2026-12-22",
+     "h": 18,
+     "n": 52,
+     "on30": 0.5,
+     "wait": 7.5
+    },
+    {
+     "date": "2026-12-22",
+     "h": 19,
+     "n": 58,
+     "on30": 0.6207,
+     "wait": 6.9
+    },
+    {
+     "date": "2026-12-22",
+     "h": 20,
+     "n": 56,
+     "on30": 0.625,
+     "wait": 7.7
+    }
+   ],
+   "riders": [
+    {
+     "partner": "P1",
+     "requested": 984,
+     "logged": 927,
+     "noShow": 0.0579,
+     "peakNoShow": 0.0688,
+     "slotsShort": 37,
+     "penalty": 13200,
+     "orders": 2420,
+     "waitMed": 4.0,
+     "costPerOrder": 53.6
+    },
+    {
+     "partner": "P2",
+     "requested": 558,
+     "logged": 508,
+     "noShow": 0.0896,
+     "peakNoShow": 0.1018,
+     "slotsShort": 40,
+     "penalty": 15000,
+     "orders": 1612,
+     "waitMed": 4.0,
+     "costPerOrder": 44.1
+    }
+   ],
+   "inventory": {
+    "availability": 0.9954,
+    "lostSales": 40120,
+    "wastage": 266941,
+    "byCause": {
+     "qc": 20185,
+     "expiry": 239703,
+     "damage": 4972,
+     "quality": 2081
+    },
+    "byCat": {
+     "Bakery": 37363,
+     "Dairy": 46119,
+     "Eggs": 14574,
+     "Fruits": 71642,
+     "Home & personal": 1104,
+     "Leafy greens": 61218,
+     "Snacks & drinks": 1526,
+     "Staples": 2583,
+     "Vegetables": 30812
+    },
+    "writeOffPct": 0.0978,
+    "overOrder": [
+     {
+      "sku": "K107",
+      "days": 5,
+      "sent": 84.6,
+      "sold": 53.7,
+      "woRs": 9882
+     },
+     {
+      "sku": "K108",
+      "days": 6,
+      "sent": 61.9,
+      "sold": 36.4,
+      "woRs": 3944
+     },
+     {
+      "sku": "K109",
+      "days": 5,
+      "sent": 50.4,
+      "sold": 31.7,
+      "woRs": 2857
+     },
+     {
+      "sku": "K111",
+      "days": 6,
+      "sent": 37.3,
+      "sold": 23.1,
+      "woRs": 1728
+     },
+     {
+      "sku": "K112",
+      "days": 5,
+      "sent": 32.9,
+      "sold": 20.0,
+      "woRs": 1925
+     },
+     {
+      "sku": "K114",
+      "days": 6,
+      "sent": 27.3,
+      "sold": 17.0,
+      "woRs": 2102
+     },
+     {
+      "sku": "K115",
+      "days": 5,
+      "sent": 24.9,
+      "sold": 15.9,
+      "woRs": 2534
+     },
+     {
+      "sku": "K124",
+      "days": 5,
+      "sent": 16.1,
+      "sold": 8.3,
+      "woRs": 2099
+     },
+     {
+      "sku": "K125",
+      "days": 6,
+      "sent": 15.1,
+      "sold": 7.0,
+      "woRs": 1374
+     }
+    ],
+    "accuracy": 0.9817,
+    "shrink": 2288
+   },
+   "quality": {
+    "coldBreach": 0.0093,
+    "refundsPer100": 0.5952,
+    "qcReject": 0.0198
+   },
+   "pickfloor": {
+    "linesPerHour": 70.2,
+    "ordersRight": 0.9829,
+    "shiftFill": 0.902,
+    "overtime": 5.3,
+    "subsPer100": 3.5218
+   },
+   "mornings": {
+    "history": {
+     "drops": 794,
+     "onTime": 0.9736,
+     "causes": {
+      "rider late": 21,
+      "stock not at ClubHouse": 25,
+      "address or gate": 10
+     }
+    },
+    "plan": {
+     "4-6": {
+      "drops": 115,
+      "routes": 5,
+      "routeMin": 51.9,
+      "riders": 5,
+      "overlap": 0,
+      "fits": true,
+      "costPerDrop": 19.6
+     },
+     "5-7": {
+      "drops": 115,
+      "routes": 5,
+      "routeMin": 62.0,
+      "riders": 5,
+      "overlap": 5,
+      "fits": true,
+      "costPerDrop": 19.6
+     },
+     "6-8": {
+      "drops": 115,
+      "routes": 5,
+      "routeMin": 80.7,
+      "riders": 5,
+      "overlap": 5,
+      "fits": true,
+      "costPerDrop": 19.6
+     }
+    }
+   },
+   "health": {
+    "score": 77.6,
+    "band": "amber",
+    "comps": {
+     "promise": 0.5693,
+     "availability": 1.0,
+     "wastage": 0.73,
+     "quality": 0.9619,
+     "picking": 0.7633
+    }
+   }
+  },
+  "CH03": {
+   "promise": {
+    "n": 4075,
+    "on30": 0.8967,
+    "onEta": 0.9158,
+    "p50": 22.2,
+    "p90": 30.1,
+    "parts": {
+     "pick": 6.2,
+     "qc": 1.5,
+     "wait": 4.4,
+     "ride": 8.6,
+     "door": 2.2
+    },
+    "byHour": [
+     {
+      "h": 6,
+      "n": 135,
+      "on30": 0.9926,
+      "wait": 3.4
+     },
+     {
+      "h": 7,
+      "n": 191,
+      "on30": 0.9529,
+      "wait": 4.6
+     },
+     {
+      "h": 8,
+      "n": 234,
+      "on30": 0.9103,
+      "wait": 3.8
+     },
+     {
+      "h": 9,
+      "n": 268,
+      "on30": 0.8358,
+      "wait": 4.1
+     },
+     {
+      "h": 10,
+      "n": 243,
+      "on30": 0.8436,
+      "wait": 4.4
+     },
+     {
+      "h": 11,
+      "n": 205,
+      "on30": 0.9659,
+      "wait": 3.3
+     },
+     {
+      "h": 12,
+      "n": 144,
+      "on30": 0.9792,
+      "wait": 3.2
+     },
+     {
+      "h": 13,
+      "n": 153,
+      "on30": 0.9216,
+      "wait": 4.5
+     },
+     {
+      "h": 14,
+      "n": 121,
+      "on30": 0.9587,
+      "wait": 4.5
+     },
+     {
+      "h": 15,
+      "n": 137,
+      "on30": 0.9197,
+      "wait": 3.7
+     },
+     {
+      "h": 16,
+      "n": 206,
+      "on30": 0.9126,
+      "wait": 4.5
+     },
+     {
+      "h": 17,
+      "n": 269,
+      "on30": 0.881,
+      "wait": 4.0
+     },
+     {
+      "h": 18,
+      "n": 398,
+      "on30": 0.8166,
+      "wait": 4.9
+     },
+     {
+      "h": 19,
+      "n": 421,
+      "on30": 0.8741,
+      "wait": 4.2
+     },
+     {
+      "h": 20,
+      "n": 439,
+      "on30": 0.861,
+      "wait": 5.3
+     },
+     {
+      "h": 21,
+      "n": 264,
+      "on30": 0.8939,
+      "wait": 5.3
+     },
+     {
+      "h": 22,
+      "n": 138,
+      "on30": 0.9783,
+      "wait": 3.9
+     },
+     {
+      "h": 23,
+      "n": 109,
+      "on30": 0.9817,
+      "wait": 4.3
+     }
+    ],
+    "short": [
+     {
+      "h": 20,
+      "days": 3,
+      "need": 21.6,
+      "logged": 22.3,
+      "gap": 0
+     }
+    ]
+   },
+   "rain": [
+    {
+     "date": "2026-12-22",
+     "h": 18,
+     "n": 57,
+     "on30": 0.5614,
+     "wait": 8.1
+    },
+    {
+     "date": "2026-12-22",
+     "h": 19,
+     "n": 61,
+     "on30": 0.5574,
+     "wait": 7.0
+    },
+    {
+     "date": "2026-12-22",
+     "h": 20,
+     "n": 55,
+     "on30": 0.7273,
+     "wait": 6.3
+    }
+   ],
+   "riders": [
+    {
+     "partner": "P1",
+     "requested": 1007,
+     "logged": 944,
+     "noShow": 0.0626,
+     "peakNoShow": 0.0848,
+     "slotsShort": 38,
+     "penalty": 15000,
+     "orders": 2535,
+     "waitMed": 3.9,
+     "costPerOrder": 52.1
+    },
+    {
+     "partner": "P2",
+     "requested": 579,
+     "logged": 540,
+     "noShow": 0.0674,
+     "peakNoShow": 0.0625,
+     "slotsShort": 35,
+     "penalty": 11700,
+     "orders": 1540,
+     "waitMed": 3.7,
+     "costPerOrder": 49.1
+    }
+   ],
+   "inventory": {
+    "availability": 0.9962,
+    "lostSales": 30737,
+    "wastage": 278873,
+    "byCause": {
+     "qc": 19159,
+     "expiry": 250942,
+     "damage": 7132,
+     "quality": 1639
+    },
+    "byCat": {
+     "Bakery": 40407,
+     "Dairy": 75344,
+     "Eggs": 13595,
+     "Fruits": 86581,
+     "Home & personal": 1416,
+     "Leafy greens": 14743,
+     "Snacks & drinks": 1466,
+     "Staples": 3390,
+     "Vegetables": 41931
+    },
+    "writeOffPct": 0.1001,
+    "overOrder": [
+     {
+      "sku": "K043",
+      "days": 6,
+      "sent": 8.4,
+      "sold": 5.4,
+      "woRs": 2994
+     }
+    ],
+    "accuracy": 0.9849,
+    "shrink": 1986
+   },
+   "quality": {
+    "coldBreach": 0.0114,
+    "refundsPer100": 0.4172,
+    "qcReject": 0.0186
+   },
+   "pickfloor": {
+    "linesPerHour": 68.7,
+    "ordersRight": 0.9811,
+    "shiftFill": 0.9135,
+    "overtime": 6.2,
+    "subsPer100": 3.2638
+   },
+   "mornings": {
+    "history": {
+     "drops": 789,
+     "onTime": 0.9734,
+     "causes": {
+      "stock not at ClubHouse": 25,
+      "address or gate": 11,
+      "rider late": 25
+     }
+    },
+    "plan": {
+     "4-6": {
+      "drops": 115,
+      "routes": 5,
+      "routeMin": 52.1,
+      "riders": 5,
+      "overlap": 0,
+      "fits": true,
+      "costPerDrop": 19.6
+     },
+     "5-7": {
+      "drops": 115,
+      "routes": 5,
+      "routeMin": 62.2,
+      "riders": 5,
+      "overlap": 5,
+      "fits": true,
+      "costPerDrop": 19.6
+     },
+     "6-8": {
+      "drops": 115,
+      "routes": 5,
+      "routeMin": 81.0,
+      "riders": 5,
+      "overlap": 5,
+      "fits": true,
+      "costPerDrop": 19.6
+     }
+    }
+   },
+   "health": {
+    "score": 79.2,
+    "band": "amber",
+    "comps": {
+     "promise": 0.6447,
+     "availability": 1.0,
+     "wastage": 0.7136,
+     "quality": 1.0,
+     "picking": 0.7033
+    }
+   }
+  },
+  "CH04": {
+   "promise": {
+    "n": 2704,
+    "on30": 0.9201,
+    "onEta": 0.9353,
+    "p50": 22.1,
+    "p90": 29.3,
+    "parts": {
+     "pick": 6.0,
+     "qc": 1.5,
+     "wait": 4.2,
+     "ride": 8.5,
+     "door": 2.2
+    },
+    "byHour": [
+     {
+      "h": 6,
+      "n": 83,
+      "on30": 1.0,
+      "wait": 2.9
+     },
+     {
+      "h": 7,
+      "n": 106,
+      "on30": 0.9717,
+      "wait": 3.7
+     },
+     {
+      "h": 8,
+      "n": 163,
+      "on30": 0.9141,
+      "wait": 4.1
+     },
+     {
+      "h": 9,
+      "n": 161,
+      "on30": 0.9317,
+      "wait": 3.3
+     },
+     {
+      "h": 10,
+      "n": 173,
+      "on30": 0.9306,
+      "wait": 4.6
+     },
+     {
+      "h": 11,
+      "n": 148,
+      "on30": 0.9459,
+      "wait": 4.1
+     },
+     {
+      "h": 12,
+      "n": 111,
+      "on30": 0.964,
+      "wait": 3.8
+     },
+     {
+      "h": 13,
+      "n": 85,
+      "on30": 0.9882,
+      "wait": 3.2
+     },
+     {
+      "h": 14,
+      "n": 82,
+      "on30": 0.9756,
+      "wait": 4.5
+     },
+     {
+      "h": 15,
+      "n": 113,
+      "on30": 0.9292,
+      "wait": 5.2
+     },
+     {
+      "h": 16,
+      "n": 130,
+      "on30": 0.9231,
+      "wait": 4.6
+     },
+     {
+      "h": 17,
+      "n": 191,
+      "on30": 0.9005,
+      "wait": 3.9
+     },
+     {
+      "h": 18,
+      "n": 277,
+      "on30": 0.8556,
+      "wait": 4.6
+     },
+     {
+      "h": 19,
+      "n": 271,
+      "on30": 0.893,
+      "wait": 4.3
+     },
+     {
+      "h": 20,
+      "n": 274,
+      "on30": 0.9088,
+      "wait": 4.2
+     },
+     {
+      "h": 21,
+      "n": 180,
+      "on30": 0.8611,
+      "wait": 5.3
+     },
+     {
+      "h": 22,
+      "n": 86,
+      "on30": 0.9535,
+      "wait": 3.6
+     },
+     {
+      "h": 23,
+      "n": 70,
+      "on30": 0.9857,
+      "wait": 3.4
+     }
+    ],
+    "short": []
+   },
+   "rain": [
+    {
+     "date": "2026-12-22",
+     "h": 18,
+     "n": 30,
+     "on30": 0.6667,
+     "wait": 6.2
+    },
+    {
+     "date": "2026-12-22",
+     "h": 19,
+     "n": 40,
+     "on30": 0.6,
+     "wait": 7.4
+    },
+    {
+     "date": "2026-12-22",
+     "h": 20,
+     "n": 27,
+     "on30": 0.8519,
+     "wait": 4.2
+    }
+   ],
+   "riders": [
+    {
+     "partner": "P1",
+     "requested": 697,
+     "logged": 662,
+     "noShow": 0.0502,
+     "peakNoShow": 0.0459,
+     "slotsShort": 31,
+     "penalty": 10500,
+     "orders": 1692,
+     "waitMed": 3.6,
+     "costPerOrder": 54.8
+    },
+    {
+     "partner": "P2",
+     "requested": 395,
+     "logged": 370,
+     "noShow": 0.0633,
+     "peakNoShow": 0.0862,
+     "slotsShort": 22,
+     "penalty": 7500,
+     "orders": 1012,
+     "waitMed": 3.7,
+     "costPerOrder": 51.2
+    }
+   ],
+   "inventory": {
+    "availability": 0.9944,
+    "lostSales": 35493,
+    "wastage": 180474,
+    "byCause": {
+     "qc": 9910,
+     "expiry": 162293,
+     "damage": 6328,
+     "quality": 1943
+    },
+    "byCat": {
+     "Bakery": 23960,
+     "Dairy": 47462,
+     "Eggs": 9392,
+     "Fruits": 51367,
+     "Home & personal": 1243,
+     "Leafy greens": 10562,
+     "Snacks & drinks": 1258,
+     "Staples": 3271,
+     "Vegetables": 31958
+    },
+    "writeOffPct": 0.0965,
+    "overOrder": [
+     {
+      "sku": "K123",
+      "days": 5,
+      "sent": 8.0,
+      "sold": 5.0,
+      "woRs": 451
+     }
+    ],
+    "accuracy": 0.967,
+    "shrink": 4236
+   },
+   "quality": {
+    "coldBreach": 0.0073,
+    "refundsPer100": 0.9246,
+    "qcReject": 0.0151
+   },
+   "pickfloor": {
+    "linesPerHour": 64.4,
+    "ordersRight": 0.9811,
+    "shiftFill": 0.8701,
+    "overtime": 6.9,
+    "subsPer100": 3.1065
+   },
+   "mornings": {
+    "history": {
+     "drops": 391,
+     "onTime": 0.9744,
+     "causes": {
+      "stock not at ClubHouse": 9,
+      "rider late": 11,
+      "address or gate": 2
+     }
+    },
+    "plan": {
+     "4-6": {
+      "drops": 57,
+      "routes": 3,
+      "routeMin": 44.7,
+      "riders": 3,
+      "overlap": 0,
+      "fits": true,
+      "costPerDrop": 23.7
+     },
+     "5-7": {
+      "drops": 57,
+      "routes": 3,
+      "routeMin": 53.3,
+      "riders": 3,
+      "overlap": 3,
+      "fits": true,
+      "costPerDrop": 23.7
+     },
+     "6-8": {
+      "drops": 57,
+      "routes": 3,
+      "routeMin": 69.3,
+      "riders": 3,
+      "overlap": 3,
+      "fits": true,
+      "costPerDrop": 23.7
+     }
+    }
+   },
+   "health": {
+    "score": 81.8,
+    "band": "green",
+    "comps": {
+     "promise": 0.8007,
+     "availability": 1.0,
+     "wastage": 0.7393,
+     "quality": 0.8302,
+     "picking": 0.7033
+    }
+   }
+  },
+  "CH05": {
+   "promise": {
+    "n": 2428,
+    "on30": 0.8904,
+    "onEta": 0.9114,
+    "p50": 22.1,
+    "p90": 30.5,
+    "parts": {
+     "pick": 5.9,
+     "qc": 1.4,
+     "wait": 4.5,
+     "ride": 8.5,
+     "door": 2.2
+    },
+    "byHour": [
+     {
+      "h": 6,
+      "n": 70,
+      "on30": 1.0,
+      "wait": 3.4
+     },
+     {
+      "h": 7,
+      "n": 113,
+      "on30": 0.9558,
+      "wait": 3.5
+     },
+     {
+      "h": 8,
+      "n": 146,
+      "on30": 0.9178,
+      "wait": 4.0
+     },
+     {
+      "h": 9,
+      "n": 151,
+      "on30": 0.9007,
+      "wait": 3.9
+     },
+     {
+      "h": 10,
+      "n": 141,
+      "on30": 0.9787,
+      "wait": 3.1
+     },
+     {
+      "h": 11,
+      "n": 128,
+      "on30": 0.9453,
+      "wait": 3.8
+     },
+     {
+      "h": 12,
+      "n": 95,
+      "on30": 0.9895,
+      "wait": 3.5
+     },
+     {
+      "h": 13,
+      "n": 79,
+      "on30": 0.9747,
+      "wait": 3.0
+     },
+     {
+      "h": 14,
+      "n": 64,
+      "on30": 0.9844,
+      "wait": 3.2
+     },
+     {
+      "h": 15,
+      "n": 83,
+      "on30": 0.9277,
+      "wait": 3.9
+     },
+     {
+      "h": 16,
+      "n": 115,
+      "on30": 0.8957,
+      "wait": 3.6
+     },
+     {
+      "h": 17,
+      "n": 158,
+      "on30": 0.8861,
+      "wait": 4.1
+     },
+     {
+      "h": 18,
+      "n": 229,
+      "on30": 0.8253,
+      "wait": 4.7
+     },
+     {
+      "h": 19,
+      "n": 276,
+      "on30": 0.7935,
+      "wait": 5.7
+     },
+     {
+      "h": 20,
+      "n": 275,
+      "on30": 0.7673,
+      "wait": 7.1
+     },
+     {
+      "h": 21,
+      "n": 172,
+      "on30": 0.8721,
+      "wait": 5.7
+     },
+     {
+      "h": 22,
+      "n": 70,
+      "on30": 0.9857,
+      "wait": 2.6
+     },
+     {
+      "h": 23,
+      "n": 63,
+      "on30": 1.0,
+      "wait": 3.8
+     }
+    ],
+    "short": [
+     {
+      "h": 20,
+      "days": 4,
+      "need": 12.7,
+      "logged": 11.8,
+      "gap": 1
+     }
+    ]
+   },
+   "rain": [
+    {
+     "date": "2026-12-22",
+     "h": 18,
+     "n": 22,
+     "on30": 0.4545,
+     "wait": 7.7
+    },
+    {
+     "date": "2026-12-22",
+     "h": 19,
+     "n": 36,
+     "on30": 0.3056,
+     "wait": 8.1
+    },
+    {
+     "date": "2026-12-22",
+     "h": 20,
+     "n": 35,
+     "on30": 0.4,
+     "wait": 11.5
+    }
+   ],
+   "riders": [
+    {
+     "partner": "P1",
+     "requested": 644,
+     "logged": 614,
+     "noShow": 0.0466,
+     "peakNoShow": 0.0511,
+     "slotsShort": 26,
+     "penalty": 9000,
+     "orders": 1495,
+     "waitMed": 3.7,
+     "costPerOrder": 57.5
+    },
+    {
+     "partner": "P2",
+     "requested": 365,
+     "logged": 309,
+     "noShow": 0.1534,
+     "peakNoShow": 0.3832,
+     "slotsShort": 32,
+     "penalty": 16800,
+     "orders": 933,
+     "waitMed": 3.6,
+     "costPerOrder": 46.4
+    }
+   ],
+   "inventory": {
+    "availability": 0.9964,
+    "lostSales": 19817,
+    "wastage": 209437,
+    "byCause": {
+     "qc": 14333,
+     "expiry": 186291,
+     "damage": 6610,
+     "quality": 2203
+    },
+    "byCat": {
+     "Bakery": 31549,
+     "Dairy": 56444,
+     "Eggs": 12648,
+     "Fruits": 60294,
+     "Home & personal": 639,
+     "Leafy greens": 9460,
+     "Snacks & drinks": 2139,
+     "Staples": 2778,
+     "Vegetables": 33487
+    },
+    "writeOffPct": 0.1225,
+    "overOrder": [
+     {
+      "sku": "K031",
+      "days": 5,
+      "sent": 6.6,
+      "sold": 4.0,
+      "woRs": 609
+     },
+     {
+      "sku": "K179",
+      "days": 5,
+      "sent": 8.4,
+      "sold": 5.0,
+      "woRs": 1885
+     }
+    ],
+    "accuracy": 0.9832,
+    "shrink": 1162
+   },
+   "quality": {
+    "coldBreach": 0.0137,
+    "refundsPer100": 0.9885,
+    "qcReject": 0.0215
+   },
+   "pickfloor": {
+    "linesPerHour": 58.3,
+    "ordersRight": 0.9831,
+    "shiftFill": 0.9306,
+    "overtime": 5.3,
+    "subsPer100": 2.9654
+   },
+   "mornings": {
+    "history": {
+     "drops": 409,
+     "onTime": 0.9756,
+     "causes": {
+      "rider late": 13,
+      "stock not at ClubHouse": 9,
+      "address or gate": 3
+     }
+    },
+    "plan": {
+     "4-6": {
+      "drops": 57,
+      "routes": 3,
+      "routeMin": 44.1,
+      "riders": 3,
+      "overlap": 0,
+      "fits": true,
+      "costPerDrop": 23.7
+     },
+     "5-7": {
+      "drops": 57,
+      "routes": 3,
+      "routeMin": 52.6,
+      "riders": 3,
+      "overlap": 3,
+      "fits": true,
+      "costPerDrop": 23.7
+     },
+     "6-8": {
+      "drops": 57,
+      "routes": 3,
+      "routeMin": 68.5,
+      "riders": 3,
+      "overlap": 3,
+      "fits": true,
+      "costPerDrop": 23.7
+     }
+    }
+   },
+   "health": {
+    "score": 72.8,
+    "band": "amber",
+    "comps": {
+     "promise": 0.6027,
+     "availability": 1.0,
+     "wastage": 0.5536,
+     "quality": 0.8046,
+     "picking": 0.77
+    }
+   }
+  },
+  "CH06": {
+   "promise": {
+    "n": 2399,
+    "on30": 0.8249,
+    "onEta": 0.8474,
+    "p50": 23.8,
+    "p90": 33.1,
+    "parts": {
+     "pick": 6.5,
+     "qc": 1.5,
+     "wait": 5.5,
+     "ride": 8.9,
+     "door": 2.2
+    },
+    "byHour": [
+     {
+      "h": 6,
+      "n": 83,
+      "on30": 0.9398,
+      "wait": 5.0
+     },
+     {
+      "h": 7,
+      "n": 95,
+      "on30": 0.9474,
+      "wait": 3.8
+     },
+     {
+      "h": 8,
+      "n": 160,
+      "on30": 0.7562,
+      "wait": 5.7
+     },
+     {
+      "h": 9,
+      "n": 146,
+      "on30": 0.863,
+      "wait": 4.4
+     },
+     {
+      "h": 10,
+      "n": 144,
+      "on30": 0.9306,
+      "wait": 4.5
+     },
+     {
+      "h": 11,
+      "n": 131,
+      "on30": 0.9313,
+      "wait": 5.4
+     },
+     {
+      "h": 12,
+      "n": 91,
+      "on30": 0.9231,
+      "wait": 4.0
+     },
+     {
+      "h": 13,
+      "n": 71,
+      "on30": 0.9859,
+      "wait": 3.0
+     },
+     {
+      "h": 14,
+      "n": 73,
+      "on30": 0.8767,
+      "wait": 5.3
+     },
+     {
+      "h": 15,
+      "n": 79,
+      "on30": 0.9367,
+      "wait": 4.6
+     },
+     {
+      "h": 16,
+      "n": 137,
+      "on30": 0.8029,
+      "wait": 5.9
+     },
+     {
+      "h": 17,
+      "n": 161,
+      "on30": 0.7019,
+      "wait": 5.5
+     },
+     {
+      "h": 18,
+      "n": 238,
+      "on30": 0.7437,
+      "wait": 5.7
+     },
+     {
+      "h": 19,
+      "n": 278,
+      "on30": 0.6223,
+      "wait": 8.2
+     },
+     {
+      "h": 20,
+      "n": 231,
+      "on30": 0.8052,
+      "wait": 6.4
+     },
+     {
+      "h": 21,
+      "n": 133,
+      "on30": 0.9323,
+      "wait": 4.8
+     },
+     {
+      "h": 22,
+      "n": 77,
+      "on30": 0.9221,
+      "wait": 5.0
+     },
+     {
+      "h": 23,
+      "n": 71,
+      "on30": 0.8732,
+      "wait": 6.6
+     }
+    ],
+    "short": [
+     {
+      "h": 8,
+      "days": 3,
+      "need": 6.8,
+      "logged": 6.0,
+      "gap": 1
+     },
+     {
+      "h": 16,
+      "days": 3,
+      "need": 6.5,
+      "logged": 5.3,
+      "gap": 2
+     },
+     {
+      "h": 19,
+      "days": 6,
+      "need": 12.7,
+      "logged": 10.8,
+      "gap": 2
+     },
+     {
+      "h": 20,
+      "days": 3,
+      "need": 11.2,
+      "logged": 10.0,
+      "gap": 2
+     }
+    ]
+   },
+   "rain": [
+    {
+     "date": "2026-12-22",
+     "h": 18,
+     "n": 40,
+     "on30": 0.225,
+     "wait": 9.4
+    },
+    {
+     "date": "2026-12-22",
+     "h": 19,
+     "n": 39,
+     "on30": 0.1795,
+     "wait": 12.9
+    },
+    {
+     "date": "2026-12-22",
+     "h": 20,
+     "n": 30,
+     "on30": 0.4,
+     "wait": 9.7
+    }
+   ],
+   "riders": [
+    {
+     "partner": "P1",
+     "requested": 587,
+     "logged": 551,
+     "noShow": 0.0613,
+     "peakNoShow": 0.0683,
+     "slotsShort": 27,
+     "penalty": 10800,
+     "orders": 1466,
+     "waitMed": 4.8,
+     "costPerOrder": 52.6
+    },
+    {
+     "partner": "P2",
+     "requested": 302,
+     "logged": 235,
+     "noShow": 0.2219,
+     "peakNoShow": 0.5111,
+     "slotsShort": 35,
+     "penalty": 20100,
+     "orders": 933,
+     "waitMed": 4.5,
+     "costPerOrder": 35.3
+    }
+   ],
+   "inventory": {
+    "availability": 0.9796,
+    "lostSales": 89832,
+    "wastage": 96993,
+    "byCause": {
+     "qc": 10586,
+     "expiry": 78609,
+     "damage": 5905,
+     "quality": 1893
+    },
+    "byCat": {
+     "Bakery": 14280,
+     "Dairy": 22646,
+     "Eggs": 5008,
+     "Fruits": 27027,
+     "Home & personal": 1490,
+     "Leafy greens": 4815,
+     "Snacks & drinks": 1571,
+     "Staples": 3749,
+     "Vegetables": 16406
+    },
+    "writeOffPct": 0.0618,
+    "overOrder": [],
+    "accuracy": 0.9839,
+    "shrink": 1353
+   },
+   "quality": {
+    "coldBreach": 0.0251,
+    "refundsPer100": 0.917,
+    "qcReject": 0.0178
+   },
+   "pickfloor": {
+    "linesPerHour": 77.6,
+    "ordersRight": 0.9775,
+    "shiftFill": 0.8033,
+    "overtime": 8.7,
+    "subsPer100": 2.7928
+   },
+   "mornings": {
+    "history": {
+     "drops": 373,
+     "onTime": 0.9893,
+     "causes": {
+      "address or gate": 3,
+      "stock not at ClubHouse": 10,
+      "rider late": 7
+     }
+    },
+    "plan": {
+     "4-6": {
+      "drops": 54,
+      "routes": 3,
+      "routeMin": 43.1,
+      "riders": 3,
+      "overlap": 0,
+      "fits": true,
+      "costPerDrop": 25.0
+     },
+     "5-7": {
+      "drops": 54,
+      "routes": 3,
+      "routeMin": 51.3,
+      "riders": 3,
+      "overlap": 3,
+      "fits": true,
+      "costPerDrop": 25.0
+     },
+     "6-8": {
+      "drops": 54,
+      "routes": 3,
+      "routeMin": 66.6,
+      "riders": 3,
+      "overlap": 3,
+      "fits": true,
+      "costPerDrop": 25.0
+     }
+    }
+   },
+   "health": {
+    "score": 65.9,
+    "band": "amber",
+    "comps": {
+     "promise": 0.166,
+     "availability": 0.995,
+     "wastage": 0.9871,
+     "quality": 0.8332,
+     "picking": 0.5833
+    }
+   }
+  },
+  "CH07": {
+   "promise": {
+    "n": 1564,
+    "on30": 0.8651,
+    "onEta": 0.9015,
+    "p50": 22.5,
+    "p90": 31.3,
+    "parts": {
+     "pick": 5.9,
+     "qc": 1.5,
+     "wait": 4.6,
+     "ride": 9.1,
+     "door": 2.1
+    },
+    "byHour": [
+     {
+      "h": 6,
+      "n": 60,
+      "on30": 0.95,
+      "wait": 4.3
+     },
+     {
+      "h": 7,
+      "n": 53,
+      "on30": 1.0,
+      "wait": 3.6
+     },
+     {
+      "h": 8,
+      "n": 72,
+      "on30": 0.9583,
+      "wait": 2.9
+     },
+     {
+      "h": 9,
+      "n": 89,
+      "on30": 0.9213,
+      "wait": 3.5
+     },
+     {
+      "h": 10,
+      "n": 89,
+      "on30": 0.9775,
+      "wait": 3.7
+     },
+     {
+      "h": 11,
+      "n": 86,
+      "on30": 0.9651,
+      "wait": 3.5
+     },
+     {
+      "h": 12,
+      "n": 67,
+      "on30": 0.9701,
+      "wait": 3.7
+     },
+     {
+      "h": 13,
+      "n": 66,
+      "on30": 0.8788,
+      "wait": 6.4
+     },
+     {
+      "h": 14,
+      "n": 57,
+      "on30": 0.9298,
+      "wait": 5.1
+     },
+     {
+      "h": 15,
+      "n": 52,
+      "on30": 1.0,
+      "wait": 3.4
+     },
+     {
+      "h": 16,
+      "n": 96,
+      "on30": 0.8021,
+      "wait": 6.7
+     },
+     {
+      "h": 17,
+      "n": 119,
+      "on30": 0.8235,
+      "wait": 5.0
+     },
+     {
+      "h": 18,
+      "n": 164,
+      "on30": 0.7012,
+      "wait": 5.2
+     },
+     {
+      "h": 19,
+      "n": 165,
+      "on30": 0.7212,
+      "wait": 6.4
+     },
+     {
+      "h": 20,
+      "n": 159,
+      "on30": 0.805,
+      "wait": 4.5
+     },
+     {
+      "h": 21,
+      "n": 88,
+      "on30": 0.8864,
+      "wait": 3.9
+     },
+     {
+      "h": 22,
+      "n": 44,
+      "on30": 0.9773,
+      "wait": 2.7
+     },
+     {
+      "h": 23,
+      "n": 38,
+      "on30": 0.9474,
+      "wait": 4.2
+     }
+    ],
+    "short": [
+     {
+      "h": 13,
+      "days": 3,
+      "need": 3.1,
+      "logged": 2.7,
+      "gap": 1
+     },
+     {
+      "h": 16,
+      "days": 3,
+      "need": 5.2,
+      "logged": 3.7,
+      "gap": 2
+     },
+     {
+      "h": 19,
+      "days": 3,
+      "need": 10.4,
+      "logged": 9.0,
+      "gap": 2
+     }
+    ]
+   },
+   "rain": [
+    {
+     "date": "2026-12-22",
+     "h": 18,
+     "n": 26,
+     "on30": 0.2308,
+     "wait": 8.5
+    },
+    {
+     "date": "2026-12-22",
+     "h": 19,
+     "n": 20,
+     "on30": 0.75,
+     "wait": 5.9
+    },
+    {
+     "date": "2026-12-22",
+     "h": 20,
+     "n": 21,
+     "on30": 0.619,
+     "wait": 5.3
+    }
+   ],
+   "riders": [
+    {
+     "partner": "P1",
+     "requested": 428,
+     "logged": 405,
+     "noShow": 0.0537,
+     "peakNoShow": 0.0354,
+     "slotsShort": 23,
+     "penalty": 6900,
+     "orders": 970,
+     "waitMed": 3.9,
+     "costPerOrder": 58.5
+    },
+    {
+     "partner": "P2",
+     "requested": 220,
+     "logged": 202,
+     "noShow": 0.0818,
+     "peakNoShow": 0.1029,
+     "slotsShort": 18,
+     "penalty": 5400,
+     "orders": 594,
+     "waitMed": 3.8,
+     "costPerOrder": 47.6
+    }
+   ],
+   "inventory": {
+    "availability": 0.9915,
+    "lostSales": 40141,
+    "wastage": 140275,
+    "byCause": {
+     "qc": 6708,
+     "expiry": 124420,
+     "damage": 7311,
+     "quality": 1837
+    },
+    "byCat": {
+     "Bakery": 17819,
+     "Dairy": 27760,
+     "Eggs": 6553,
+     "Fruits": 38782,
+     "Home & personal": 912,
+     "Leafy greens": 23542,
+     "Snacks & drinks": 1238,
+     "Staples": 4357,
+     "Vegetables": 19313
+    },
+    "writeOffPct": 0.1278,
+    "overOrder": [
+     {
+      "sku": "K063",
+      "days": 5,
+      "sent": 8.4,
+      "sold": 4.4,
+      "woRs": 1368
+     },
+     {
+      "sku": "K106",
+      "days": 5,
+      "sent": 55.9,
+      "sold": 34.3,
+      "woRs": 4104
+     },
+     {
+      "sku": "K109",
+      "days": 5,
+      "sent": 19.7,
+      "sold": 11.7,
+      "woRs": 1116
+     },
+     {
+      "sku": "K110",
+      "days": 6,
+      "sent": 16.1,
+      "sold": 7.9,
+      "woRs": 2134
+     },
+     {
+      "sku": "K112",
+      "days": 5,
+      "sent": 12.6,
+      "sold": 6.9,
+      "woRs": 927
+     },
+     {
+      "sku": "K118",
+      "days": 5,
+      "sent": 8.4,
+      "sold": 5.1,
+      "woRs": 1116
+     },
+     {
+      "sku": "K122",
+      "days": 5,
+      "sent": 6.7,
+      "sold": 3.3,
+      "woRs": 871
+     }
+    ],
+    "accuracy": 0.9813,
+    "shrink": 687
+   },
+   "quality": {
+    "coldBreach": 0.0153,
+    "refundsPer100": 1.1509,
+    "qcReject": 0.0165
+   },
+   "pickfloor": {
+    "linesPerHour": 56.8,
+    "ordersRight": 0.9834,
+    "shiftFill": 0.9565,
+    "overtime": 4.2,
+    "subsPer100": 3.5166
+   },
+   "mornings": {
+    "history": {
+     "drops": 322,
+     "onTime": 0.9814,
+     "causes": {
+      "address or gate": 3,
+      "stock not at ClubHouse": 7,
+      "rider late": 7
+     }
+    },
+    "plan": {
+     "4-6": {
+      "drops": 46,
+      "routes": 2,
+      "routeMin": 53.8,
+      "riders": 2,
+      "overlap": 0,
+      "fits": true,
+      "costPerDrop": 19.6
+     },
+     "5-7": {
+      "drops": 46,
+      "routes": 2,
+      "routeMin": 64.1,
+      "riders": 2,
+      "overlap": 2,
+      "fits": true,
+      "costPerDrop": 19.6
+     },
+     "6-8": {
+      "drops": 46,
+      "routes": 2,
+      "routeMin": 83.4,
+      "riders": 2,
+      "overlap": 2,
+      "fits": true,
+      "costPerDrop": 19.6
+     }
+    }
+   },
+   "health": {
+    "score": 66.1,
+    "band": "amber",
+    "comps": {
+     "promise": 0.434,
+     "availability": 1.0,
+     "wastage": 0.5157,
+     "quality": 0.7396,
+     "picking": 0.78
+    }
+   }
+  },
+  "CH08": {
+   "promise": {
+    "n": 1205,
+    "on30": 0.9104,
+    "onEta": 0.8963,
+    "p50": 20.8,
+    "p90": 29.5,
+    "parts": {
+     "pick": 5.8,
+     "qc": 1.5,
+     "wait": 4.9,
+     "ride": 7.2,
+     "door": 2.2
+    },
+    "byHour": [
+     {
+      "h": 6,
+      "n": 55,
+      "on30": 0.8,
+      "wait": 8.9
+     },
+     {
+      "h": 7,
+      "n": 48,
+      "on30": 0.9792,
+      "wait": 3.2
+     },
+     {
+      "h": 8,
+      "n": 70,
+      "on30": 0.9857,
+      "wait": 3.8
+     },
+     {
+      "h": 9,
+      "n": 73,
+      "on30": 0.9589,
+      "wait": 4.2
+     },
+     {
+      "h": 10,
+      "n": 65,
+      "on30": 0.9538,
+      "wait": 3.9
+     },
+     {
+      "h": 11,
+      "n": 57,
+      "on30": 0.9474,
+      "wait": 3.4
+     },
+     {
+      "h": 12,
+      "n": 42,
+      "on30": 0.9524,
+      "wait": 3.8
+     },
+     {
+      "h": 13,
+      "n": 39,
+      "on30": 1.0,
+      "wait": 4.0
+     },
+     {
+      "h": 14,
+      "n": 38,
+      "on30": 0.8158,
+      "wait": 6.4
+     },
+     {
+      "h": 15,
+      "n": 48,
+      "on30": 0.875,
+      "wait": 6.2
+     },
+     {
+      "h": 16,
+      "n": 55,
+      "on30": 0.9636,
+      "wait": 3.5
+     },
+     {
+      "h": 17,
+      "n": 79,
+      "on30": 0.8481,
+      "wait": 4.4
+     },
+     {
+      "h": 18,
+      "n": 130,
+      "on30": 0.7769,
+      "wait": 6.9
+     },
+     {
+      "h": 19,
+      "n": 126,
+      "on30": 0.9444,
+      "wait": 5.0
+     },
+     {
+      "h": 20,
+      "n": 121,
+      "on30": 0.8926,
+      "wait": 5.4
+     },
+     {
+      "h": 21,
+      "n": 79,
+      "on30": 0.9494,
+      "wait": 4.1
+     },
+     {
+      "h": 22,
+      "n": 54,
+      "on30": 0.9259,
+      "wait": 5.8
+     },
+     {
+      "h": 23,
+      "n": 26,
+      "on30": 1.0,
+      "wait": 3.2
+     }
+    ],
+    "short": [
+     {
+      "h": 6,
+      "days": 4,
+      "need": 1.7,
+      "logged": 1.8,
+      "gap": 0
+     }
+    ]
+   },
+   "rain": [
+    {
+     "date": "2026-12-22",
+     "h": 18,
+     "n": 17,
+     "on30": 0.5294,
+     "wait": 9.5
+    },
+    {
+     "date": "2026-12-22",
+     "h": 19,
+     "n": 15,
+     "on30": 0.9333,
+     "wait": 5.2
+    },
+    {
+     "date": "2026-12-22",
+     "h": 20,
+     "n": 16,
+     "on30": 0.625,
+     "wait": 6.8
+    }
+   ],
+   "riders": [
+    {
+     "partner": "P1",
+     "requested": 358,
+     "logged": 345,
+     "noShow": 0.0363,
+     "peakNoShow": 0.0323,
+     "slotsShort": 13,
+     "penalty": 3900,
+     "orders": 767,
+     "waitMed": 3.8,
+     "costPerOrder": 63.0
+    },
+    {
+     "partner": "P2",
+     "requested": 125,
+     "logged": 120,
+     "noShow": 0.04,
+     "peakNoShow": 0.0,
+     "slotsShort": 4,
+     "penalty": 1500,
+     "orders": 438,
+     "waitMed": 3.8,
+     "costPerOrder": 38.4
+    }
+   ],
+   "inventory": {
+    "availability": 0.9735,
+    "lostSales": 80353,
+    "wastage": 68761,
+    "byCause": {
+     "qc": 6563,
+     "expiry": 56712,
+     "damage": 3929,
+     "quality": 1557
+    },
+    "byCat": {
+     "Bakery": 12433,
+     "Dairy": 15118,
+     "Eggs": 1854,
+     "Fruits": 23885,
+     "Home & personal": 754,
+     "Leafy greens": 2991,
+     "Snacks & drinks": 883,
+     "Staples": 2113,
+     "Vegetables": 8730
+    },
+    "writeOffPct": 0.0861,
+    "overOrder": [],
+    "accuracy": 0.9793,
+    "shrink": 922
+   },
+   "quality": {
+    "coldBreach": 0.0187,
+    "refundsPer100": 1.2448,
+    "qcReject": 0.021
+   },
+   "pickfloor": {
+    "linesPerHour": 47.7,
+    "ordersRight": 0.9809,
+    "shiftFill": 0.9524,
+    "overtime": 5.0,
+    "subsPer100": 3.3195
+   },
+   "mornings": {
+    "history": {
+     "drops": 270,
+     "onTime": 0.9704,
+     "causes": {
+      "stock not at ClubHouse": 8,
+      "rider late": 5,
+      "address or gate": 2
+     }
+    },
+    "plan": {
+     "4-6": {
+      "drops": 39,
+      "routes": 2,
+      "routeMin": 44.3,
+      "riders": 2,
+      "overlap": 0,
+      "fits": true,
+      "costPerDrop": 23.1
+     },
+     "5-7": {
+      "drops": 39,
+      "routes": 2,
+      "routeMin": 52.9,
+      "riders": 2,
+      "overlap": 2,
+      "fits": true,
+      "costPerDrop": 23.1
+     },
+     "6-8": {
+      "drops": 39,
+      "routes": 2,
+      "routeMin": 69.0,
+      "riders": 2,
+      "overlap": 2,
+      "fits": true,
+      "costPerDrop": 23.1
+     }
+    }
+   },
+   "health": {
+    "score": 77.7,
+    "band": "amber",
+    "comps": {
+     "promise": 0.736,
+     "availability": 0.9188,
+     "wastage": 0.8136,
+     "quality": 0.7021,
+     "picking": 0.6967
+    }
+   }
+  }
+ },
+ "riders": [
+  {
+   "partner": "P1",
+   "requested": 5762,
+   "logged": 5441,
+   "noShow": 0.0557,
+   "peakNoShow": 0.0634,
+   "slotsShort": 239,
+   "penalty": 84600,
+   "orders": 14033,
+   "waitMed": 3.9,
+   "costPerOrder": 54.3
+  },
+  {
+   "partner": "P2",
+   "requested": 3172,
+   "logged": 2812,
+   "noShow": 0.1135,
+   "peakNoShow": 0.2194,
+   "slotsShort": 228,
+   "penalty": 108000,
+   "orders": 8679,
+   "waitMed": 3.9,
+   "costPerOrder": 45.4
+  }
+ ],
+ "suppliers": [
+  {
+   "sup": "S01",
+   "lots": 537,
+   "qty": 9065,
+   "rejected": 233,
+   "rate": 0.0257
+  },
+  {
+   "sup": "S02",
+   "lots": 595,
+   "qty": 9917,
+   "rejected": 199,
+   "rate": 0.0201
+  },
+  {
+   "sup": "S03",
+   "lots": 290,
+   "qty": 6276,
+   "rejected": 117,
+   "rate": 0.0186
+  },
+  {
+   "sup": "S04",
+   "lots": 589,
+   "qty": 7637,
+   "rejected": 152,
+   "rate": 0.0199
+  },
+  {
+   "sup": "S05",
+   "lots": 32,
+   "qty": 526,
+   "rejected": 0,
+   "rate": 0.0
+  },
+  {
+   "sup": "S06",
+   "lots": 895,
+   "qty": 13352,
+   "rejected": 261,
+   "rate": 0.0195
+  },
+  {
+   "sup": "S07",
+   "lots": 207,
+   "qty": 4713,
+   "rejected": 81,
+   "rate": 0.0172
+  },
+  {
+   "sup": "S08",
+   "lots": 17,
+   "qty": 357,
+   "rejected": 0,
+   "rate": 0.0
+  },
+  {
+   "sup": "S09",
+   "lots": 43,
+   "qty": 1357,
+   "rejected": 0,
+   "rate": 0.0
+  },
+  {
+   "sup": "S10",
+   "lots": 186,
+   "qty": 2851,
+   "rejected": 53,
+   "rate": 0.0186
+  },
+  {
+   "sup": "S11",
+   "lots": 36,
+   "qty": 859,
+   "rejected": 0,
+   "rate": 0.0
+  },
+  {
+   "sup": "S12",
+   "lots": 31,
+   "qty": 653,
+   "rejected": 0,
+   "rate": 0.0
+  },
+  {
+   "sup": "S13",
+   "lots": 430,
+   "qty": 4376,
+   "rejected": 88,
+   "rate": 0.0201
+  },
+  {
+   "sup": "S14",
+   "lots": 360,
+   "qty": 5109,
+   "rejected": 94,
+   "rate": 0.0184
+  }
+ ],
+ "flags": {
+  "lots": [
+   {
+    "key": "lot:S01:K131",
+    "sup": "S01",
+    "sku": "K131",
+    "chs": [
+     "CH01",
+     "CH03",
+     "CH05"
+    ],
+    "rejected": 69,
+    "qty": 115,
+    "rs": 5415
+   }
+  ],
+  "partners": [
+   {
+    "key": "3pl:P2:peak",
+    "partner": "P2",
+    "chs": [
+     "CH01",
+     "CH05",
+     "CH06"
+    ]
+   }
+  ],
+  "overOrder": [
+   {
+    "key": "over:Leafy greens",
+    "cat": "Leafy greens",
+    "chs": [
+     "CH02",
+     "CH07"
+    ],
+    "rs": 38713
+   }
+  ],
+  "rain": [
+   {
+    "key": "rain:2026-12-22",
+    "date": "2026-12-22",
+    "chs": [
+     {
+      "ch": "CH01",
+      "on30": 0.5435,
+      "n": 184
+     },
+     {
+      "ch": "CH02",
+      "on30": 0.5843,
+      "n": 166
+     },
+     {
+      "ch": "CH03",
+      "on30": 0.6127,
+      "n": 173
+     },
+     {
+      "ch": "CH04",
+      "on30": 0.6907,
+      "n": 97
+     },
+     {
+      "ch": "CH05",
+      "on30": 0.3764,
+      "n": 93
+     },
+     {
+      "ch": "CH06",
+      "on30": 0.2569,
+      "n": 109
+     },
+     {
+      "ch": "CH07",
+      "on30": 0.5075,
+      "n": 67
+     },
+     {
+      "ch": "CH08",
+      "on30": 0.6875,
+      "n": 48
+     }
+    ]
+   }
+  ]
+ },
+ "launches": [
+  {
+   "id": "L01",
+   "stage": "stock_in",
+   "days": 4,
+   "limit": 5,
+   "over": 0,
+   "stuck": false,
+   "gate": {
+    "licences": true,
+    "cold_room": true,
+    "top_sku": false,
+    "roster": true,
+    "riders": true
+   },
+   "gatePass": false
+  },
+  {
+   "id": "L02",
+   "stage": "licences",
+   "days": 29,
+   "limit": 14,
+   "over": 15,
+   "stuck": true,
+   "gate": {
+    "licences": false,
+    "cold_room": true,
+    "top_sku": false,
+    "roster": false,
+    "riders": false
+   },
+   "gatePass": false
+  },
+  {
+   "id": "L03",
+   "stage": "fit_out",
+   "days": 15,
+   "limit": 21,
+   "over": 0,
+   "stuck": false,
+   "gate": {
+    "licences": false,
+    "cold_room": false,
+    "top_sku": false,
+    "roster": false,
+    "riders": false
+   },
+   "gatePass": false
+  }
+ ],
+ "today": [
+  {
+   "tier": 1,
+   "key": "over:Leafy greens",
+   "rs": 38713
+  },
+  {
+   "tier": 1,
+   "key": "lot:S01:K131",
+   "rs": 5415
+  },
+  {
+   "tier": 1,
+   "key": "3pl:P2:peak",
+   "rs": 0
+  },
+  {
+   "tier": 2,
+   "key": "rain:2026-12-22",
+   "rs": 0
+  },
+  {
+   "tier": 3,
+   "key": "shrink:CH04",
+   "rs": 4236
+  },
+  {
+   "tier": 4,
+   "key": "launch:L02",
+   "rs": 0,
+   "over": 15
+  },
+  {
+   "tier": 4,
+   "key": "people:CH06",
+   "rs": 0
+  }
+ ]
+}

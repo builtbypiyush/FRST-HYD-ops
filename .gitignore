@@ -1,0 +1,6 @@
+node_modules/
+.next/
+web/data/db.json
+web/data/db.json.tmp
+__pycache__/
+.netlify/

@@ -1,0 +1,128 @@
+{
+  "windowDays": 7,
+  "minOrders": 150,
+  "costRatio": 0.72,
+  "quickOpen": 6,
+  "riderShortWaitMin": 6,
+  "riderShortDays": 3,
+  "handoverMin": 2,
+  "batchFactor": 1.3,
+  "peakFrom": 19,
+  "peakTo": 21,
+  "slaFill": 0.92,
+  "penaltyPerRider": 300,
+  "riderHourCost": 140,
+  "overOrderRatio": 1.5,
+  "overOrderDays": 5,
+  "overOrderMinUnits": 6,
+  "overOrderFlagRs": 5000,
+  "lotRejectShare": 0.25,
+  "lotFlagClubhouses": 2,
+  "lotFlagDays": 2,
+  "coldDwellMin": 35,
+  "noShowFlag": 0.25,
+  "noShowFlagDays": 3,
+  "rainBreachOn30": 0.75,
+  "shiftFillMin": 0.85,
+  "health": {
+    "promise": {
+      "w": 30,
+      "good": 0.95,
+      "bad": 0.8
+    },
+    "availability": {
+      "w": 20,
+      "good": 0.98,
+      "bad": 0.9
+    },
+    "wastage": {
+      "w": 20,
+      "good": 0.06,
+      "bad": 0.2
+    },
+    "quality": {
+      "w": 15,
+      "good": 0.5,
+      "bad": 3
+    },
+    "picking": {
+      "w": 15,
+      "good": 0.99,
+      "bad": 0.96
+    }
+  },
+  "bands": {
+    "green": 80,
+    "amber": 50
+  },
+  "mornings": {
+    "activeShare": 0.82,
+    "dropsPerRoute": 25,
+    "kmBetweenDrops": 0.35,
+    "riderShiftCost": 450,
+    "defaultWindow": "6-8",
+    "windows": {
+      "4-6": {
+        "from": 4,
+        "to": 6,
+        "kmh": 30,
+        "doorMin": 1.0
+      },
+      "5-7": {
+        "from": 5,
+        "to": 7,
+        "kmh": 27,
+        "doorMin": 1.3
+      },
+      "6-8": {
+        "from": 6,
+        "to": 8,
+        "kmh": 22,
+        "doorMin": 1.8
+      }
+    }
+  },
+  "launchStages": [
+    {
+      "id": "site",
+      "label": "Site signed",
+      "days": 7
+    },
+    {
+      "id": "fit_out",
+      "label": "Fit-out",
+      "days": 21
+    },
+    {
+      "id": "licences",
+      "label": "FSSAI and trade licences",
+      "days": 14
+    },
+    {
+      "id": "hiring",
+      "label": "Hiring and training",
+      "days": 10
+    },
+    {
+      "id": "stock_in",
+      "label": "Stock-in and dry run",
+      "days": 5
+    },
+    {
+      "id": "soft_launch",
+      "label": "Soft launch",
+      "days": 7
+    },
+    {
+      "id": "ramp",
+      "label": "Ramp to target",
+      "days": 30
+    }
+  ],
+  "launchGate": {
+    "topSkuPct": 1.0,
+    "rosterPct": 0.8
+  },
+  "lotMinRejected": 5,
+  "accuracyMin": 0.97
+}
