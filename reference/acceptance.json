@@ -172,8 +172,8 @@
      "logged": 996,
      "noShow": 0.0577,
      "peakNoShow": 0.0642,
-     "slotsShort": 43,
-     "penalty": 14400,
+     "ridersShort": 0,
+     "penalty": 0,
      "orders": 2688,
      "waitMed": 4.1,
      "costPerOrder": 51.9
@@ -184,8 +184,8 @@
      "logged": 531,
      "noShow": 0.1545,
      "peakNoShow": 0.4044,
-     "slotsShort": 41,
-     "penalty": 29100,
+     "ridersShort": 47,
+     "penalty": 14100,
      "orders": 1617,
      "waitMed": 4.0,
      "costPerOrder": 46.0
@@ -239,41 +239,44 @@
    },
    "mornings": {
     "history": {
-     "drops": 798,
-     "onTime": 0.9737,
+     "drops": 915,
+     "onTime": 0.9432,
      "causes": {
-      "rider late": 14,
-      "stock not at ClubHouse": 20,
+      "stock not at ClubHouse": 22,
+      "rider late": 25,
       "address or gate": 5
      }
     },
     "plan": {
      "4-6": {
-      "drops": 115,
-      "routes": 5,
-      "routeMin": 52.1,
-      "riders": 5,
+      "drops": 132,
+      "routes": 6,
+      "routeMin": 50.4,
+      "riders": 6,
       "overlap": 0,
+      "overlapH": 0,
       "fits": true,
-      "costPerDrop": 19.6
+      "costPerDrop": 20.5
      },
      "5-7": {
-      "drops": 115,
-      "routes": 5,
-      "routeMin": 62.2,
-      "riders": 5,
-      "overlap": 5,
+      "drops": 132,
+      "routes": 6,
+      "routeMin": 60.2,
+      "riders": 6,
+      "overlap": 6,
+      "overlapH": 1,
       "fits": true,
-      "costPerDrop": 19.6
+      "costPerDrop": 20.5
      },
      "6-8": {
-      "drops": 115,
-      "routes": 5,
-      "routeMin": 81.0,
-      "riders": 5,
-      "overlap": 5,
+      "drops": 132,
+      "routes": 6,
+      "routeMin": 78.4,
+      "riders": 6,
+      "overlap": 6,
+      "overlapH": 2,
       "fits": true,
-      "costPerDrop": 19.6
+      "costPerDrop": 20.5
      }
     }
    },
@@ -445,8 +448,8 @@
      "logged": 933,
      "noShow": 0.0518,
      "peakNoShow": 0.0507,
-     "slotsShort": 36,
-     "penalty": 12000,
+     "ridersShort": 0,
+     "penalty": 0,
      "orders": 2420,
      "waitMed": 4.0,
      "costPerOrder": 54.0
@@ -457,8 +460,8 @@
      "logged": 510,
      "noShow": 0.086,
      "peakNoShow": 0.0898,
-     "slotsShort": 39,
-     "penalty": 14400,
+     "ridersShort": 4,
+     "penalty": 1200,
      "orders": 1612,
      "waitMed": 4.0,
      "costPerOrder": 44.3
@@ -568,41 +571,44 @@
    },
    "mornings": {
     "history": {
-     "drops": 794,
-     "onTime": 0.9736,
+     "drops": 731,
+     "onTime": 0.9466,
      "causes": {
-      "rider late": 21,
-      "stock not at ClubHouse": 25,
-      "address or gate": 10
+      "rider late": 16,
+      "address or gate": 3,
+      "stock not at ClubHouse": 20
      }
     },
     "plan": {
      "4-6": {
-      "drops": 115,
+      "drops": 103,
       "routes": 5,
-      "routeMin": 51.9,
+      "routeMin": 47.9,
       "riders": 5,
       "overlap": 0,
+      "overlapH": 0,
       "fits": true,
-      "costPerDrop": 19.6
+      "costPerDrop": 21.8
      },
      "5-7": {
-      "drops": 115,
+      "drops": 103,
       "routes": 5,
-      "routeMin": 62.0,
+      "routeMin": 57.1,
       "riders": 5,
       "overlap": 5,
+      "overlapH": 1,
       "fits": true,
-      "costPerDrop": 19.6
+      "costPerDrop": 21.8
      },
      "6-8": {
-      "drops": 115,
+      "drops": 103,
       "routes": 5,
-      "routeMin": 80.7,
+      "routeMin": 74.3,
       "riders": 5,
       "overlap": 5,
+      "overlapH": 2,
       "fits": true,
-      "costPerDrop": 19.6
+      "costPerDrop": 21.8
      }
     }
    },
@@ -782,8 +788,8 @@
      "logged": 941,
      "noShow": 0.0655,
      "peakNoShow": 0.0883,
-     "slotsShort": 38,
-     "penalty": 15900,
+     "ridersShort": 0,
+     "penalty": 0,
      "orders": 2535,
      "waitMed": 3.9,
      "costPerOrder": 52.0
@@ -794,8 +800,8 @@
      "logged": 538,
      "noShow": 0.0708,
      "peakNoShow": 0.0682,
-     "slotsShort": 36,
-     "penalty": 12300,
+     "ridersShort": 0,
+     "penalty": 0,
      "orders": 1540,
      "waitMed": 3.7,
      "costPerOrder": 48.9
@@ -849,41 +855,44 @@
    },
    "mornings": {
     "history": {
-     "drops": 789,
-     "onTime": 0.9734,
+     "drops": 832,
+     "onTime": 0.9351,
      "causes": {
-      "stock not at ClubHouse": 25,
-      "address or gate": 11,
-      "rider late": 25
+      "rider late": 18,
+      "stock not at ClubHouse": 29,
+      "address or gate": 7
      }
     },
     "plan": {
      "4-6": {
-      "drops": 115,
+      "drops": 121,
       "routes": 5,
-      "routeMin": 52.1,
+      "routeMin": 54.3,
       "riders": 5,
       "overlap": 0,
+      "overlapH": 0,
       "fits": true,
-      "costPerDrop": 19.6
+      "costPerDrop": 18.6
      },
      "5-7": {
-      "drops": 115,
+      "drops": 121,
       "routes": 5,
-      "routeMin": 62.2,
+      "routeMin": 64.9,
       "riders": 5,
       "overlap": 5,
+      "overlapH": 1,
       "fits": true,
-      "costPerDrop": 19.6
+      "costPerDrop": 18.6
      },
      "6-8": {
-      "drops": 115,
+      "drops": 121,
       "routes": 5,
-      "routeMin": 81.0,
+      "routeMin": 84.6,
       "riders": 5,
       "overlap": 5,
+      "overlapH": 2,
       "fits": true,
-      "costPerDrop": 19.6
+      "costPerDrop": 18.6
      }
     }
    },
@@ -1055,8 +1064,8 @@
      "logged": 663,
      "noShow": 0.0488,
      "peakNoShow": 0.0459,
-     "slotsShort": 31,
-     "penalty": 10200,
+     "ridersShort": 0,
+     "penalty": 0,
      "orders": 1692,
      "waitMed": 3.6,
      "costPerOrder": 54.9
@@ -1067,8 +1076,8 @@
      "logged": 371,
      "noShow": 0.0608,
      "peakNoShow": 0.0862,
-     "slotsShort": 21,
-     "penalty": 7200,
+     "ridersShort": 0,
+     "penalty": 0,
      "orders": 1012,
      "waitMed": 3.6,
      "costPerOrder": 51.3
@@ -1122,41 +1131,44 @@
    },
    "mornings": {
     "history": {
-     "drops": 391,
-     "onTime": 0.9744,
+     "drops": 333,
+     "onTime": 0.9429,
      "causes": {
-      "stock not at ClubHouse": 9,
-      "rider late": 11,
-      "address or gate": 2
+      "rider late": 7,
+      "address or gate": 3,
+      "stock not at ClubHouse": 9
      }
     },
     "plan": {
      "4-6": {
-      "drops": 57,
-      "routes": 3,
-      "routeMin": 44.7,
-      "riders": 3,
+      "drops": 48,
+      "routes": 2,
+      "routeMin": 53.1,
+      "riders": 2,
       "overlap": 0,
+      "overlapH": 0,
       "fits": true,
-      "costPerDrop": 23.7
+      "costPerDrop": 18.8
      },
      "5-7": {
-      "drops": 57,
-      "routes": 3,
-      "routeMin": 53.3,
-      "riders": 3,
-      "overlap": 3,
+      "drops": 48,
+      "routes": 2,
+      "routeMin": 63.5,
+      "riders": 2,
+      "overlap": 2,
+      "overlapH": 1,
       "fits": true,
-      "costPerDrop": 23.7
+      "costPerDrop": 18.8
      },
      "6-8": {
-      "drops": 57,
-      "routes": 3,
-      "routeMin": 69.3,
-      "riders": 3,
-      "overlap": 3,
+      "drops": 48,
+      "routes": 2,
+      "routeMin": 82.8,
+      "riders": 2,
+      "overlap": 2,
+      "overlapH": 2,
       "fits": true,
-      "costPerDrop": 23.7
+      "costPerDrop": 18.8
      }
     }
    },
@@ -1336,8 +1348,8 @@
      "logged": 617,
      "noShow": 0.0419,
      "peakNoShow": 0.0455,
-     "slotsShort": 26,
-     "penalty": 8100,
+     "ridersShort": 0,
+     "penalty": 0,
      "orders": 1495,
      "waitMed": 3.7,
      "costPerOrder": 57.8
@@ -1348,8 +1360,8 @@
      "logged": 311,
      "noShow": 0.1479,
      "peakNoShow": 0.3738,
-     "slotsShort": 32,
-     "penalty": 16200,
+     "ridersShort": 25,
+     "penalty": 7500,
      "orders": 933,
      "waitMed": 3.6,
      "costPerOrder": 46.7
@@ -1410,41 +1422,44 @@
    },
    "mornings": {
     "history": {
-     "drops": 409,
-     "onTime": 0.9756,
+     "drops": 429,
+     "onTime": 0.9114,
      "causes": {
-      "rider late": 13,
-      "stock not at ClubHouse": 9,
-      "address or gate": 3
+      "rider late": 14,
+      "stock not at ClubHouse": 14,
+      "address or gate": 10
      }
     },
     "plan": {
      "4-6": {
-      "drops": 57,
+      "drops": 63,
       "routes": 3,
-      "routeMin": 44.1,
+      "routeMin": 47.6,
       "riders": 3,
       "overlap": 0,
+      "overlapH": 0,
       "fits": true,
-      "costPerDrop": 23.7
+      "costPerDrop": 21.4
      },
      "5-7": {
-      "drops": 57,
+      "drops": 63,
       "routes": 3,
-      "routeMin": 52.6,
+      "routeMin": 56.8,
       "riders": 3,
       "overlap": 3,
+      "overlapH": 1,
       "fits": true,
-      "costPerDrop": 23.7
+      "costPerDrop": 21.4
      },
      "6-8": {
-      "drops": 57,
+      "drops": 63,
       "routes": 3,
-      "routeMin": 68.5,
+      "routeMin": 74.0,
       "riders": 3,
       "overlap": 3,
+      "overlapH": 2,
       "fits": true,
-      "costPerDrop": 23.7
+      "costPerDrop": 21.4
      }
     }
    },
@@ -1645,8 +1660,8 @@
      "logged": 551,
      "noShow": 0.0613,
      "peakNoShow": 0.0683,
-     "slotsShort": 27,
-     "penalty": 10800,
+     "ridersShort": 0,
+     "penalty": 0,
      "orders": 1466,
      "waitMed": 4.8,
      "costPerOrder": 52.6
@@ -1657,8 +1672,8 @@
      "logged": 236,
      "noShow": 0.2185,
      "peakNoShow": 0.5111,
-     "slotsShort": 35,
-     "penalty": 19800,
+     "ridersShort": 42,
+     "penalty": 12600,
      "orders": 933,
      "waitMed": 4.4,
      "costPerOrder": 35.4
@@ -1704,47 +1719,50 @@
    },
    "mornings": {
     "history": {
-     "drops": 373,
-     "onTime": 0.9893,
+     "drops": 305,
+     "onTime": 0.9443,
      "causes": {
-      "address or gate": 3,
-      "stock not at ClubHouse": 10,
-      "rider late": 7
+      "stock not at ClubHouse": 7,
+      "rider late": 6,
+      "address or gate": 4
      }
     },
     "plan": {
      "4-6": {
-      "drops": 54,
-      "routes": 3,
-      "routeMin": 43.1,
-      "riders": 3,
+      "drops": 43,
+      "routes": 2,
+      "routeMin": 48.4,
+      "riders": 2,
       "overlap": 0,
+      "overlapH": 0,
       "fits": true,
-      "costPerDrop": 25.0
+      "costPerDrop": 20.9
      },
      "5-7": {
-      "drops": 54,
-      "routes": 3,
-      "routeMin": 51.3,
-      "riders": 3,
-      "overlap": 3,
+      "drops": 43,
+      "routes": 2,
+      "routeMin": 57.9,
+      "riders": 2,
+      "overlap": 2,
+      "overlapH": 1,
       "fits": true,
-      "costPerDrop": 25.0
+      "costPerDrop": 20.9
      },
      "6-8": {
-      "drops": 54,
-      "routes": 3,
-      "routeMin": 66.6,
-      "riders": 3,
-      "overlap": 3,
+      "drops": 43,
+      "routes": 2,
+      "routeMin": 75.4,
+      "riders": 2,
+      "overlap": 2,
+      "overlapH": 2,
       "fits": true,
-      "costPerDrop": 25.0
+      "costPerDrop": 20.9
      }
     }
    },
    "health": {
     "score": 67.1,
-    "band": "amber",
+    "band": "red",
     "comps": {
      "promise": 0.208,
      "availability": 0.995,
@@ -1932,8 +1950,8 @@
      "logged": 406,
      "noShow": 0.0514,
      "peakNoShow": 0.0265,
-     "slotsShort": 22,
-     "penalty": 6600,
+     "ridersShort": 0,
+     "penalty": 0,
      "orders": 970,
      "waitMed": 3.8,
      "costPerOrder": 58.6
@@ -1944,8 +1962,8 @@
      "logged": 203,
      "noShow": 0.0773,
      "peakNoShow": 0.1029,
-     "slotsShort": 17,
-     "penalty": 5100,
+     "ridersShort": 0,
+     "penalty": 0,
      "orders": 594,
      "waitMed": 3.7,
      "costPerOrder": 47.8
@@ -2041,47 +2059,50 @@
    },
    "mornings": {
     "history": {
-     "drops": 322,
-     "onTime": 0.9814,
+     "drops": 376,
+     "onTime": 0.9335,
      "causes": {
-      "address or gate": 3,
-      "stock not at ClubHouse": 7,
-      "rider late": 7
+      "stock not at ClubHouse": 12,
+      "address or gate": 5,
+      "rider late": 8
      }
     },
     "plan": {
      "4-6": {
-      "drops": 46,
-      "routes": 2,
-      "routeMin": 53.8,
-      "riders": 2,
+      "drops": 55,
+      "routes": 3,
+      "routeMin": 45.3,
+      "riders": 3,
       "overlap": 0,
+      "overlapH": 0,
       "fits": true,
-      "costPerDrop": 19.6
+      "costPerDrop": 24.5
      },
      "5-7": {
-      "drops": 46,
-      "routes": 2,
-      "routeMin": 64.1,
-      "riders": 2,
-      "overlap": 2,
+      "drops": 55,
+      "routes": 3,
+      "routeMin": 53.8,
+      "riders": 3,
+      "overlap": 3,
+      "overlapH": 1,
       "fits": true,
-      "costPerDrop": 19.6
+      "costPerDrop": 24.5
      },
      "6-8": {
-      "drops": 46,
-      "routes": 2,
-      "routeMin": 83.4,
-      "riders": 2,
-      "overlap": 2,
+      "drops": 55,
+      "routes": 3,
+      "routeMin": 69.7,
+      "riders": 3,
+      "overlap": 3,
+      "overlapH": 2,
       "fits": true,
-      "costPerDrop": 19.6
+      "costPerDrop": 24.5
      }
     }
    },
    "health": {
     "score": 67.9,
-    "band": "amber",
+    "band": "red",
     "comps": {
      "promise": 0.4933,
      "availability": 1.0,
@@ -2255,8 +2276,8 @@
      "logged": 346,
      "noShow": 0.0335,
      "peakNoShow": 0.0215,
-     "slotsShort": 12,
-     "penalty": 3600,
+     "ridersShort": 0,
+     "penalty": 0,
      "orders": 767,
      "waitMed": 3.8,
      "costPerOrder": 63.2
@@ -2267,8 +2288,8 @@
      "logged": 121,
      "noShow": 0.032,
      "peakNoShow": 0.0,
-     "slotsShort": 4,
-     "penalty": 1200,
+     "ridersShort": 0,
+     "penalty": 0,
      "orders": 438,
      "waitMed": 3.8,
      "costPerOrder": 38.7
@@ -2314,41 +2335,44 @@
    },
    "mornings": {
     "history": {
-     "drops": 270,
-     "onTime": 0.9704,
+     "drops": 197,
+     "onTime": 0.934,
      "causes": {
-      "stock not at ClubHouse": 8,
+      "stock not at ClubHouse": 7,
       "rider late": 5,
-      "address or gate": 2
+      "address or gate": 1
      }
     },
     "plan": {
      "4-6": {
-      "drops": 39,
+      "drops": 30,
       "routes": 2,
-      "routeMin": 44.3,
+      "routeMin": 37.0,
       "riders": 2,
       "overlap": 0,
+      "overlapH": 0,
       "fits": true,
-      "costPerDrop": 23.1
+      "costPerDrop": 30.0
      },
      "5-7": {
-      "drops": 39,
+      "drops": 30,
       "routes": 2,
-      "routeMin": 52.9,
+      "routeMin": 43.9,
       "riders": 2,
       "overlap": 2,
+      "overlapH": 1,
       "fits": true,
-      "costPerDrop": 23.1
+      "costPerDrop": 30.0
      },
      "6-8": {
-      "drops": 39,
+      "drops": 30,
       "routes": 2,
-      "routeMin": 69.0,
+      "routeMin": 57.0,
       "riders": 2,
       "overlap": 2,
+      "overlapH": 2,
       "fits": true,
-      "costPerDrop": 23.1
+      "costPerDrop": 30.0
      }
     }
    },
@@ -2372,8 +2396,8 @@
    "logged": 5453,
    "noShow": 0.0536,
    "peakNoShow": 0.0571,
-   "slotsShort": 235,
-   "penalty": 81600,
+   "ridersShort": 0,
+   "penalty": 0,
    "orders": 14033,
    "waitMed": 3.9,
    "costPerOrder": 54.4
@@ -2384,8 +2408,8 @@
    "logged": 2821,
    "noShow": 0.1107,
    "peakNoShow": 0.2152,
-   "slotsShort": 225,
-   "penalty": 105300,
+   "ridersShort": 118,
+   "penalty": 35400,
    "orders": 8679,
    "waitMed": 3.9,
    "costPerOrder": 45.5
@@ -2504,7 +2528,10 @@
     ],
     "rejected": 69,
     "qty": 115,
-    "rs": 5415
+    "refunds": 9,
+    "rejectedRs": 5415,
+    "refundRs": 981,
+    "rs": 6396
    }
   ],
   "partners": [
@@ -2616,23 +2643,27 @@
  "today": [
   {
    "tier": 1,
-   "key": "over:Leafy greens",
-   "rs": 38713
-  },
-  {
-   "tier": 1,
+   "cls": 0,
    "key": "lot:S01:K131",
-   "rs": 5415
+   "rs": 6396
   },
   {
    "tier": 1,
+   "cls": 1,
    "key": "3pl:P2:peak",
    "rs": 0
   },
   {
    "tier": 2,
+   "cls": 0,
    "key": "rain:2026-12-22",
    "rs": 0
+  },
+  {
+   "tier": 3,
+   "cls": 2,
+   "key": "over:Leafy greens",
+   "rs": 38713
   },
   {
    "tier": 3,

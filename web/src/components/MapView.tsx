@@ -13,7 +13,7 @@ function loadScript(src: string) {
     const s = document.createElement('script'); s.src = src; s.onload = () => res(); s.onerror = rej; document.head.appendChild(s); });
 }
 
-export default function MapView({ points, launches = [], cells = [], legend, height }: { points: Pt[]; launches?: Pt[]; cells?: Cell[]; legend?: string; height?: number }) {
+export default function MapView({ points, launches = [], cells = [], legend, height, lines = [0.9, 0.85] }: { points: Pt[]; launches?: Pt[]; cells?: Cell[]; legend?: string; height?: number; lines?: [number, number] }) {
   const el = useRef<HTMLDivElement>(null); const [msg, setMsg] = useState('Loading map…');
   useEffect(() => {
     let dead = false, api: Api | null = null;
@@ -28,7 +28,7 @@ export default function MapView({ points, launches = [], cells = [], legend, hei
           if (dead) return;   // React may have unmounted this map while the data was loading
           setMsg('');
           const m = a.map, rd = L.canvas({ pane: 'hex' });
-          const col = (v: number) => (v >= 0.9 ? 'var(--good)' : v >= 0.8 ? 'var(--warn)' : 'var(--bad)');
+          const col = (v: number) => (v >= lines[0] ? 'var(--good)' : v > lines[1] ? 'var(--warn)' : 'var(--bad)');
           const css = (v: string) => getComputedStyle(document.documentElement).getPropertyValue(v.slice(4, -1)).trim() || '#888';
           for (const c of cells) L.circleMarker([c.lat, c.lon], { renderer: rd, radius: Math.min(7, 2.5 + Math.sqrt(c.n) / 2.5), stroke: false, fillColor: css(col(c.v)), fillOpacity: 0.55 })
             .bindTooltip(`${Math.round(c.v * 100)}% under 30 min · ${c.n} orders`).addTo(m);

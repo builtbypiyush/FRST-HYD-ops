@@ -6,9 +6,14 @@ import { inWin } from '@/lib/data';
 export const dynamic = 'force-dynamic';
 export default async function PickFloor() {
   const v = getEngine(await getDb()), C = v.C;
-  // pickers needed by hour = orders × lines ÷ lines a picker does in an hour at this week's rate ÷ 0.85 target busy
-  const need = (h: (typeof v.ch)[number]) => { const lph = h.pickfloor.linesPerHour || 1, lines = h.pickfloor.lines / Math.max(1, h.pickfloor.orders);
-    return h.promise.byHour.map(r => ({ h: r.h, v: Math.ceil(r.n / C.windowDays * lines / lph / 0.85), tip: '' })).map(r => ({ ...r, tip: `${String(r.h).padStart(2, '0')}:00 needs ${r.v} pickers` })); };
+  // pickers needed by hour = lines in that hour ÷ a standard pick rate (assumption, Settings); present = pickers on shifts covering that hour, average day
+  const SH: Record<string, [number, number]> = { S1: [6, 14], S2: [14, 22], S3: [18, 24] };
+  const need = (h: (typeof v.ch)[number]) => { const lph = C.pickRateStd, lines = h.pickfloor.lines / Math.max(1, h.pickfloor.orders);
+    const ps = (v.D.shiftsBy.get(h.id) || []).filter(p => inWin(p.date, v.win));
+    return h.promise.byHour.map(r => { const n = Math.ceil(r.n / C.windowDays * lines / lph);
+      const pr = ps.filter(p => SH[p.shift][0] <= r.h && r.h < SH[p.shift][1]).reduce((a, p) => a + p.present, 0) / C.windowDays;
+      return { h: r.h, v: n, present: pr, tone: (pr < n ? 'bad' : 'none') as 'bad' | 'none', tip: `${String(r.h).padStart(2, '0')}:00 needs ${n} pickers, ${pr.toFixed(1)} present on average` }; }); };
+  const gaps = v.ch.map(h => ({ h, rows: need(h) })).map(x => ({ ...x, short: x.rows.filter(r => r.present < r.v).length })).sort((a, b) => b.short - a.short || (a.h.pickfloor.shiftFill || 1) - (b.h.pickfloor.shiftFill || 1)).slice(0, 4);
   return <>
     <PageHeader eyebrow="B5 · Pick floor" title="Pickers, accuracy and shifts" sub="Pickers here earn ₹17,000 to ₹25,000 a month (FirstClub job posts, Hafeezpet and Tellapur). Absence shows up first as rider wait, because orders leave late." />
     <Card title="By ClubHouse" sub="last 7 days">
@@ -16,8 +21,9 @@ export default async function PickFloor() {
         <tbody>{v.ch.map(h => <tr key={h.id}><td>{h.name}</td><td className="n">{h.pickfloor.linesPerHour}</td><td className="n">{pct(h.pickfloor.ordersRight)}</td><td className="n">{h.pickfloor.subsPer100?.toFixed(1)}</td>
           <td className={`n ${h.pickfloor.shiftFill != null && h.pickfloor.shiftFill < C.shiftFillMin ? 'tx-bad' : ''}`}>{pct(h.pickfloor.shiftFill)}</td><td className="n">{h.pickfloor.overtime}</td><td className="n">{h.promise.parts?.pick}m</td></tr>)}</tbody></table></div>
     </Card>
-    <div className="grid g2">{v.ch.slice(0, 4).map(h => <Card key={h.id} title={`${h.name}: pickers needed by hour`} sub="at this week's rate, 85% busy">
-      <Hours label={`${h.name} pickers needed by hour`} max={Math.max(...need(h).map(r => r.v))} rows={need(h)} /></Card>)}</div>
+    <div className="grid g2">{gaps.map(({ h, rows, short }) => <Card key={h.id} title={`${h.name}: pickers needed by hour`} sub={short ? `${short} hours short of pickers` : 'enough pickers in every hour'}>
+      <Hours label={`${h.name} pickers needed by hour`} max={Math.max(...rows.map(r => Math.max(r.v, r.present)))} fmt={n => String(Math.round(n))} values rows={rows} />
+      <p className="read" style={{ fontSize: 13 }}>Bar = pickers needed at a standard {C.pickRateStd} lines a picker-hour (assumption). Red = fewer present than needed on an average day. Shifts filled {pct(h.pickfloor.shiftFill, 0)}.</p></Card>)}</div>
     <Card title="Shift roster gaps" sub="last 7 days">
       <div className="tw"><table><thead><tr><th>ClubHouse</th><th>Shift</th><th className="n">Rostered</th><th className="n">Present</th><th className="n">Filled</th></tr></thead>
         <tbody>{v.ch.flatMap(h => ['S1', 'S2', 'S3'].map(sid => { const ps = (v.D.shiftsBy.get(h.id) || []).filter(p => p.shift === sid && inWin(p.date, v.win));

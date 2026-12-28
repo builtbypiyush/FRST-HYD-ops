@@ -14,7 +14,7 @@ export default async function Inventory({ searchParams }: { searchParams: Promis
   const tot = (k: keyof (typeof v.ch)[number]['inventory']) => list.reduce((a, h) => a + (h.inventory[k] as number), 0);
   return <>
     <PageHeader eyebrow="B3 · Inventory health" title={sel ? `Inventory at ${sel.name}` : 'Availability, wastage, over-ordering and shrinkage'}
-      sub="FirstClub wrote off ₹10 Cr of goods in FY26 for failing quality or nearing expiry, about 18.6% of what it spent on goods (Entrackr, Nov 2026). This is the biggest lever a City Ops Head holds."
+      sub="FirstClub wrote off ₹10 Cr of goods in FY26 for failing quality or nearing expiry, against ₹53.9 Cr of materials (Entrackr, Nov 2026): about 18.6% by our calculation, company-wide and in a launch year. In my view it is the biggest lever a City Ops Head holds. The demo city runs at about half that rate."
       right={<div className="seg">{[['', 'All'], ...v.ch.map(c => [c.id, c.name])].map(([id, n]) => <Link key={id} href={id ? `/inventory?ch=${id}` : '/inventory'} prefetch={false} aria-current={(sp.ch || '') === id ? 'true' : undefined}>{n}</Link>)}</div>} />
     <div className="grid g4" style={{ marginBottom: 16 }}>
       <Tile label="Fresh thrown away" value={rs(tot('wastage'))} sub={`${pct(tot('woFreshRs') / (tot('sentFreshRs') || 1))} of fresh sent, at cost`} tone={toneOf('lower', tot('woFreshRs') / (tot('sentFreshRs') || 1), H.wastage.good, H.wastage.bad)} />

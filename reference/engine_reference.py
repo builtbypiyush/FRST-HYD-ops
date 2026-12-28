@@ -89,12 +89,17 @@ def riders(ch=None):
         req = sum(r['requested'] for r in rs); lg = sum(r['logged'] for r in rs)
         pk = [r for r in rs if CFG['peakFrom'] <= r['hour'] <= CFG['peakTo']]
         preq = sum(r['requested'] for r in pk); plg = sum(r['logged'] for r in pk)
-        short_slots = [r for r in rs if r['requested'] > 0 and r['logged'] < r['requested'] * CFG['slaFill']]
-        penalty = sum(math.ceil(r['requested'] * CFG['slaFill'] - r['logged']) for r in short_slots) * CFG['penaltyPerRider']
+        # contract fill is measured per ClubHouse for the week: riders short = ceil(requested x fill - logged) where below
+        short = 0
+        for c in CHS:
+            cr = [r for r in rs if r['ch'] == c['id']]
+            q = sum(r['requested'] for r in cr); l = sum(r['logged'] for r in cr)
+            if q and l < q * CFG['slaFill']: short += math.ceil(q * CFG['slaFill'] - l)
+        penalty = short * CFG['penaltyPerRider']
         os_ = [o for o in ORD if o['partner'] == p['id'] and (ch is None or o['ch'] == ch) and in_win(o['date'])]
         cost = lg * CFG['riderHourCost']
         out.append(dict(partner=p['id'], requested=req, logged=lg, noShow=r4(1 - lg / req) if req else None,
-                        peakNoShow=r4(1 - plg / preq) if preq else None, slotsShort=len(short_slots), penalty=penalty,
+                        peakNoShow=r4(1 - plg / preq) if preq else None, ridersShort=short, penalty=penalty,
                         orders=len(os_), waitMed=r1(median([o['wait'] for o in os_])) if os_ else None,
                         costPerOrder=r1(cost / len(os_)) if os_ else None))
     return out
@@ -150,8 +155,10 @@ def lot_flags():
         span = (dt.date.fromisoformat(ls[-1]['date']) - dt.date.fromisoformat(ls[0]['date'])).days
         if len(chs) >= CFG['lotFlagClubhouses'] and span <= CFG['lotFlagDays']:
             units = sum(l['rejected'] for l in ls)
+            refunds = sum(r['wo_quality'] for r in STK if r['sku'] == sku and r['ch'] in chs and ls[0]['date'] <= r['date'] and in_win(r['date']))
+            rej_rs = round(units * SKU[sku]['price'] * COST); ref_rs = round(refunds * SKU[sku]['price'])
             out.append(dict(key=f'lot:{sup}:{sku}', sup=sup, sku=sku, chs=chs, rejected=units, qty=sum(l['qty'] for l in ls),
-                            rs=round(units * SKU[sku]['price'] * COST)))
+                            refunds=refunds, rejectedRs=rej_rs, refundRs=ref_rs, rs=rej_rs + ref_rs))
     return out
 
 def quality(ch):
@@ -207,8 +214,9 @@ def mornings_plan(ch, window):
     win_min = (wcfg['to'] - wcfg['from']) * 60
     trips = max(1, math.ceil(t / win_min))
     riders = routes * trips
-    overlap = riders if wcfg['to'] > CFG['quickOpen'] else 0
-    return dict(drops=n, routes=routes, routeMin=r1(t), riders=riders, overlap=overlap,
+    overlapH = max(0, wcfg['to'] - max(wcfg['from'], CFG['quickOpen']))
+    overlap = riders if overlapH else 0
+    return dict(drops=n, routes=routes, routeMin=r1(t), riders=riders, overlap=overlap, overlapH=overlapH,
                 fits=t <= win_min, costPerDrop=r1(riders * CFG['mornings']['riderShiftCost'] / n))
 
 # ---------------------------------------------------------------- B7 launches
@@ -282,10 +290,11 @@ def rain_flags():
 
 def today():
     rows = []
-    for f in lot_flags(): rows.append(dict(tier=1, key=f['key'], rs=f['rs']))
-    for f in partner_flags(): rows.append(dict(tier=1, key=f['key'], rs=0))
-    for f in overorder_flags(): rows.append(dict(tier=1, key=f['key'], rs=f['rs']))
-    for f in rain_flags(): rows.append(dict(tier=2, key=f['key'], rs=0))
+    # tier 1 = one cause at 3+ ClubHouses; inside it food safety first, then riders, then stock
+    for f in lot_flags(): rows.append(dict(tier=1 if len(f['chs']) >= 3 else 3, cls=0, key=f['key'], rs=f['rs']))
+    for f in partner_flags(): rows.append(dict(tier=1 if len(f['chs']) >= 3 else 2, cls=1, key=f['key'], rs=0))
+    for f in overorder_flags(): rows.append(dict(tier=1 if len(f['chs']) >= 3 else 3, cls=2, key=f['key'], rs=f['rs']))
+    for f in rain_flags(): rows.append(dict(tier=2, cls=0, key=f['key'], rs=0))
     for c in CHS:
         p = promise(c['id'])
         if p['on30'] is not None and p['on30'] < CFG['health']['promise']['bad']: rows.append(dict(tier=2, key=f'promise:{c["id"]}', rs=0))
@@ -298,7 +307,7 @@ def today():
     for l in DB['launches']:
         x = launch(l)
         if x['stuck']: rows.append(dict(tier=4, key=f'launch:{l["id"]}', rs=0, over=x['over']))
-    rows.sort(key=lambda r: (r['tier'], -r['rs'], -r.get('over', 0), r['key']))
+    rows.sort(key=lambda r: (r['tier'], r.get('cls', 9), -r['rs'], -r.get('over', 0), r['key']))
     return rows
 
 out = dict(asOf=AS_OF.isoformat(), clubhouses={}, riders=riders(), suppliers=suppliers(),

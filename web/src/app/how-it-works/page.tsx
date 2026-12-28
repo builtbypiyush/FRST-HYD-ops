@@ -51,7 +51,7 @@ export default async function How() {
       <table><tbody>
         <tr><td>Under-30 promise, 3PLs, inventory health, quality grading, cold chain, launches</td><td>City Operations Head JD, Hyderabad, iimjobs, Nov-Dec 2026</td></tr>
         <tr><td>₹10 Cr write-offs on ₹53.9 Cr goods, FY26</td><td>Entrackr, Nov 2026</td></tr>
-        <tr><td>21 Bengaluru + 3 Hyderabad ClubHouses, ~50 target in 6 months</td><td>Dealroom, StartupTalky, Jun 2026</td></tr>
+        <tr><td>21 Bengaluru + 3 Hyderabad ClubHouses; path to ~50, Hyderabad ~25 (timeline not pinned down)</td><td>Dealroom, StartupTalky, Jun 2026</td></tr>
         <tr><td>₹1,200 basket, 10 to 11 items</td><td>Founder, Jun 2026</td></tr>
         <tr><td>Last-mile riders from Shadowfax</td><td>Founder, Inc42, Sep 2025 (named partners here are fictional)</td></tr>
         <tr><td>Picker pay ₹17,000 to ₹25,000 a month</td><td>FirstClub job posts, Hafeezpet and Tellapur</td></tr>

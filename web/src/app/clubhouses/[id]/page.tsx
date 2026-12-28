@@ -17,7 +17,7 @@ export default async function Detail({ params }: { params: Promise<{ id: string 
   return <>
     <PageHeader eyebrow={`ClubHouse ${h.id} · ${h.status} since ${fmtDate(h.opened)} · manager ${h.manager}`} title={h.name} sub={<><BandChip band={h.health.band} score={h.health.score} /> <span className="muted">7-day health</span></>} />
     <div className="grid g4" style={{ marginBottom: 16 }}>
-      <Tile label="Under 30 min" value={pct(h.promise.on30)} tone={toneOf('higher', h.promise.on30, H.promise.good, H.promise.bad)} sub={`P90 ${h.promise.p90} min · ${h.promise.n} orders`}
+      <Tile label="Under 30 min" value={pct(h.promise.on30)} tone={toneOf('higher', h.promise.on30, C.on30Tone.good, C.on30Tone.bad)} sub={`P90 ${h.promise.p90} min · ${h.promise.n} orders`}
         explain={<Explain title="Promise component" formula={`clamp((${pct(h.promise.on30)} − ${pct(H.promise.bad, 0)}) ÷ (${pct(H.promise.good, 0)} − ${pct(H.promise.bad, 0)}), 0, 1) = ${comps?.promise}\n× weight ${H.promise.w}`} />} />
       <Tile label="Top items in stock" value={pct(h.inventory.availability)} tone={toneOf('higher', h.inventory.availability, H.availability.good, H.availability.bad)} sub={`${rs(h.inventory.lostSales)} lost sales`}
         explain={<Explain title="Availability" formula={`Σ open hours in stock × city demand ÷ Σ open hours × city demand\nover the top 300 items\ncomponent = ${comps?.availability}`} />} />
@@ -35,12 +35,12 @@ export default async function Detail({ params }: { params: Promise<{ id: string 
         <p className="read">Lost sales are at selling price; write-offs at cost ({C.costRatio * 100}% of price, assumption).</p></Card>
     </div>
     <Card title="Under 30 min by hour" sub="last 7 days">
-      <Hours label="Share under 30 minutes by hour" max={1} rows={h.promise.byHour.map(r => ({ h: r.h, v: r.on30, tip: `${hh(r.h)}: ${pct(r.on30, 0)} of ${r.n}`, tone: toneOf('higher', r.on30, H.promise.good, H.promise.bad) }))} /></Card>
+      <Hours label="Share under 30 minutes by hour" min={0.5} max={1} fmt={n => `${Math.round(n * 100)}%`} target={C.on30Tone.good} targetLabel={`target ${pct(C.on30Tone.good, 0)}`} rows={h.promise.byHour.map(r => ({ h: r.h, v: r.on30, tip: `${hh(r.h)}: ${pct(r.on30, 0)} of ${r.n}`, tone: toneOf('higher', r.on30, C.on30Tone.good, C.on30Tone.bad) }))} /></Card>
     <Card title="Delivered streets"><MapView height={360} points={[{ id: h.id, name: h.name, lat: h.lat, lon: h.lon, band: h.health.band, label: h.id.slice(2), href: '#' }]} cells={cellStats(v, h.id)} /></Card>
     <div className="grid g2">
       <Card title="Riders by partner">
-        <div className="tw"><table><thead><tr><th>Partner</th><th className="n">No-show</th><th className="n">Peak no-show</th><th className="n">Short slots</th><th className="n">Penalty</th></tr></thead>
-          <tbody>{h.riders.map(r => <tr key={r.partner}><td>{r.name}</td><td className="n">{pct(r.noShow)}</td><td className="n">{pct(r.peakNoShow)}</td><td className="n">{r.slotsShort}</td><td className="n">{rs(r.penalty)}</td></tr>)}</tbody></table></div></Card>
+        <div className="tw"><table><thead><tr><th>Partner</th><th className="n">No-show</th><th className="n">Peak no-show</th><th className="n">Riders short</th><th className="n">To claim</th></tr></thead>
+          <tbody>{h.riders.map(r => <tr key={r.partner}><td>{r.name}</td><td className="n">{pct(r.noShow)}</td><td className="n">{pct(r.peakNoShow)}</td><td className="n">{r.ridersShort}</td><td className="n">{r.penalty ? rs(r.penalty) : '-'}</td></tr>)}</tbody></table></div></Card>
       <Card title="Quality and floor">
         <table><tbody>
           <tr><td>Inbound QC reject</td><td className="n">{pct(h.quality.qcReject)}</td></tr>

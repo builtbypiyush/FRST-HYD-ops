@@ -307,7 +307,9 @@ for c in CH:
 # ---------------------------------------------------------------- Mornings
 subs = []        # subscription households per ClubHouse with a cell and drop size
 for c in CH:
-    n = int(140 * ramp(c, AS_OF)) if c[4] == 'live' else int(70 * ramp(c, AS_OF))
+    # households on Mornings differ by locality: gated-community belts subscribe more
+    dens = {'CH01': 1.15, 'CH02': 0.9, 'CH03': 1.05, 'CH04': 0.85, 'CH05': 1.1, 'CH06': 0.8, 'CH07': 1.2, 'CH08': 0.75}[c[0]]
+    n = int(140 * dens * ramp(c, AS_OF)) if c[4] == 'live' else int(70 * dens * ramp(c, AS_OF))
     for k in range(n):
         cell, dk, circ = pick_cell(c[0])
         subs.append(['M%04d' % (len(subs) + 1), c[0], cell_ix[cell], round(dk * circ + 0.25, 2), R.choice([1, 1, 2, 2, 3])])
@@ -320,7 +322,8 @@ for d in days:
         if late < 0.03: cause = 'stock not at ClubHouse'
         elif late < 0.055: cause = 'rider late'
         elif late < 0.065: cause = 'address or gate'
-        dm = 6 * 60 + R.random() * 110 + (35 + R.random() * 40 if cause else 0)
+        # a missed drop lands after the slot ends; an on-time one anywhere inside the slot
+        dm = 8 * 60 + 3 + R.random() * 42 if cause else 6 * 60 + R.random() * 118
         drops.append([sb[1], d.isoformat(), sb[0], 8 * 60, round(dm), cause])
 
 # ---------------------------------------------------------------- messages

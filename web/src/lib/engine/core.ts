@@ -90,12 +90,17 @@ export function riders(x: Ctx, ch?: string) {
     const req = sum(rs.map(r => r.requested)), lg = sum(rs.map(r => r.logged));
     const pk = rs.filter(r => C.peakFrom <= r.hour && r.hour <= C.peakTo);
     const preq = sum(pk.map(r => r.requested)), plg = sum(pk.map(r => r.logged));
-    const shortSlots = rs.filter(r => r.requested > 0 && r.logged < r.requested * C.slaFill);
-    const penalty = sum(shortSlots.map(r => Math.ceil(r.requested * C.slaFill - r.logged))) * C.penaltyPerRider;
+    // contract fill is measured per ClubHouse for the week: riders short = ceil(requested x fill - logged) where below
+    let short = 0;
+    for (const c of D.db.clubhouses) {
+      const cr = rs.filter(r => r.ch === c.id); const q = sum(cr.map(r => r.requested)), l = sum(cr.map(r => r.logged));
+      if (q && l < q * C.slaFill) short += Math.ceil(q * C.slaFill - l);
+    }
+    const penalty = short * C.penaltyPerRider;
     const os = (ch ? D.ordersBy.get(ch) || [] : D.orders).filter(o => o.partner === p.id && inWin(o.date, x.win));
     const cost = lg * C.riderHourCost;
     return { partner: p.id, name: p.name, requested: req, logged: lg, noShow: req ? r4(1 - lg / req) : null, peakNoShow: preq ? r4(1 - plg / preq) : null,
-      slotsShort: shortSlots.length, penalty, orders: os.length, waitMed: os.length ? r1(median(os.map(o => o.wait))) : null,
+      ridersShort: short, penalty, orders: os.length, waitMed: os.length ? r1(median(os.map(o => o.wait))) : null,
       costPerOrder: os.length ? r1(cost / os.length) : null, riderHours: lg };
   });
 }
@@ -144,14 +149,16 @@ export function lotFlags(x: Ctx) {
   const rs = D.lots.filter(l => inWin(l.date, x.win) && l.qty > 0 && l.rejected >= C.lotMinRejected && l.rejected / l.qty >= C.lotRejectShare);
   const groups = new Map<string, typeof rs>();
   for (const l of rs) { const k = l.sup + '\u0000' + l.sku; let a = groups.get(k); if (!a) groups.set(k, (a = [])); a.push(l); }
-  const out: { key: string; sup: string; sku: string; chs: string[]; rejected: number; qty: number; rs: number; lots: string[]; reason: string }[] = [];
+  const out: { key: string; sup: string; sku: string; chs: string[]; rejected: number; qty: number; refunds: number; rejectedRs: number; refundRs: number; rs: number; lots: string[]; reason: string }[] = [];
   for (const k of [...groups.keys()].sort()) {
     const ls = groups.get(k)!.slice().sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
     const chs = [...new Set(ls.map(l => l.ch))].sort();
     const span = daysBetween(ls[0].date, ls[ls.length - 1].date);
     if (chs.length >= C.lotFlagClubhouses && span <= C.lotFlagDays) {
-      const [sup, sku] = k.split('\u0000'); const units = sum(ls.map(l => l.rejected));
-      out.push({ key: `lot:${sup}:${sku}`, sup, sku, chs, rejected: units, qty: sum(ls.map(l => l.qty)), rs: pyRound(units * D.sku.get(sku)!.price * C.costRatio), lots: ls.map(l => l.lot), reason: ls[0].reason });
+      const [sup, sku] = k.split('\u0000'); const units = sum(ls.map(l => l.rejected)); const price = D.sku.get(sku)!.price;
+      const refunds = sum(chs.flatMap(c => (D.stockBy.get(c) || []).filter(r => r.sku === sku && ls[0].date <= r.date && inWin(r.date, x.win)).map(r => r.wo_quality)));
+      const rejectedRs = pyRound(units * price * C.costRatio), refundRs = pyRound(refunds * price);
+      out.push({ key: `lot:${sup}:${sku}`, sup, sku, chs, rejected: units, qty: sum(ls.map(l => l.qty)), refunds, rejectedRs, refundRs, rs: rejectedRs + refundRs, lots: ls.map(l => l.lot), reason: ls[0].reason });
     }
   }
   return out;
@@ -200,12 +207,13 @@ export function morningsPlan(x: Ctx, ch: string, windowId: string) {
   const M = x.C.mornings, wc = (M.windows as Record<string, { from: number; to: number; kmh: number; doorMin: number }>)[windowId];
   const subs = x.D.subsBy.get(ch) || [];
   const n = pyRound(subs.length * M.activeShare);
-  if (n === 0) return { drops: 0, riders: 0, routes: 0, routeMin: 0, overlap: 0, fits: true, costPerDrop: null as number | null };
+  const overlapH = Math.max(0, wc.to - Math.max(wc.from, x.C.quickOpen));
+  if (n === 0) return { drops: 0, riders: 0, routes: 0, routeMin: 0, overlap: 0, overlapH, fits: true, costPerDrop: null as number | null };
   const kmAvg = sum(subs.map(s => s.km)) / subs.length;
   const routes = Math.ceil(n / M.dropsPerRoute), per = n / routes;
   const t = (2 * kmAvg + per * M.kmBetweenDrops) / wc.kmh * 60 + per * wc.doorMin;
   const winMin = (wc.to - wc.from) * 60, trips = Math.max(1, Math.ceil(t / winMin)), ridersN = routes * trips;
-  return { drops: n, routes, routeMin: r1(t)!, riders: ridersN, overlap: wc.to > x.C.quickOpen ? ridersN : 0, fits: t <= winMin, costPerDrop: r1(ridersN * M.riderShiftCost / n) };
+  return { drops: n, routes, routeMin: r1(t)!, riders: ridersN, overlap: overlapH ? ridersN : 0, overlapH, fits: t <= winMin, costPerDrop: r1(ridersN * M.riderShiftCost / n) };
 }
 
 // ---------------------------------------------------------------- B7 launches
@@ -270,13 +278,14 @@ export function rainFlags(x: Ctx) {
     return chs.length ? [{ key: `rain:${d}`, date: d, chs }] : [];
   });
 }
-export type TodayRow = { tier: number; key: string; rs: number; over?: number };
+export type TodayRow = { tier: number; key: string; rs: number; over?: number; cls?: number };
 export function today(x: Ctx): TodayRow[] {
   const rows: TodayRow[] = [], C = x.C;
-  for (const f of lotFlags(x)) rows.push({ tier: 1, key: f.key, rs: f.rs });
-  for (const f of partnerFlags(x)) rows.push({ tier: 1, key: f.key, rs: 0 });
-  for (const f of overOrderFlags(x)) rows.push({ tier: 1, key: f.key, rs: f.rs });
-  for (const f of rainFlags(x)) rows.push({ tier: 2, key: f.key, rs: 0 });
+  // tier 1 = one cause at 3+ ClubHouses; inside it food safety first, then riders, then stock
+  for (const f of lotFlags(x)) rows.push({ tier: f.chs.length >= 3 ? 1 : 3, cls: 0, key: f.key, rs: f.rs });
+  for (const f of partnerFlags(x)) rows.push({ tier: f.chs.length >= 3 ? 1 : 2, cls: 1, key: f.key, rs: 0 });
+  for (const f of overOrderFlags(x)) rows.push({ tier: f.chs.length >= 3 ? 1 : 3, cls: 2, key: f.key, rs: f.rs });
+  for (const f of rainFlags(x)) rows.push({ tier: 2, cls: 0, key: f.key, rs: 0 });
   for (const c of x.D.db.clubhouses) {
     const p = promise(x, c.id);
     if (p.on30 != null && p.on30 < C.health.promise.bad) rows.push({ tier: 2, key: `promise:${c.id}`, rs: 0 });
@@ -288,7 +297,7 @@ export function today(x: Ctx): TodayRow[] {
     if (pf.shiftFill != null && pf.shiftFill < C.shiftFillMin) rows.push({ tier: 4, key: `people:${c.id}`, rs: 0 });
   }
   for (const l of x.D.db.launches) { const r = launch(x, l); if (r.stuck) rows.push({ tier: 4, key: `launch:${l.id}`, rs: 0, over: r.over }); }
-  rows.sort((a, b) => a.tier - b.tier || b.rs - a.rs || (b.over || 0) - (a.over || 0) || (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
+  rows.sort((a, b) => a.tier - b.tier || (a.cls ?? 9) - (b.cls ?? 9) || b.rs - a.rs || (b.over || 0) - (a.over || 0) || (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
   return rows;
 }
 export { addDays };

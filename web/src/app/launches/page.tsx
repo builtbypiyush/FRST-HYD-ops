@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic';
 export default async function Launches() {
   const v = getEngine(await getDb()), C = v.C;
   return <>
-    <PageHeader eyebrow="B7 · Launches" title="New ClubHouses, site to ramp" sub="FirstClub targets about 50 ClubHouses across Bengaluru and Hyderabad within six months of June 2026, around 25 of them in Hyderabad (StartupTalky). Each stage has a day limit; soft launch has a gate." />
+    <PageHeader eyebrow="B7 · Launches" title="New ClubHouses, site to ramp" sub="In June 2026 StartupTalky reported 24 ClubHouses (3 in Hyderabad), 10 to 15 more planned for Bengaluru and a path to about 50, with about 25 estimated for Hyderabad. It does not pin the timeline down. Either way, launches become a weekly job. Each stage has a day limit; soft launch has a gate." />
     {v.launches.map(l => { const i = C.launchStages.findIndex(s => s.id === l.stage);
       return <Card key={l.id} id={l.id} title={`${l.name}`} sub={`${stageLabel(C, l.stage)} · ${l.days} of ${l.limit} days`}>
         <div className="stages">{C.launchStages.map((s, j) => <div key={s.id} className={j < i ? 'done' : j === i ? `cur ${l.stuck ? 'late' : ''}` : ''}>{s.label}<br /><span className="num">{s.days}d</span></div>)}</div>

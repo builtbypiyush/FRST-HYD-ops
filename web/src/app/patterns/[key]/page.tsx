@@ -13,7 +13,7 @@ export default async function Pattern({ params }: { params: Promise<{ key: strin
   const brief = flagBrief(db, key)!;
   const ev = v.issues.filter(i => f.evidence.includes(i.id));
   return <>
-    <PageHeader eyebrow={`Pattern · ${f.kind} · owner ${f.owner}`} title={f.title} sub={<>{f.chs.map(c => <Chip key={c} tone="bad">{v.chName(c)}</Chip>)} {f.rs ? <b className="num" style={{ marginLeft: 6 }}>{rs(f.rs)} {f.rsKind === 'penalty' ? 'penalty due' : 'lost'}</b> : null}</>} />
+    <PageHeader eyebrow={`Pattern · ${f.kind} · owner ${f.owner}`} title={f.title} sub={<>{f.chs.map(c => <Chip key={c} tone="bad">{v.chName(c)}</Chip>)} {f.rs ? <b className="num" style={{ marginLeft: 6 }}>{f.rsKind === 'recover' ? `+${rs(f.rs)} to claim` : `${rs(f.rs)} lost`}</b> : null}</>} />
     <div className="grid g2">
       <Card title="Why it was raised"><ul style={{ margin: 0, paddingLeft: 18 }}>{f.why.map((w, i) => <li key={i}>{w}</li>)}</ul></Card>
       <Card title="Evidence" sub={`${f.evidence.length}`}>

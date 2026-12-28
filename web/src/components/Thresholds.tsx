@@ -1,7 +1,7 @@
 'use client';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-const LABEL: Record<string, string> = { coldDwellMin: 'Cold chain limit, minutes', noShowFlag: '3PL no-show flag (share)', slaFill: '3PL SLA fill rate (share)', penaltyPerRider: 'Penalty per missing rider, ₹', riderHourCost: 'Rider-hour cost, ₹',
+const LABEL: Record<string, string> = { pickRateStd: 'Standard pick rate, lines a picker-hour', coldDwellMin: 'Cold chain limit, minutes', noShowFlag: '3PL no-show flag (share)', slaFill: '3PL SLA fill rate (share)', penaltyPerRider: 'Penalty per missing rider, ₹', riderHourCost: 'Rider-hour cost, ₹',
   overOrderRatio: 'Over-order: sent vs sold', lotRejectShare: 'Batch reject share to flag', costRatio: 'Cost as share of price', shiftFillMin: 'Shift fill floor (share)', accuracyMin: 'Count accuracy floor (share)' };
 export default function Thresholds({ cfg }: { cfg: Record<string, number> }) {
   const r = useRouter(); const [v, setV] = useState(cfg); const [msg, setMsg] = useState('');

@@ -50,19 +50,19 @@ function build(db: Db) {
   }).filter(cl => cl.systemic || cl.watching);
 
   // ---- flags (data first, then messages)
-  type Flag = { key: string; kind: string; title: string; chs: string[]; rs: number; rsKind: 'lost' | 'at_risk' | 'penalty' | ''; why: string[]; evidence: string[]; owner: string; tier: number };
+  type Flag = { key: string; kind: string; title: string; chs: string[]; rs: number; rsKind: 'lost' | 'at_risk' | 'recover' | ''; why: string[]; evidence: string[]; owner: string; tier: number };
   const flags: Flag[] = [];
   for (const f of E.lotFlags(x)) {
     const s = sku(f.sku);
     const ev = issues.filter(i => (i.type === 'quality_dairy' || i.type === 'supplier_lot') && f.chs.includes(i.ch) && /paneer/i.test(i.summary) && i.createdAt.slice(0, 10) >= addDays(asOf, -3)).map(i => i.id);
-    flags.push({ key: f.key, kind: 'Supplier batch', title: `${sup(f.sup)}: ${s.name} rejected at ${f.chs.length} ClubHouses`, chs: f.chs, rs: f.rs, rsKind: 'lost', owner: 'Quality',
-      why: [`${f.rejected} of ${f.qty} units rejected at inbound QC (${pct(f.rejected / f.qty, 0)})`, `Same supplier and item at ${f.chs.length} ClubHouses within ${C.lotFlagDays} days`, `Reason logged: ${f.reason}`],
+    flags.push({ key: f.key, kind: 'Supplier batch', title: `${sup(f.sup)}: ${s.name} rejected at ${f.chs.length} ClubHouses, some reached customers`, chs: f.chs, rs: f.rs, rsKind: 'lost', owner: 'Quality',
+      why: [`${f.rejected} of ${f.qty} units rejected at inbound QC (${pct(f.rejected / f.qty, 0)}): ${rs(f.rejectedRs)} at cost`, `${f.refunds} quality refunds on the same item since the lot arrived: ${rs(f.refundRs)} at price`, `Food safety: customer complaints of sour smell and swollen packs`, `Same supplier and item at ${f.chs.length} ClubHouses within ${C.lotFlagDays} days`, `Reason logged: ${f.reason}`],
       evidence: [...f.lots, ...ev], tier: 1 });
   }
   for (const f of E.partnerFlags(x)) {
     const r = E.riders(x).find(p => p.partner === f.partner)!;
-    flags.push({ key: f.key, kind: '3PL', title: `${partner(f.partner)}: riders not showing up ${C.peakFrom}:00 to ${C.peakTo + 1}:00`, chs: f.chs, rs: r.penalty, rsKind: 'penalty', owner: '3PL',
-      why: [`No-show of ${pct(C.noShowFlag, 0)}+ in the evening peak on ${Object.values(f.days).join(', ')} of the last ${C.windowDays} days`, `Peak no-show city-wide ${pct(r.peakNoShow)} vs ${pct(E.riders(x).find(p => p.partner !== f.partner)?.peakNoShow)} for the other partner`, `SLA penalty due at ${rs(C.penaltyPerRider)} a missing rider: ${rs(r.penalty)}`],
+    flags.push({ key: f.key, kind: '3PL', title: `${partner(f.partner)}: riders not showing up ${C.peakFrom}:00 to ${C.peakTo + 1}:00`, chs: f.chs, rs: r.penalty, rsKind: 'recover', owner: '3PL',
+      why: [`No-show of ${pct(C.noShowFlag, 0)}+ in the evening peak on ${Object.values(f.days).join(', ')} of the last ${C.windowDays} days`, `Peak no-show city-wide ${pct(r.peakNoShow)} vs ${pct(E.riders(x).find(p => p.partner !== f.partner)?.peakNoShow)} for the other partner`, `Week fill below ${pct(C.slaFill, 0)} at its ClubHouses: ${r.ridersShort} riders short × ${rs(C.penaltyPerRider)} = ${rs(r.penalty)} to claim`],
       evidence: issues.filter(i => i.type === 'rider_shortage' && f.chs.includes(i.ch) && i.createdAt.slice(0, 10) >= addDays(asOf, -6)).map(i => i.id), tier: 1 });
   }
   for (const f of E.overOrderFlags(x)) {
@@ -89,7 +89,7 @@ function build(db: Db) {
   const tq = E.today(x);
   for (const t of tq) {
     const f = flags.find(fl => fl.key === t.key);
-    if (f) { T.push({ key: t.key, tier: t.tier, title: f.title, stake: f.rs ? `${rs(f.rs)} ${f.rsKind === 'penalty' ? 'penalty due' : 'lost'}` : `${f.chs.length} ClubHouses`, rsKind: f.rsKind, href: `/patterns/${encodeURIComponent(f.key)}`, why: f.why }); continue; }
+    if (f) { T.push({ key: t.key, tier: t.tier, title: f.title, stake: f.rs ? (f.rsKind === 'recover' ? `+${rs(f.rs)} to claim` : `${rs(f.rs)} lost`) : `${f.chs.length} ClubHouses`, rsKind: f.rsKind, href: `/patterns/${encodeURIComponent(f.key)}`, why: f.why }); continue; }
     const [kind, id] = t.key.split(':'), c = ch.find(c => c.id === id);
     if (kind === 'promise' && c) T.push({ key: t.key, tier: 2, title: `${c.name}: ${pct(c.promise.on30, 0)} of orders under 30 min`, stake: `${pct(c.promise.on30, 0)}`, rsKind: '', href: `/clubhouses/${id}`, ch: id, why: [`Below ${pct(C.health.promise.bad, 0)} over ${C.windowDays} days`] });
     if (kind === 'wastage' && c) T.push({ key: t.key, tier: 3, title: `${c.name}: ${pct(c.inventory.writeOffPct)} of fresh stock thrown away`, stake: `${rs(t.rs)} lost`, rsKind: 'lost', href: `/inventory?ch=${id}`, ch: id, why: [`Above ${pct(C.health.wastage.bad, 0)}`] });
@@ -101,11 +101,11 @@ function build(db: Db) {
     if (kind === 'launch') { const l = db.launches.find(l => l.id === id)!, r = E.launch(x, l);
       T.push({ key: t.key, tier: 4, title: `${l.name} launch stuck at ${stageLabel(C, l.stage)}`, stake: `${r.over}d over`, rsKind: '', href: `/launches#${id}`, why: [`${r.days} days in stage, limit ${r.limit}`] }); }
   }
-  // breached SLA issues: up to 3 reserved slots, never above tier 1
+  // breached SLA issues: up to 3 reserved slots, most hours over first, placed after the promise tiers
   const inFlags = new Set(flags.flatMap(f => f.evidence));
-  const reserved = breached.filter(i => !inFlags.has(i.id)).sort((a, b) => a.createdAt.localeCompare(b.createdAt)).slice(0, 3).map(i => ({ key: 'issue:' + i.id, tier: 3, title: `${TAXONOMY[i.type as IssueType].label} at ${chName(i.ch)}: open ${Math.round(hoursOpen(i))}h`, stake: `${Math.round(hoursOpen(i) - i.slaH)}h over SLA`, rsKind: '', href: `/issues?id=${i.id}`, why: [i.summary, `Owner ${i.owner}, SLA ${i.slaH}h`], sla: true }));
-  const tier1 = T.filter(r => r.tier === 1), rest = T.filter(r => r.tier > 1);
-  const queue = [...tier1, ...reserved, ...rest].slice(0, 12);
+  const reserved = breached.filter(i => !inFlags.has(i.id)).sort((a, b) => (hoursOpen(b) - b.slaH) - (hoursOpen(a) - a.slaH)).slice(0, 3).map(i => ({ key: 'issue:' + i.id, tier: 3, title: `${TAXONOMY[i.type as IssueType].label} at ${chName(i.ch)}: open ${Math.round(hoursOpen(i))}h`, stake: `${Math.round(hoursOpen(i) - i.slaH)}h over SLA`, rsKind: '', href: `/issues?id=${i.id}`, why: [i.summary, `Owner ${i.owner}, SLA ${i.slaH}h`], sla: true }));
+  const head = T.filter(r => r.tier <= 2), rest = T.filter(r => r.tier > 2);
+  const queue = [...head, ...reserved, ...rest].slice(0, 12);
 
   // ---- city
   const orders7 = ch.reduce((a, c) => a + c.promise.n, 0);

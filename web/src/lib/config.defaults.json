@@ -53,7 +53,7 @@
   },
   "bands": {
     "green": 80,
-    "amber": 50
+    "amber": 70
   },
   "mornings": {
     "activeShare": 0.82,
@@ -124,5 +124,10 @@
     "rosterPct": 0.8
   },
   "lotMinRejected": 5,
-  "accuracyMin": 0.97
+  "accuracyMin": 0.97,
+  "on30Tone": {
+    "good": 0.9,
+    "bad": 0.85
+  },
+  "pickRateStd": 90
 }

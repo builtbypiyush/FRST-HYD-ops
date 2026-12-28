@@ -11,7 +11,7 @@ export default async function Settings() {
   const tables = ['orders', 'stock', 'lots', 'rider_hours', 'pick_shifts', 'counts', 'subs', 'drops', 'messages'] as const;
   return <>
     <PageHeader eyebrow="Settings" title="Thresholds, data and setup" />
-    <Card title="Thresholds" sub="changes apply everywhere at once"><Thresholds cfg={{ coldDwellMin: C.coldDwellMin, noShowFlag: C.noShowFlag, slaFill: C.slaFill, penaltyPerRider: C.penaltyPerRider, riderHourCost: C.riderHourCost, overOrderRatio: C.overOrderRatio, lotRejectShare: C.lotRejectShare, costRatio: C.costRatio, shiftFillMin: C.shiftFillMin, accuracyMin: C.accuracyMin }} /></Card>
+    <Card title="Thresholds" sub="changes apply everywhere at once"><Thresholds cfg={{ coldDwellMin: C.coldDwellMin, noShowFlag: C.noShowFlag, slaFill: C.slaFill, penaltyPerRider: C.penaltyPerRider, riderHourCost: C.riderHourCost, overOrderRatio: C.overOrderRatio, lotRejectShare: C.lotRejectShare, costRatio: C.costRatio, shiftFillMin: C.shiftFillMin, accuracyMin: C.accuracyMin, pickRateStd: C.pickRateStd }} /></Card>
     <Card title="Data" sub={db.meta.isDemo ? 'demo data' : 'imported'}>
       <div className="tw"><table><thead><tr><th>Table</th><th className="n">Rows</th><th></th></tr></thead>
         <tbody>{tables.map(t => <tr key={t}><td>{t}</td><td className="n">{db[t].rows.length.toLocaleString('en-IN')}</td><td><a className="btn" href={`/api/export/${t}`}>Export CSV</a></td></tr>)}</tbody></table></div>
