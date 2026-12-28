@@ -84,7 +84,7 @@ function build(db: Db) {
   }
 
   // ---- Today queue: strict tiers, label + stake + why
-  type Row = { key: string; tier: number; title: string; stake: string; rsKind: string; href: string; why: string[]; ch?: string };
+  type Row = { key: string; tier: number; title: string; stake: string; rsKind: string; href: string; why: string[]; ch?: string; sla?: boolean };
   const T: Row[] = [];
   const tq = E.today(x);
   for (const t of tq) {
@@ -102,7 +102,8 @@ function build(db: Db) {
       T.push({ key: t.key, tier: 4, title: `${l.name} launch stuck at ${stageLabel(C, l.stage)}`, stake: `${r.over}d over`, rsKind: '', href: `/launches#${id}`, why: [`${r.days} days in stage, limit ${r.limit}`] }); }
   }
   // breached SLA issues: up to 3 reserved slots, never above tier 1
-  const reserved = breached.slice().sort((a, b) => a.createdAt.localeCompare(b.createdAt)).slice(0, 3).map(i => ({ key: 'issue:' + i.id, tier: 3, title: `${TAXONOMY[i.type as IssueType].label} at ${chName(i.ch)}: open ${Math.round(hoursOpen(i))}h`, stake: `${Math.round(hoursOpen(i) - i.slaH)}h over SLA`, rsKind: '', href: `/issues?id=${i.id}`, why: [i.summary, `Owner ${i.owner}, SLA ${i.slaH}h`] }));
+  const inFlags = new Set(flags.flatMap(f => f.evidence));
+  const reserved = breached.filter(i => !inFlags.has(i.id)).sort((a, b) => a.createdAt.localeCompare(b.createdAt)).slice(0, 3).map(i => ({ key: 'issue:' + i.id, tier: 3, title: `${TAXONOMY[i.type as IssueType].label} at ${chName(i.ch)}: open ${Math.round(hoursOpen(i))}h`, stake: `${Math.round(hoursOpen(i) - i.slaH)}h over SLA`, rsKind: '', href: `/issues?id=${i.id}`, why: [i.summary, `Owner ${i.owner}, SLA ${i.slaH}h`], sla: true }));
   const tier1 = T.filter(r => r.tier === 1), rest = T.filter(r => r.tier > 1);
   const queue = [...tier1, ...reserved, ...rest].slice(0, 12);
 
@@ -125,7 +126,7 @@ export const hh = (h: number) => String(h % 24).padStart(2, '0') + ':00';
 export { inWin, daysBetween };
 
 // delivered streets for the map: share under 30 min per grid cell in the window
-export function cellStats(v: ReturnType<typeof getEngine>, ch?: string, filter?: (o: import('./data').Order) => boolean) {
+export function cellStats(v: ReturnType<typeof getEngine>, ch?: string, filter?: (o: import('./data').Order) => boolean, minN = 5) {
   const m = new Map<number, { n: number; ok: number }>();
   const os = ch ? v.D.ordersBy.get(ch) || [] : v.D.orders;
   for (const o of os) {
@@ -133,7 +134,7 @@ export function cellStats(v: ReturnType<typeof getEngine>, ch?: string, filter?:
     let e = m.get(o.cell); if (!e) m.set(o.cell, (e = { n: 0, ok: 0 }));
     e.n++; if (E.total(o) <= 30) e.ok++;
   }
-  return [...m.entries()].filter(([, e]) => e.n >= 5).map(([i, e]) => ({ lat: v.db.cells[i][0], lon: v.db.cells[i][1], v: e.ok / e.n, n: e.n }));
+  return [...m.entries()].filter(([, e]) => e.n >= minN).map(([i, e]) => ({ lat: v.db.cells[i][0], lon: v.db.cells[i][1], v: e.ok / e.n, n: e.n }));
 }
 export function mapPoints(v: ReturnType<typeof getEngine>) {
   return v.ch.map(c => ({ id: c.id, name: c.name, lat: c.lat, lon: c.lon, band: c.health.band, label: c.id.slice(2), href: `/clubhouses/${c.id}` }));

@@ -39,8 +39,8 @@ export default async function Detail({ params }: { params: Promise<{ id: string 
     <Card title="Delivered streets"><MapView height={360} points={[{ id: h.id, name: h.name, lat: h.lat, lon: h.lon, band: h.health.band, label: h.id.slice(2), href: '#' }]} cells={cellStats(v, h.id)} /></Card>
     <div className="grid g2">
       <Card title="Riders by partner">
-        <table><thead><tr><th>Partner</th><th className="n">No-show</th><th className="n">Peak no-show</th><th className="n">Short slots</th><th className="n">Penalty</th></tr></thead>
-          <tbody>{h.riders.map(r => <tr key={r.partner}><td>{r.name}</td><td className="n">{pct(r.noShow)}</td><td className="n">{pct(r.peakNoShow)}</td><td className="n">{r.slotsShort}</td><td className="n">{rs(r.penalty)}</td></tr>)}</tbody></table></Card>
+        <div className="tw"><table><thead><tr><th>Partner</th><th className="n">No-show</th><th className="n">Peak no-show</th><th className="n">Short slots</th><th className="n">Penalty</th></tr></thead>
+          <tbody>{h.riders.map(r => <tr key={r.partner}><td>{r.name}</td><td className="n">{pct(r.noShow)}</td><td className="n">{pct(r.peakNoShow)}</td><td className="n">{r.slotsShort}</td><td className="n">{rs(r.penalty)}</td></tr>)}</tbody></table></div></Card>
       <Card title="Quality and floor">
         <table><tbody>
           <tr><td>Inbound QC reject</td><td className="n">{pct(h.quality.qcReject)}</td></tr>
@@ -53,7 +53,7 @@ export default async function Detail({ params }: { params: Promise<{ id: string 
         </tbody></table></Card>
     </div>
     <Card title="Open issues" sub={`${open.length}`}>
-      {open.length ? <table><tbody>{open.slice(0, 12).map(i => <tr key={i.id}><td className="num muted">{i.id}</td><td>{TAXONOMY[i.type as IssueType].label}</td><td>{i.summary}</td><td className="n">{Math.round(v.hoursOpen(i))}h / {i.slaH}h</td></tr>)}</tbody></table> : <p className="muted">None open.</p>}
+      {open.length ? <div className="tw"><table><tbody>{open.slice(0, 12).map(i => <tr key={i.id}><td className="num muted">{i.id}</td><td>{TAXONOMY[i.type as IssueType].label}</td><td>{i.summary}</td><td className="n">{Math.round(v.hoursOpen(i))}h / {i.slaH}h</td></tr>)}</tbody></table></div> : <p className="muted">None open.</p>}
       <p className="read"><Link href={`/issues?ch=${id}`}>All issues for {h.name}</Link></p></Card>
   </>;
 }

@@ -42,9 +42,12 @@ export function Hours({ rows, max, color, label }: { rows: { h: number; v: numbe
   </div>;
 }
 export const PARTS: [string, string, string][] = [['pick', 'Pick', 'var(--seq-300)'], ['qc', 'QC and pack', 'var(--seq-200)'], ['wait', 'Rider wait', 'var(--warn)'], ['ride', 'Ride', 'var(--seq-500)'], ['door', 'Gate and door', 'var(--seq-700)']];
-export function TimeSplit({ parts }: { parts: Record<string, number> | null }) {
+export function SplitLegend() {
+  return <div className="legend">{PARTS.map(([k, l, c]) => <span key={k}><i style={{ background: c }} />{l}</span>)}</div>;
+}
+export function TimeSplit({ parts, compact }: { parts: Record<string, number> | null; compact?: boolean }) {
   if (!parts) return <p className="muted">Not enough data</p>;
   const t = Object.values(parts).reduce((a, b) => a + b, 0);
   return <div><div className="stack">{PARTS.map(([k, l, c]) => <span key={k} title={`${l} ${parts[k]} min`} style={{ width: `${parts[k] / t * 100}%`, background: c }}>{parts[k] / t > 0.09 ? parts[k] : ''}</span>)}</div>
-    <div className="legend">{PARTS.map(([k, l, c]) => <span key={k}><i style={{ background: c }} />{l} {parts[k]} min</span>)}</div></div>;
+    {compact ? null : <div className="legend">{PARTS.map(([k, l, c]) => <span key={k}><i style={{ background: c }} />{l} {parts[k]} min</span>)}</div>}</div>;
 }

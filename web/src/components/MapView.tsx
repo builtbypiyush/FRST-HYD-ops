@@ -25,6 +25,7 @@ export default function MapView({ points, launches = [], cells = [], legend, hei
         layers: { micro: { on: false }, areas: { on: false }, corp: { on: false }, wards: { on: false }, pins: { on: false }, com: { on: false }, places: { on: true }, lm: { on: false } },
         onProgress: (b: number) => setMsg(`Loading map… ${(b / 1048576).toFixed(1)} MB`), onError: () => setMsg('Map data could not load'),
         onReady: (a: Api) => {
+          if (dead) return;   // React may have unmounted this map while the data was loading
           setMsg('');
           const m = a.map, rd = L.canvas({ pane: 'hex' });
           const col = (v: number) => (v >= 0.9 ? 'var(--good)' : v >= 0.8 ? 'var(--warn)' : 'var(--bad)');
@@ -40,11 +41,12 @@ export default function MapView({ points, launches = [], cells = [], legend, hei
           for (const p of launches) { all.push([p.lat, p.lon]);
             L.marker([p.lat, p.lon], { pane: 'store', icon: L.divIcon({ className: '', html: `<a class="chm launch" href="${p.href}" aria-label="${p.name} launch">${p.label}</a>`, iconSize: [36, 24], iconAnchor: [18, 12] }) })
               .bindTooltip(`${p.name}: launch`, { direction: 'top', offset: [0, -12] }).addTo(m); }
-          if (all.length) setTimeout(() => { m.invalidateSize(); m.fitBounds(L.latLngBounds(all).pad(all.length > 1 ? 0.25 : 2), { maxZoom: 14 }); }, 200);
+          if (all.length) setTimeout(() => { if (dead) return; m.stop(); m.options.zoomSnap = 0.25; m.invalidateSize(); m.fitBounds(L.latLngBounds(all).pad(all.length > 1 ? 0.04 : 2), { maxZoom: 14, animate: false }); (el.current as HTMLDivElement & { _z?: number })._z = m.getZoom(); }, 350);
         } });
     })().catch(() => setMsg('Map could not load'));
     return () => { dead = true; try { api?.map.remove(); } catch { /* already gone */ } };
-  }, [points, launches, cells]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);   // built once per mount; props come from the server and do not change
   return <div><div ref={el} className="mapbox" style={height ? { height } : undefined}>{msg ? <div className="load">{msg}</div> : null}</div>
     {legend ? <p className="read" style={{ fontSize: 13 }}>{legend}</p> : null}</div>;
 }

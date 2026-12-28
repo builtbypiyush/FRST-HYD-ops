@@ -43,7 +43,8 @@ export function seedIssues(db: Db): Issue[] {
     if (!type) continue;
     const is = toIssue(m, type, out.length + 1);
     const h = [...m.id].reduce((a, ch) => a * 31 + ch.charCodeAt(0), 7) % 100;
-    if (m.date < cutoff || (m.date < asOf && h < 40)) { is.status = 'resolved'; is.resolvedAt = is.createdAt; is.note = 'Closed in shift (demo)'; }
+    // demo: most issues older than today were closed in their shift; a few stay open past SLA
+    if (m.date < cutoff || (m.date < asOf && h < 75) || (m.date === asOf && h < 30)) { is.status = 'resolved'; is.resolvedAt = is.createdAt; is.note = 'Closed in shift (demo)'; }
     out.push(is);
   }
   return out;

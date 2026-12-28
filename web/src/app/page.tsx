@@ -23,7 +23,7 @@ export default async function Today() {
       <ol className="q">{v.queue.map((q, i) => <li key={q.key}>
         <span className="rk">{i + 1}</span>
         <div className="tt"><Link href={q.href} prefetch={false}>{q.title}</Link>
-          <div className="meta">Tier {q.tier}: {['', 'hits several ClubHouses', 'the promise', 'stock, wastage and SLA', 'people and launches'][q.tier]}</div>
+          <div className="meta">{'sla' in q && q.sla ? 'Kept slot: oldest issue past SLA' : `Tier ${q.tier}: ${['', 'hits several ClubHouses', 'the promise', 'stock and wastage', 'people and launches'][q.tier]}`}</div>
           {q.why.length ? <details><summary>Why ranked here</summary><ul>{q.why.map((w, j) => <li key={j}>{w}</li>)}</ul></details> : null}</div>
         <div className="stake">{q.stake}</div>
       </li>)}</ol>

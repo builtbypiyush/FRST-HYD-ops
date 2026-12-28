@@ -11,11 +11,11 @@ export default async function Riders() {
       const q = rs_.reduce((a, r) => a + r.requested, 0), l = rs_.reduce((a, r) => a + r.logged, 0); out.push({ h, v: q ? 1 - l / q : null, tip: `${hh(h)}: ${pct(q ? 1 - l / q : null, 0)} no-show` }); } return out; };
   return <>
     <PageHeader eyebrow="B2 · Riders and 3PL" title="Riders asked for vs riders who came" sub="Two fictional 3PL partners. Every slot below the contract fill rate turns into a rupee penalty for the weekly review." />
-    <div className="grid g2" style={{ marginBottom: 16 }}>{v.riders.map(r => <Tile key={r.partner} label={r.name} value={`${pct(r.noShow)} no-show`} tone={r.peakNoShow != null && r.peakNoShow >= C.noShowFlag ? 'bad' : 'good'}
+    <div className="grid g2" style={{ marginBottom: 16 }}>{v.riders.map(r => <Tile key={r.partner} label={r.name} value={`${pct(r.noShow)} no-show`} tone={v.flags.some(f => f.key.startsWith(`3pl:${r.partner}:`)) || (r.peakNoShow != null && r.peakNoShow >= C.noShowFlag) ? 'bad' : r.peakNoShow != null && r.peakNoShow >= 0.1 ? 'warn' : 'good'}
       sub={`Evening peak ${pct(r.peakNoShow)} · ${r.slotsShort} short slots · ${rs(r.penalty)} penalty due · ₹${r.costPerOrder} a delivery`}
       explain={<Explain title="Penalty" formula={`for each ClubHouse-hour where logged < ${C.slaFill * 100}% of requested:\n  riders short = ceil(requested × ${C.slaFill} − logged)\npenalty = Σ riders short × ₹${C.penaltyPerRider}`}>Contract terms are assumptions, editable in Settings. Cost a delivery = rider-hours × ₹{C.riderHourCost} ÷ deliveries.</Explain>} />)}</div>
     <Card title="No-show by hour" sub="share of requested riders who did not log in">
-      {v.riders.map(r => <div key={r.partner} style={{ marginBottom: 12 }}><b style={{ fontSize: 14 }}>{r.name}</b><Hours label={`${r.name} no-show by hour`} max={0.5} rows={byHour(r.partner).map(x => ({ ...x, tone: x.v != null && x.v >= C.noShowFlag ? 'bad' : x.v != null && x.v >= 0.1 ? 'warn' : 'good' }))} /></div>)}
+      {v.riders.map(r => <div key={r.partner} style={{ marginBottom: 12 }}><b style={{ fontSize: 14 }}>{r.name}</b><Hours label={`${r.name} no-show by hour`} max={0.3} rows={byHour(r.partner).map(x => ({ ...x, tone: x.v != null && x.v >= C.noShowFlag ? 'bad' : x.v != null && x.v >= 0.1 ? 'warn' : 'none' }))} /></div>)}
     </Card>
     <Card title="By ClubHouse">
       <div className="tw"><table><thead><tr><th>ClubHouse</th><th>Partner</th><th className="n">Requested</th><th className="n">Logged in</th><th className="n">No-show</th><th className="n">Peak no-show</th><th className="n">Median pickup wait</th><th className="n">Penalty</th></tr></thead>

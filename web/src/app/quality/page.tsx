@@ -16,13 +16,13 @@ export default async function Quality() {
     </Card>
     <div className="grid g2">
       <Card title="By ClubHouse">
-        <table><thead><tr><th>ClubHouse</th><th className="n">Inbound reject</th><th className="n">Cold chain over {C.coldDwellMin}m</th><th className="n">Refunds /100</th></tr></thead>
+        <div className="tw"><table><thead><tr><th>ClubHouse</th><th className="n">Inbound reject</th><th className="n">Cold chain over {C.coldDwellMin}m</th><th className="n">Refunds /100</th></tr></thead>
           <tbody>{v.ch.map(h => <tr key={h.id}><td>{h.name}</td><td className="n">{pct(h.quality.qcReject)}</td><td className="n">{pct(h.quality.coldBreach)}</td>
-            <td className={`n tx-${toneOf('lower', h.quality.refundsPer100, C.health.quality.good, C.health.quality.bad)}`}>{h.quality.refundsPer100?.toFixed(2)}</td></tr>)}</tbody></table>
+            <td className={`n tx-${toneOf('lower', h.quality.refundsPer100, C.health.quality.good, C.health.quality.bad)}`}>{h.quality.refundsPer100?.toFixed(2)}</td></tr>)}</tbody></table></div>
         <p className="read">Cold chain: minutes a chilled order spends from QC to the door, counting the wait for a rider. Above {C.coldDwellMin} minutes dairy is at risk in Hyderabad heat.</p></Card>
       <Card title="By supplier" sub="inbound QC, last 7 days">
-        <table><thead><tr><th>Supplier</th><th className="n">Batches</th><th className="n">Units</th><th className="n">Rejected</th></tr></thead>
-          <tbody>{v.suppliers.sort((a, b) => b.rate - a.rate).map(s => <tr key={s.sup}><td>{s.name}</td><td className="n">{s.lots}</td><td className="n">{s.qty.toLocaleString('en-IN')}</td><td className={`n ${s.rate > 0.04 ? 'tx-bad' : ''}`}>{pct(s.rate)}</td></tr>)}</tbody></table></Card>
+        <div className="tw"><table><thead><tr><th>Supplier</th><th className="n">Batches</th><th className="n">Units</th><th className="n">Rejected</th></tr></thead>
+          <tbody>{v.suppliers.sort((a, b) => b.rate - a.rate).map(s => <tr key={s.sup}><td>{s.name}</td><td className="n">{s.lots}</td><td className="n">{s.qty.toLocaleString('en-IN')}</td><td className={`n ${s.rate > 0.04 ? 'tx-bad' : ''}`}>{pct(s.rate)}</td></tr>)}</tbody></table></div></Card>
     </div>
   </>;
 }
