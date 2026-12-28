@@ -201,7 +201,7 @@ for d in days:
                 ns = 0.05 if pid == 'P1' else 0.07
                 if pid == 'P2' and d >= P2_NOSHOW_FROM and 19 <= h <= 21 and chid in ('CH05', 'CH06', 'CH01'):
                     ns = 0.45
-                if (d, h) in RAIN: ns += 0.15
+                if (d, h) in RAIN: ns += 0.08 if chid != 'CH03' else 0.2
                 logged[pid] = sum(1 for _ in range(req[pid]) if R.random() > ns)
                 rider_hours.append([chid, d.isoformat(), h, pid, req[pid], logged[pid]])
             avail = max(0.5, (logged['P1'] + logged['P2']) * 60 * 1.3 / cycle)
@@ -222,8 +222,8 @@ for d in days:
                 pick = lines / PICK_LPM * lognorm(1, 0.2) + max(0, (pick_util - 0.75)) * 9 * R.random()
                 qc = lognorm(1.4, 0.3)
                 rain = (d, h) in RAIN
-                wait = lognorm(2.2, 0.45) + max(0, util - 0.8) * 14 * R.random() + (4 if rain else 0) * R.random()
-                kmh = KMH[h] * (0.78 if rain else 1.0)
+                wait = lognorm(2.2, 0.45) + max(0, util - 0.8) * 14 * R.random() + ((7 if chid == 'CH03' else 2) if rain else 0) * R.random()
+                kmh = KMH[h] * ((0.72 if chid == 'CH03' else 0.88) if rain else 1.0)
                 ride = road / kmh * 60 * lognorm(1, 0.15)
                 door = lognorm(2.4 if R.random() < 0.7 else 1.2, 0.35)
                 total = pick + qc + wait + ride + door

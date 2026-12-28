@@ -4,12 +4,13 @@ import type { Config } from '../config';
 import { type Data, type Order, addDays, daysBetween, inWin, window } from '../data';
 
 export const total = (o: Order) => o.pick + o.qc + o.wait + o.ride + o.door;
-// Python's round(): works on the exact binary value (toFixed does too); whole-rupee ties go to even
+// Python's round(): uses the exact binary value, and an exact tie goes to the even digit
 export function pyRound(x: number, nd = 0) {
-  if (nd > 0) return Number(x.toFixed(nd));
-  const fl = Math.floor(x);
-  if (x - fl === 0.5) return fl % 2 === 0 ? fl : fl + 1;
-  return Math.round(x);
+  const exact = Math.abs(x).toFixed(20), dot = exact.indexOf('.'), tail = exact.slice(dot + 1 + nd);
+  const tie = /^50*$/.test(tail);
+  if (!tie) return nd > 0 ? Number(x.toFixed(nd)) : Math.round(x);
+  const f = Math.pow(10, nd), lo = Math.floor(Math.abs(x) * f), even = lo % 2 === 0 ? lo : lo + 1;
+  return Math.sign(x) * even / f;
 }
 const r4 = (x: number | null) => (x == null ? null : pyRound(x, 4));
 const r1 = (x: number | null) => (x == null ? null : pyRound(x, 1));

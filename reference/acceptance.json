@@ -4,15 +4,15 @@
   "CH01": {
    "promise": {
     "n": 4305,
-    "on30": 0.8787,
-    "onEta": 0.902,
-    "p50": 22.5,
-    "p90": 31.0,
+    "on30": 0.8876,
+    "onEta": 0.9117,
+    "p50": 22.4,
+    "p90": 30.5,
     "parts": {
      "pick": 6.0,
      "qc": 1.5,
-     "wait": 4.8,
-     "ride": 8.5,
+     "wait": 4.7,
+     "ride": 8.4,
      "door": 2.2
     },
     "byHour": [
@@ -91,20 +91,20 @@
      {
       "h": 18,
       "n": 403,
-      "on30": 0.8511,
-      "wait": 4.5
+      "on30": 0.8685,
+      "wait": 4.3
      },
      {
       "h": 19,
       "n": 493,
-      "on30": 0.7383,
-      "wait": 6.9
+      "on30": 0.7748,
+      "wait": 6.4
      },
      {
       "h": 20,
       "n": 460,
-      "on30": 0.7652,
-      "wait": 6.7
+      "on30": 0.7935,
+      "wait": 6.5
      },
      {
       "h": 21,
@@ -129,16 +129,16 @@
      {
       "h": 19,
       "days": 3,
-      "need": 24.1,
-      "logged": 19.7,
-      "gap": 5
+      "need": 23.4,
+      "logged": 21.0,
+      "gap": 3
      },
      {
       "h": 20,
       "days": 4,
-      "need": 21.2,
-      "logged": 20.0,
-      "gap": 2
+      "need": 20.6,
+      "logged": 20.2,
+      "gap": 1
      }
     ]
    },
@@ -147,48 +147,48 @@
      "date": "2026-12-22",
      "h": 18,
      "n": 46,
-     "on30": 0.7391,
-     "wait": 5.4
+     "on30": 0.8913,
+     "wait": 4.0
     },
     {
      "date": "2026-12-22",
      "h": 19,
      "n": 70,
-     "on30": 0.4571,
-     "wait": 10.8
+     "on30": 0.7143,
+     "wait": 7.6
     },
     {
      "date": "2026-12-22",
      "h": 20,
      "n": 68,
-     "on30": 0.5,
-     "wait": 9.4
+     "on30": 0.6912,
+     "wait": 7.9
     }
    ],
    "riders": [
     {
      "partner": "P1",
      "requested": 1057,
-     "logged": 993,
-     "noShow": 0.0605,
-     "peakNoShow": 0.0743,
-     "slotsShort": 44,
-     "penalty": 15300,
+     "logged": 996,
+     "noShow": 0.0577,
+     "peakNoShow": 0.0642,
+     "slotsShort": 43,
+     "penalty": 14400,
      "orders": 2688,
      "waitMed": 4.1,
-     "costPerOrder": 51.7
+     "costPerOrder": 51.9
     },
     {
      "partner": "P2",
      "requested": 628,
-     "logged": 528,
-     "noShow": 0.1592,
-     "peakNoShow": 0.4153,
-     "slotsShort": 42,
-     "penalty": 30000,
+     "logged": 531,
+     "noShow": 0.1545,
+     "peakNoShow": 0.4044,
+     "slotsShort": 41,
+     "penalty": 29100,
      "orders": 1617,
      "waitMed": 4.0,
-     "costPerOrder": 45.7
+     "costPerOrder": 46.0
     }
    ],
    "inventory": {
@@ -226,7 +226,7 @@
     "shrink": 1463
    },
    "quality": {
-    "coldBreach": 0.0187,
+    "coldBreach": 0.0127,
     "refundsPer100": 0.6504,
     "qcReject": 0.021
    },
@@ -278,10 +278,10 @@
     }
    },
    "health": {
-    "score": 81.3,
+    "score": 83.1,
     "band": "green",
     "comps": {
-     "promise": 0.5247,
+     "promise": 0.584,
      "availability": 1.0,
      "wastage": 0.8843,
      "quality": 0.9398,
@@ -292,15 +292,15 @@
   "CH02": {
    "promise": {
     "n": 4032,
-    "on30": 0.8854,
-    "onEta": 0.8874,
-    "p50": 21.9,
-    "p90": 30.6,
+    "on30": 0.8916,
+    "onEta": 0.8956,
+    "p50": 21.8,
+    "p90": 30.4,
     "parts": {
      "pick": 6.1,
      "qc": 1.5,
-     "wait": 4.6,
-     "ride": 8.2,
+     "wait": 4.5,
+     "ride": 8.1,
      "door": 2.2
     },
     "byHour": [
@@ -379,20 +379,20 @@
      {
       "h": 18,
       "n": 408,
-      "on30": 0.8113,
-      "wait": 5.2
+      "on30": 0.8211,
+      "wait": 5.1
      },
      {
       "h": 19,
       "n": 430,
-      "on30": 0.8163,
-      "wait": 4.7
+      "on30": 0.8419,
+      "wait": 4.5
      },
      {
       "h": 20,
       "n": 432,
-      "on30": 0.831,
-      "wait": 5.4
+      "on30": 0.8542,
+      "wait": 5.0
      },
      {
       "h": 21,
@@ -420,48 +420,48 @@
      "date": "2026-12-22",
      "h": 18,
      "n": 52,
-     "on30": 0.5,
-     "wait": 7.5
+     "on30": 0.5769,
+     "wait": 6.1
     },
     {
      "date": "2026-12-22",
      "h": 19,
      "n": 58,
-     "on30": 0.6207,
-     "wait": 6.9
+     "on30": 0.8103,
+     "wait": 5.3
     },
     {
      "date": "2026-12-22",
      "h": 20,
      "n": 56,
-     "on30": 0.625,
-     "wait": 7.7
+     "on30": 0.8036,
+     "wait": 4.7
     }
    ],
    "riders": [
     {
      "partner": "P1",
      "requested": 984,
-     "logged": 927,
-     "noShow": 0.0579,
-     "peakNoShow": 0.0688,
-     "slotsShort": 37,
-     "penalty": 13200,
+     "logged": 933,
+     "noShow": 0.0518,
+     "peakNoShow": 0.0507,
+     "slotsShort": 36,
+     "penalty": 12000,
      "orders": 2420,
      "waitMed": 4.0,
-     "costPerOrder": 53.6
+     "costPerOrder": 54.0
     },
     {
      "partner": "P2",
      "requested": 558,
-     "logged": 508,
-     "noShow": 0.0896,
-     "peakNoShow": 0.1018,
-     "slotsShort": 40,
-     "penalty": 15000,
+     "logged": 510,
+     "noShow": 0.086,
+     "peakNoShow": 0.0898,
+     "slotsShort": 39,
+     "penalty": 14400,
      "orders": 1612,
      "waitMed": 4.0,
-     "costPerOrder": 44.1
+     "costPerOrder": 44.3
     }
    ],
    "inventory": {
@@ -555,7 +555,7 @@
     "shrink": 2288
    },
    "quality": {
-    "coldBreach": 0.0093,
+    "coldBreach": 0.0062,
     "refundsPer100": 0.5952,
     "qcReject": 0.0198
    },
@@ -607,10 +607,10 @@
     }
    },
    "health": {
-    "score": 77.6,
+    "score": 78.8,
     "band": "amber",
     "comps": {
-     "promise": 0.5693,
+     "promise": 0.6107,
      "availability": 1.0,
      "wastage": 0.73,
      "quality": 0.9619,
@@ -621,14 +621,14 @@
   "CH03": {
    "promise": {
     "n": 4075,
-    "on30": 0.8967,
-    "onEta": 0.9158,
-    "p50": 22.2,
-    "p90": 30.1,
+    "on30": 0.8888,
+    "onEta": 0.9072,
+    "p50": 22.3,
+    "p90": 30.5,
     "parts": {
      "pick": 6.2,
      "qc": 1.5,
-     "wait": 4.4,
+     "wait": 4.5,
      "ride": 8.6,
      "door": 2.2
     },
@@ -708,20 +708,20 @@
      {
       "h": 18,
       "n": 398,
-      "on30": 0.8166,
-      "wait": 4.9
+      "on30": 0.7889,
+      "wait": 5.4
      },
      {
       "h": 19,
       "n": 421,
-      "on30": 0.8741,
-      "wait": 4.2
+      "on30": 0.8527,
+      "wait": 4.4
      },
      {
       "h": 20,
       "n": 439,
-      "on30": 0.861,
-      "wait": 5.3
+      "on30": 0.8337,
+      "wait": 5.5
      },
      {
       "h": 21,
@@ -746,9 +746,9 @@
      {
       "h": 20,
       "days": 3,
-      "need": 21.6,
-      "logged": 22.3,
-      "gap": 0
+      "need": 22.0,
+      "logged": 22.0,
+      "gap": 1
      }
     ]
    },
@@ -757,48 +757,48 @@
      "date": "2026-12-22",
      "h": 18,
      "n": 57,
-     "on30": 0.5614,
-     "wait": 8.1
+     "on30": 0.3684,
+     "wait": 11.3
     },
     {
      "date": "2026-12-22",
      "h": 19,
      "n": 61,
-     "on30": 0.5574,
-     "wait": 7.0
+     "on30": 0.4098,
+     "wait": 8.8
     },
     {
      "date": "2026-12-22",
      "h": 20,
      "n": 55,
-     "on30": 0.7273,
-     "wait": 6.3
+     "on30": 0.5091,
+     "wait": 8.1
     }
    ],
    "riders": [
     {
      "partner": "P1",
      "requested": 1007,
-     "logged": 944,
-     "noShow": 0.0626,
-     "peakNoShow": 0.0848,
+     "logged": 941,
+     "noShow": 0.0655,
+     "peakNoShow": 0.0883,
      "slotsShort": 38,
-     "penalty": 15000,
+     "penalty": 15900,
      "orders": 2535,
      "waitMed": 3.9,
-     "costPerOrder": 52.1
+     "costPerOrder": 52.0
     },
     {
      "partner": "P2",
      "requested": 579,
-     "logged": 540,
-     "noShow": 0.0674,
-     "peakNoShow": 0.0625,
-     "slotsShort": 35,
-     "penalty": 11700,
+     "logged": 538,
+     "noShow": 0.0708,
+     "peakNoShow": 0.0682,
+     "slotsShort": 36,
+     "penalty": 12300,
      "orders": 1540,
      "waitMed": 3.7,
-     "costPerOrder": 49.1
+     "costPerOrder": 48.9
     }
    ],
    "inventory": {
@@ -836,7 +836,7 @@
     "shrink": 1986
    },
    "quality": {
-    "coldBreach": 0.0114,
+    "coldBreach": 0.0158,
     "refundsPer100": 0.4172,
     "qcReject": 0.0186
    },
@@ -888,10 +888,10 @@
     }
    },
    "health": {
-    "score": 79.2,
+    "score": 77.6,
     "band": "amber",
     "comps": {
-     "promise": 0.6447,
+     "promise": 0.592,
      "availability": 1.0,
      "wastage": 0.7136,
      "quality": 1.0,
@@ -902,14 +902,14 @@
   "CH04": {
    "promise": {
     "n": 2704,
-    "on30": 0.9201,
-    "onEta": 0.9353,
+    "on30": 0.9257,
+    "onEta": 0.9412,
     "p50": 22.1,
-    "p90": 29.3,
+    "p90": 29.1,
     "parts": {
      "pick": 6.0,
      "qc": 1.5,
-     "wait": 4.2,
+     "wait": 4.1,
      "ride": 8.5,
      "door": 2.2
     },
@@ -989,20 +989,20 @@
      {
       "h": 18,
       "n": 277,
-      "on30": 0.8556,
-      "wait": 4.6
+      "on30": 0.8736,
+      "wait": 4.3
      },
      {
       "h": 19,
       "n": 271,
-      "on30": 0.893,
-      "wait": 4.3
+      "on30": 0.9188,
+      "wait": 4.1
      },
      {
       "h": 20,
       "n": 274,
-      "on30": 0.9088,
-      "wait": 4.2
+      "on30": 0.9197,
+      "wait": 4.1
      },
      {
       "h": 21,
@@ -1030,48 +1030,48 @@
      "date": "2026-12-22",
      "h": 18,
      "n": 30,
-     "on30": 0.6667,
-     "wait": 6.2
+     "on30": 0.8333,
+     "wait": 4.1
     },
     {
      "date": "2026-12-22",
      "h": 19,
      "n": 40,
-     "on30": 0.6,
-     "wait": 7.4
+     "on30": 0.775,
+     "wait": 6.2
     },
     {
      "date": "2026-12-22",
      "h": 20,
      "n": 27,
-     "on30": 0.8519,
-     "wait": 4.2
+     "on30": 0.963,
+     "wait": 3.1
     }
    ],
    "riders": [
     {
      "partner": "P1",
      "requested": 697,
-     "logged": 662,
-     "noShow": 0.0502,
+     "logged": 663,
+     "noShow": 0.0488,
      "peakNoShow": 0.0459,
      "slotsShort": 31,
-     "penalty": 10500,
+     "penalty": 10200,
      "orders": 1692,
      "waitMed": 3.6,
-     "costPerOrder": 54.8
+     "costPerOrder": 54.9
     },
     {
      "partner": "P2",
      "requested": 395,
-     "logged": 370,
-     "noShow": 0.0633,
+     "logged": 371,
+     "noShow": 0.0608,
      "peakNoShow": 0.0862,
-     "slotsShort": 22,
-     "penalty": 7500,
+     "slotsShort": 21,
+     "penalty": 7200,
      "orders": 1012,
-     "waitMed": 3.7,
-     "costPerOrder": 51.2
+     "waitMed": 3.6,
+     "costPerOrder": 51.3
     }
    ],
    "inventory": {
@@ -1109,7 +1109,7 @@
     "shrink": 4236
    },
    "quality": {
-    "coldBreach": 0.0073,
+    "coldBreach": 0.0059,
     "refundsPer100": 0.9246,
     "qcReject": 0.0151
    },
@@ -1161,10 +1161,10 @@
     }
    },
    "health": {
-    "score": 81.8,
+    "score": 82.9,
     "band": "green",
     "comps": {
-     "promise": 0.8007,
+     "promise": 0.838,
      "availability": 1.0,
      "wastage": 0.7393,
      "quality": 0.8302,
@@ -1175,14 +1175,14 @@
   "CH05": {
    "promise": {
     "n": 2428,
-    "on30": 0.8904,
-    "onEta": 0.9114,
+    "on30": 0.9012,
+    "onEta": 0.9222,
     "p50": 22.1,
-    "p90": 30.5,
+    "p90": 30.0,
     "parts": {
      "pick": 5.9,
      "qc": 1.4,
-     "wait": 4.5,
+     "wait": 4.4,
      "ride": 8.5,
      "door": 2.2
     },
@@ -1262,20 +1262,20 @@
      {
       "h": 18,
       "n": 229,
-      "on30": 0.8253,
-      "wait": 4.7
+      "on30": 0.8646,
+      "wait": 4.4
      },
      {
       "h": 19,
       "n": 276,
-      "on30": 0.7935,
-      "wait": 5.7
+      "on30": 0.808,
+      "wait": 5.6
      },
      {
       "h": 20,
       "n": 275,
-      "on30": 0.7673,
-      "wait": 7.1
+      "on30": 0.8145,
+      "wait": 6.7
      },
      {
       "h": 21,
@@ -1300,8 +1300,8 @@
      {
       "h": 20,
       "days": 4,
-      "need": 12.7,
-      "logged": 11.8,
+      "need": 12.5,
+      "logged": 12.2,
       "gap": 1
      }
     ]
@@ -1311,48 +1311,48 @@
      "date": "2026-12-22",
      "h": 18,
      "n": 22,
-     "on30": 0.4545,
-     "wait": 7.7
+     "on30": 0.8636,
+     "wait": 4.6
     },
     {
      "date": "2026-12-22",
      "h": 19,
      "n": 36,
-     "on30": 0.3056,
-     "wait": 8.1
+     "on30": 0.4167,
+     "wait": 7.0
     },
     {
      "date": "2026-12-22",
      "h": 20,
      "n": 35,
-     "on30": 0.4,
-     "wait": 11.5
+     "on30": 0.7714,
+     "wait": 8.0
     }
    ],
    "riders": [
     {
      "partner": "P1",
      "requested": 644,
-     "logged": 614,
-     "noShow": 0.0466,
-     "peakNoShow": 0.0511,
+     "logged": 617,
+     "noShow": 0.0419,
+     "peakNoShow": 0.0455,
      "slotsShort": 26,
-     "penalty": 9000,
+     "penalty": 8100,
      "orders": 1495,
      "waitMed": 3.7,
-     "costPerOrder": 57.5
+     "costPerOrder": 57.8
     },
     {
      "partner": "P2",
      "requested": 365,
-     "logged": 309,
-     "noShow": 0.1534,
-     "peakNoShow": 0.3832,
+     "logged": 311,
+     "noShow": 0.1479,
+     "peakNoShow": 0.3738,
      "slotsShort": 32,
-     "penalty": 16800,
+     "penalty": 16200,
      "orders": 933,
      "waitMed": 3.6,
-     "costPerOrder": 46.4
+     "costPerOrder": 46.7
     }
    ],
    "inventory": {
@@ -1397,7 +1397,7 @@
     "shrink": 1162
    },
    "quality": {
-    "coldBreach": 0.0137,
+    "coldBreach": 0.0084,
     "refundsPer100": 0.9885,
     "qcReject": 0.0215
    },
@@ -1449,10 +1449,10 @@
     }
    },
    "health": {
-    "score": 72.8,
+    "score": 74.9,
     "band": "amber",
     "comps": {
-     "promise": 0.6027,
+     "promise": 0.6747,
      "availability": 1.0,
      "wastage": 0.5536,
      "quality": 0.8046,
@@ -1463,15 +1463,15 @@
   "CH06": {
    "promise": {
     "n": 2399,
-    "on30": 0.8249,
-    "onEta": 0.8474,
+    "on30": 0.8312,
+    "onEta": 0.8566,
     "p50": 23.8,
-    "p90": 33.1,
+    "p90": 32.7,
     "parts": {
      "pick": 6.5,
      "qc": 1.5,
      "wait": 5.5,
-     "ride": 8.9,
+     "ride": 8.8,
      "door": 2.2
     },
     "byHour": [
@@ -1550,20 +1550,20 @@
      {
       "h": 18,
       "n": 238,
-      "on30": 0.7437,
-      "wait": 5.7
+      "on30": 0.7647,
+      "wait": 5.4
      },
      {
       "h": 19,
       "n": 278,
-      "on30": 0.6223,
-      "wait": 8.2
+      "on30": 0.6367,
+      "wait": 8.1
      },
      {
       "h": 20,
       "n": 231,
-      "on30": 0.8052,
-      "wait": 6.4
+      "on30": 0.8312,
+      "wait": 6.2
      },
      {
       "h": 21,
@@ -1602,16 +1602,16 @@
      {
       "h": 19,
       "days": 6,
-      "need": 12.7,
+      "need": 12.4,
       "logged": 10.8,
       "gap": 2
      },
      {
       "h": 20,
       "days": 3,
-      "need": 11.2,
+      "need": 10.8,
       "logged": 10.0,
-      "gap": 2
+      "gap": 1
      }
     ]
    },
@@ -1620,22 +1620,22 @@
      "date": "2026-12-22",
      "h": 18,
      "n": 40,
-     "on30": 0.225,
-     "wait": 9.4
+     "on30": 0.35,
+     "wait": 7.6
     },
     {
      "date": "2026-12-22",
      "h": 19,
      "n": 39,
-     "on30": 0.1795,
-     "wait": 12.9
+     "on30": 0.2821,
+     "wait": 11.8
     },
     {
      "date": "2026-12-22",
      "h": 20,
      "n": 30,
-     "on30": 0.4,
-     "wait": 9.7
+     "on30": 0.6,
+     "wait": 8.7
     }
    ],
    "riders": [
@@ -1654,14 +1654,14 @@
     {
      "partner": "P2",
      "requested": 302,
-     "logged": 235,
-     "noShow": 0.2219,
+     "logged": 236,
+     "noShow": 0.2185,
      "peakNoShow": 0.5111,
      "slotsShort": 35,
-     "penalty": 20100,
+     "penalty": 19800,
      "orders": 933,
-     "waitMed": 4.5,
-     "costPerOrder": 35.3
+     "waitMed": 4.4,
+     "costPerOrder": 35.4
     }
    ],
    "inventory": {
@@ -1691,7 +1691,7 @@
     "shrink": 1353
    },
    "quality": {
-    "coldBreach": 0.0251,
+    "coldBreach": 0.019,
     "refundsPer100": 0.917,
     "qcReject": 0.0178
    },
@@ -1743,10 +1743,10 @@
     }
    },
    "health": {
-    "score": 65.9,
+    "score": 67.1,
     "band": "amber",
     "comps": {
-     "promise": 0.166,
+     "promise": 0.208,
      "availability": 0.995,
      "wastage": 0.9871,
      "quality": 0.8332,
@@ -1757,15 +1757,15 @@
   "CH07": {
    "promise": {
     "n": 1564,
-    "on30": 0.8651,
-    "onEta": 0.9015,
+    "on30": 0.874,
+    "onEta": 0.9105,
     "p50": 22.5,
-    "p90": 31.3,
+    "p90": 30.9,
     "parts": {
      "pick": 5.9,
      "qc": 1.5,
-     "wait": 4.6,
-     "ride": 9.1,
+     "wait": 4.5,
+     "ride": 9.0,
      "door": 2.1
     },
     "byHour": [
@@ -1844,20 +1844,20 @@
      {
       "h": 18,
       "n": 164,
-      "on30": 0.7012,
-      "wait": 5.2
+      "on30": 0.7683,
+      "wait": 4.9
      },
      {
       "h": 19,
       "n": 165,
-      "on30": 0.7212,
-      "wait": 6.4
+      "on30": 0.7333,
+      "wait": 6.1
      },
      {
       "h": 20,
       "n": 159,
-      "on30": 0.805,
-      "wait": 4.5
+      "on30": 0.8113,
+      "wait": 4.4
      },
      {
       "h": 21,
@@ -1907,48 +1907,48 @@
      "date": "2026-12-22",
      "h": 18,
      "n": 26,
-     "on30": 0.2308,
-     "wait": 8.5
+     "on30": 0.6538,
+     "wait": 6.5
     },
     {
      "date": "2026-12-22",
      "h": 19,
      "n": 20,
-     "on30": 0.75,
-     "wait": 5.9
+     "on30": 0.85,
+     "wait": 4.0
     },
     {
      "date": "2026-12-22",
      "h": 20,
      "n": 21,
-     "on30": 0.619,
-     "wait": 5.3
+     "on30": 0.6667,
+     "wait": 4.4
     }
    ],
    "riders": [
     {
      "partner": "P1",
      "requested": 428,
-     "logged": 405,
-     "noShow": 0.0537,
-     "peakNoShow": 0.0354,
-     "slotsShort": 23,
-     "penalty": 6900,
+     "logged": 406,
+     "noShow": 0.0514,
+     "peakNoShow": 0.0265,
+     "slotsShort": 22,
+     "penalty": 6600,
      "orders": 970,
-     "waitMed": 3.9,
-     "costPerOrder": 58.5
+     "waitMed": 3.8,
+     "costPerOrder": 58.6
     },
     {
      "partner": "P2",
      "requested": 220,
-     "logged": 202,
-     "noShow": 0.0818,
+     "logged": 203,
+     "noShow": 0.0773,
      "peakNoShow": 0.1029,
-     "slotsShort": 18,
-     "penalty": 5400,
+     "slotsShort": 17,
+     "penalty": 5100,
      "orders": 594,
-     "waitMed": 3.8,
-     "costPerOrder": 47.6
+     "waitMed": 3.7,
+     "costPerOrder": 47.8
     }
    ],
    "inventory": {
@@ -2028,7 +2028,7 @@
     "shrink": 687
    },
    "quality": {
-    "coldBreach": 0.0153,
+    "coldBreach": 0.0129,
     "refundsPer100": 1.1509,
     "qcReject": 0.0165
    },
@@ -2080,10 +2080,10 @@
     }
    },
    "health": {
-    "score": 66.1,
+    "score": 67.9,
     "band": "amber",
     "comps": {
-     "promise": 0.434,
+     "promise": 0.4933,
      "availability": 1.0,
      "wastage": 0.5157,
      "quality": 0.7396,
@@ -2094,15 +2094,15 @@
   "CH08": {
    "promise": {
     "n": 1205,
-    "on30": 0.9104,
-    "onEta": 0.8963,
-    "p50": 20.8,
-    "p90": 29.5,
+    "on30": 0.9162,
+    "onEta": 0.9029,
+    "p50": 20.7,
+    "p90": 29.3,
     "parts": {
      "pick": 5.8,
      "qc": 1.5,
      "wait": 4.9,
-     "ride": 7.2,
+     "ride": 7.1,
      "door": 2.2
     },
     "byHour": [
@@ -2181,8 +2181,8 @@
      {
       "h": 18,
       "n": 130,
-      "on30": 0.7769,
-      "wait": 6.9
+      "on30": 0.8077,
+      "wait": 6.5
      },
      {
       "h": 19,
@@ -2193,8 +2193,8 @@
      {
       "h": 20,
       "n": 121,
-      "on30": 0.8926,
-      "wait": 5.4
+      "on30": 0.9174,
+      "wait": 5.1
      },
      {
       "h": 21,
@@ -2230,48 +2230,48 @@
      "date": "2026-12-22",
      "h": 18,
      "n": 17,
-     "on30": 0.5294,
-     "wait": 9.5
+     "on30": 0.7647,
+     "wait": 6.6
     },
     {
      "date": "2026-12-22",
      "h": 19,
      "n": 15,
      "on30": 0.9333,
-     "wait": 5.2
+     "wait": 4.4
     },
     {
      "date": "2026-12-22",
      "h": 20,
      "n": 16,
-     "on30": 0.625,
-     "wait": 6.8
+     "on30": 0.8125,
+     "wait": 4.7
     }
    ],
    "riders": [
     {
      "partner": "P1",
      "requested": 358,
-     "logged": 345,
-     "noShow": 0.0363,
-     "peakNoShow": 0.0323,
-     "slotsShort": 13,
-     "penalty": 3900,
+     "logged": 346,
+     "noShow": 0.0335,
+     "peakNoShow": 0.0215,
+     "slotsShort": 12,
+     "penalty": 3600,
      "orders": 767,
      "waitMed": 3.8,
-     "costPerOrder": 63.0
+     "costPerOrder": 63.2
     },
     {
      "partner": "P2",
      "requested": 125,
-     "logged": 120,
-     "noShow": 0.04,
+     "logged": 121,
+     "noShow": 0.032,
      "peakNoShow": 0.0,
      "slotsShort": 4,
-     "penalty": 1500,
+     "penalty": 1200,
      "orders": 438,
      "waitMed": 3.8,
-     "costPerOrder": 38.4
+     "costPerOrder": 38.7
     }
    ],
    "inventory": {
@@ -2301,7 +2301,7 @@
     "shrink": 922
    },
    "quality": {
-    "coldBreach": 0.0187,
+    "coldBreach": 0.0124,
     "refundsPer100": 1.2448,
     "qcReject": 0.021
    },
@@ -2353,10 +2353,10 @@
     }
    },
    "health": {
-    "score": 77.7,
+    "score": 78.9,
     "band": "amber",
     "comps": {
-     "promise": 0.736,
+     "promise": 0.7747,
      "availability": 0.9188,
      "wastage": 0.8136,
      "quality": 0.7021,
@@ -2369,26 +2369,26 @@
   {
    "partner": "P1",
    "requested": 5762,
-   "logged": 5441,
-   "noShow": 0.0557,
-   "peakNoShow": 0.0634,
-   "slotsShort": 239,
-   "penalty": 84600,
+   "logged": 5453,
+   "noShow": 0.0536,
+   "peakNoShow": 0.0571,
+   "slotsShort": 235,
+   "penalty": 81600,
    "orders": 14033,
    "waitMed": 3.9,
-   "costPerOrder": 54.3
+   "costPerOrder": 54.4
   },
   {
    "partner": "P2",
    "requested": 3172,
-   "logged": 2812,
-   "noShow": 0.1135,
-   "peakNoShow": 0.2194,
-   "slotsShort": 228,
-   "penalty": 108000,
+   "logged": 2821,
+   "noShow": 0.1107,
+   "peakNoShow": 0.2152,
+   "slotsShort": 225,
+   "penalty": 105300,
    "orders": 8679,
    "waitMed": 3.9,
-   "costPerOrder": 45.4
+   "costPerOrder": 45.5
   }
  ],
  "suppliers": [
@@ -2535,44 +2535,29 @@
     "date": "2026-12-22",
     "chs": [
      {
-      "ch": "CH01",
-      "on30": 0.5435,
-      "n": 184
-     },
-     {
       "ch": "CH02",
-      "on30": 0.5843,
+      "on30": 0.7349,
       "n": 166
      },
      {
       "ch": "CH03",
-      "on30": 0.6127,
+      "on30": 0.4277,
       "n": 173
      },
      {
-      "ch": "CH04",
-      "on30": 0.6907,
-      "n": 97
-     },
-     {
       "ch": "CH05",
-      "on30": 0.3764,
+      "on30": 0.6559,
       "n": 93
      },
      {
       "ch": "CH06",
-      "on30": 0.2569,
+      "on30": 0.3945,
       "n": 109
      },
      {
       "ch": "CH07",
-      "on30": 0.5075,
+      "on30": 0.7164,
       "n": 67
-     },
-     {
-      "ch": "CH08",
-      "on30": 0.6875,
-      "n": 48
      }
     ]
    }

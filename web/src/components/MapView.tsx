@@ -1,0 +1,50 @@
+'use client';
+// Hyderabad base map (HYD-geodb, Sandbar style) with ClubHouses, launches and delivered streets on top.
+import { useEffect, useRef, useState } from 'react';
+
+type Pt = { id: string; name: string; lat: number; lon: number; band: string | null; label: string; href: string };
+type Cell = { lat: number; lon: number; v: number; n: number };
+type Api = { map: import('leaflet').Map; isDark: () => boolean };
+
+declare global { interface Window { L: typeof import('leaflet'); BLRMap: { create: (o: Record<string, unknown>) => Api } } }
+
+function loadScript(src: string) {
+  return new Promise<void>((res, rej) => { if (document.querySelector(`script[src="${src}"]`)) { const t = setInterval(() => { if (window.BLRMap) { clearInterval(t); res(); } }, 50); return; }
+    const s = document.createElement('script'); s.src = src; s.onload = () => res(); s.onerror = rej; document.head.appendChild(s); });
+}
+
+export default function MapView({ points, launches = [], cells = [], legend, height }: { points: Pt[]; launches?: Pt[]; cells?: Cell[]; legend?: string; height?: number }) {
+  const el = useRef<HTMLDivElement>(null); const [msg, setMsg] = useState('Loading map…');
+  useEffect(() => {
+    let dead = false, api: Api | null = null;
+    (async () => {
+      const L = (await import('leaflet')).default; window.L = L;
+      await loadScript('/map/map-core.js');
+      if (dead || !el.current) return;
+      api = window.BLRMap.create({ el: el.current, base: '/map/data/',
+        layers: { micro: { on: false }, areas: { on: false }, corp: { on: false }, wards: { on: false }, pins: { on: false }, com: { on: false }, places: { on: true }, lm: { on: false } },
+        onProgress: (b: number) => setMsg(`Loading map… ${(b / 1048576).toFixed(1)} MB`), onError: () => setMsg('Map data could not load'),
+        onReady: (a: Api) => {
+          setMsg('');
+          const m = a.map, rd = L.canvas({ pane: 'hex' });
+          const col = (v: number) => (v >= 0.9 ? 'var(--good)' : v >= 0.8 ? 'var(--warn)' : 'var(--bad)');
+          const css = (v: string) => getComputedStyle(document.documentElement).getPropertyValue(v.slice(4, -1)).trim() || '#888';
+          for (const c of cells) L.circleMarker([c.lat, c.lon], { renderer: rd, radius: Math.min(7, 2.5 + Math.sqrt(c.n) / 2.5), stroke: false, fillColor: css(col(c.v)), fillOpacity: 0.55 })
+            .bindTooltip(`${Math.round(c.v * 100)}% under 30 min · ${c.n} orders`).addTo(m);
+          const all: [number, number][] = [];
+          for (const p of points) {
+            all.push([p.lat, p.lon]);
+            L.marker([p.lat, p.lon], { pane: 'store', icon: L.divIcon({ className: '', html: `<a class="chm ${p.band || ''}" href="${p.href}" aria-label="${p.name}">${p.label}</a>`, iconSize: [36, 24], iconAnchor: [18, 12] }) })
+              .bindTooltip(p.name, { direction: 'top', offset: [0, -12] }).addTo(m);
+          }
+          for (const p of launches) { all.push([p.lat, p.lon]);
+            L.marker([p.lat, p.lon], { pane: 'store', icon: L.divIcon({ className: '', html: `<a class="chm launch" href="${p.href}" aria-label="${p.name} launch">${p.label}</a>`, iconSize: [36, 24], iconAnchor: [18, 12] }) })
+              .bindTooltip(`${p.name}: launch`, { direction: 'top', offset: [0, -12] }).addTo(m); }
+          if (all.length) setTimeout(() => { m.invalidateSize(); m.fitBounds(L.latLngBounds(all).pad(all.length > 1 ? 0.25 : 2), { maxZoom: 14 }); }, 200);
+        } });
+    })().catch(() => setMsg('Map could not load'));
+    return () => { dead = true; try { api?.map.remove(); } catch { /* already gone */ } };
+  }, [points, launches, cells]);
+  return <div><div ref={el} className="mapbox" style={height ? { height } : undefined}>{msg ? <div className="load">{msg}</div> : null}</div>
+    {legend ? <p className="read" style={{ fontSize: 13 }}>{legend}</p> : null}</div>;
+}
