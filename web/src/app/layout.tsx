@@ -25,7 +25,7 @@ export default async function Root({ children }: { children: React.ReactNode }) 
     <main className="main">{children}</main>
     <footer className="foot byline"><span>Built by <b>Piyush Verma</b></span>
       <a className="fbtn" href="https://github.com/builtbypiyush/FRST-HYD-ops" target="_blank" rel="noopener">Code on GitHub</a>
-      <a className="fbtn" href="https://piyusshvermaa.notion.site" target="_blank" rel="noopener">My portfolio</a></footer>
+      <a className="fbtn" href="https://piyusshvermaa.notion.site/Piyush-Verma-3babd0d918c680c6973ffff9e4f9c1f3?pvs=32" target="_blank" rel="noopener">My portfolio</a></footer>
     {db.meta.isDemo ? <footer className="foot">Demo data up to {fmtDate(db.meta.seed_as_of)}. ClubHouse points from a public store tracker; every number, person, partner and supplier here is made up. Not FirstClub data, not affiliated.</footer> : null}
   </body></html>;
 }
