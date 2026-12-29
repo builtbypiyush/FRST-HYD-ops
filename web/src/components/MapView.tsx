@@ -47,6 +47,7 @@ export default function MapView({ points, launches = [], cells = [], legend, hei
     return () => { dead = true; try { api?.map.remove(); } catch { /* already gone */ } };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);   // built once per mount; props come from the server and do not change
-  return <div><div ref={el} className="mapbox" style={height ? { height } : undefined}>{msg ? <div className="load">{msg}</div> : null}</div>
+  // data-map lets a static copy of the page redraw the same map without React
+  return <div data-map={JSON.stringify({ points, launches, cells, lines })}><div ref={el} className="mapbox" style={height ? { height } : undefined}>{msg ? <div className="load">{msg}</div> : null}</div>
     {legend ? <p className="read" style={{ fontSize: 13 }}>{legend}</p> : null}</div>;
 }
