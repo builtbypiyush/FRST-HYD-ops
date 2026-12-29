@@ -8,7 +8,7 @@ export default async function How() {
   const v = getEngine(await getDb()), C = v.C, H = C.health;
   const box = (x: number, y: number, w: number, t: string, s: string) => <g key={t}><rect x={x} y={y} width={w} height={54} rx={8} fill="var(--surface-card)" stroke="var(--border-moderate)" /><text x={x + 10} y={y + 22} fontSize="13" fontWeight="600" fill="var(--ink-primary)">{t}</text><text x={x + 10} y={y + 40} fontSize="11.5" fill="var(--ink-tertiary)">{s}</text></g>;
   return <>
-    <PageHeader eyebrow="How it works" title="What it reads, and how it decides" sub="Piyush Verma built this for the City Operations Head, Hyderabad role FirstClub posted in Nov-Dec 2026. Every number on every page traces to a formula on this page." />
+    <PageHeader eyebrow="How it works" title="What it reads, and how it decides" sub="Every number on every page traces to a formula on this page." />
     <Card title="Flow">
       <div className="flow">
         <div>{[['Orders', 'tap to door, 7 days'], ['Stock and batches', 'sent, sold, written off'], ['Rider hours', 'asked for vs logged in'], ['Shifts', 'rostered vs present'], ['Messages', 'customers, shift leads, 3PLs']].map(([t, x]) => <div key={t} className="fb"><b>{t}</b><span>{x}</span></div>)}</div>

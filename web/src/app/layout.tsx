@@ -23,7 +23,6 @@ export default async function Root({ children }: { children: React.ReactNode }) 
       <a className="gear" href="/settings" aria-label="Settings">Settings</a>
     </header>
     <main className="main">{children}</main>
-    <footer className="foot"><b>Built by Piyush Verma</b> for FirstClub's City Operations Head role in Hyderabad. I've run city ops at Zomato Hyperpure and Amazon Fresh. <a href="https://github.com/builtbypiyush/FRST-HYD-ops">Code on GitHub</a>.</footer>
     {db.meta.isDemo ? <footer className="foot">Demo data up to {fmtDate(db.meta.seed_as_of)}. ClubHouse points from a public store tracker; every number, person, partner and supplier here is made up. Not FirstClub data, not affiliated.</footer> : null}
   </body></html>;
 }
