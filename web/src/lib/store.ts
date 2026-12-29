@@ -20,8 +20,10 @@ const useBlobs = () => !!(process.env.NETLIFY || process.env.NETLIFY_BLOBS_CONTE
 const T0 = Date.now(), log = (m: string) => console.log(`[store +${Date.now() - T0}ms] ${m}`);
 // a Blobs call that hangs must not hang the page: give up after a few seconds and serve the in-memory state
 function within<T>(p: Promise<T>, ms: number, what: string): Promise<T | null> {
-  return Promise.race([p, new Promise<null>(res => setTimeout(() => { log(`${what} timed out after ${ms}ms`); res(null); }, ms))])
-    .catch(e => { log(`${what} failed: ${(e as Error).message}`); return null; });
+  let t: ReturnType<typeof setTimeout> | undefined;
+  return Promise.race([p, new Promise<null>(res => { t = setTimeout(() => { log(`${what} timed out after ${ms}ms`); res(null); }, ms); })])
+    .catch(e => { log(`${what} failed: ${(e as Error).message}`); return null; })
+    .finally(() => clearTimeout(t));
 }
 // eventual reads: the first strong read on a cold function took 5 to 10 s on Netlify, while writes took ~70 ms.
 // A demo can live with another instance seeing a change up to a minute late; this instance keeps its own write in memory.

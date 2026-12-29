@@ -28,6 +28,8 @@ export default function MapView({ points, launches = [], cells = [], legend, hei
           if (dead) return;   // React may have unmounted this map while the data was loading
           setMsg('');
           const m = a.map, rd = L.canvas({ pane: 'hex' });
+          // the side panel and fonts settle after the map is built; redraw when the box changes size
+          if (el.current && 'ResizeObserver' in window) { const ro = new ResizeObserver(() => { if (!dead) m.invalidateSize(); }); ro.observe(el.current); m.on('unload', () => ro.disconnect()); }
           const col = (v: number) => (v >= lines[0] ? 'var(--good)' : v > lines[1] ? 'var(--warn)' : 'var(--bad)');
           const css = (v: string) => getComputedStyle(document.documentElement).getPropertyValue(v.slice(4, -1)).trim() || '#888';
           for (const c of cells) L.circleMarker([c.lat, c.lon], { renderer: rd, radius: Math.min(7, 2.5 + Math.sqrt(c.n) / 2.5), stroke: false, fillColor: css(col(c.v)), fillOpacity: 0.55 })
