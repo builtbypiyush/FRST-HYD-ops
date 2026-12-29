@@ -5,7 +5,7 @@ import * as E from './engine/core';
 import { TAXONOMY, NEVER_SYSTEMIC, type IssueType } from './taxonomy';
 
 const memo = new WeakMap<Db, ReturnType<typeof build>>();
-export function getEngine(db: Db) { let v = memo.get(db); if (!v) memo.set(db, (v = build(db))); return v; }
+export function getEngine(db: Db) { let v = memo.get(db); if (!v) { const t = Date.now(); memo.set(db, (v = build(db))); console.log(`[engine] built in ${Date.now() - t}ms`); } return v; }
 
 export const rs = (n: number | null | undefined) => {
   if (n == null) return '—';

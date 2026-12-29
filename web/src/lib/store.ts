@@ -17,13 +17,21 @@ type State = Pick<Db, (typeof MUTABLE)[number]> & { version: number; offset: num
 const g = globalThis as unknown as { __fcBig?: { key: string; db: Db }; __fcState?: { at: number; s: State }; __fcChain?: Promise<unknown> };
 
 const useBlobs = () => !!(process.env.NETLIFY || process.env.NETLIFY_BLOBS_CONTEXT || process.env.DEPLOY_ID);
+const T0 = Date.now(), log = (m: string) => console.log(`[store +${Date.now() - T0}ms] ${m}`);
+// a Blobs call that hangs must not hang the page: give up after a few seconds and serve the in-memory state
+function within<T>(p: Promise<T>, ms: number, what: string): Promise<T | null> {
+  return Promise.race([p, new Promise<null>(res => setTimeout(() => { log(`${what} timed out after ${ms}ms`); res(null); }, ms))])
+    .catch(e => { log(`${what} failed: ${(e as Error).message}`); return null; });
+}
 async function blobStore() { const { getStore } = await import('@netlify/blobs'); return getStore({ name: 'firstclub-ops', consistency: 'strong' }); }
 
 // ---- big tables, read once per process and shifted by the demo offset
 function loadBig(offset: number) {
   const key = 'seed:' + offset;
   if (g.__fcBig?.key === key) return g.__fcBig.db;
+  log('reading seed ' + SEED);
   const raw = JSON.parse(fs.readFileSync(SEED, 'utf8')) as Db;
+  log('seed parsed');
   if (offset) shiftDates(raw, offset);
   g.__fcBig = { key, db: raw };
   return raw;
@@ -51,14 +59,16 @@ function freshState(offset: number): State {
 async function readState(): Promise<State> {
   if (g.__fcState && Date.now() - g.__fcState.at < (useBlobs() ? 3000 : 600_000)) return g.__fcState.s;
   let s: State | null = null;
-  if (useBlobs()) { const st = await blobStore(); s = (await st.get('state', { type: 'json' })) as State | null; }
+  if (useBlobs()) { s = (await within(blobStore().then(st => st.get('state', { type: 'json' })), 5000, 'blob read')) as State | null; log('state read from blobs: ' + (s ? 'found' : 'none')); }
   else if (fs.existsSync(LOCAL)) s = JSON.parse(fs.readFileSync(LOCAL, 'utf8'));
-  if (!s) { s = freshState(0); await writeState(s); }
+  if (!s) { s = g.__fcState?.s || freshState(0); log('fresh state built'); await writeState(s); }
+  // same version as the copy in memory: keep that object, so the engine built for it is reused
+  if (g.__fcState && s.version === g.__fcState.s.version && s.offset === g.__fcState.s.offset) s = g.__fcState.s;
   g.__fcState = { at: Date.now(), s };
   return s;
 }
 async function writeState(s: State) {
-  if (useBlobs()) { const st = await blobStore(); await st.setJSON('state', s); }
+  if (useBlobs()) { await within(blobStore().then(st => st.setJSON('state', s)), 5000, 'blob write'); log('state written'); }
   else { fs.mkdirSync(path.dirname(LOCAL), { recursive: true }); fs.writeFileSync(LOCAL + '.tmp', JSON.stringify(s)); renameRetry(LOCAL + '.tmp', LOCAL); }
   g.__fcState = { at: Date.now(), s };
 }
