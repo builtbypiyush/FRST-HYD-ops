@@ -115,15 +115,23 @@ function build(db: Db) {
   const inFlags = new Set(flags.flatMap(f => f.evidence));
   const reserved = breached.filter(i => !inFlags.has(i.id)).sort((a, b) => (hoursOpen(b) - b.slaH) - (hoursOpen(a) - a.slaH)).slice(0, 3).map(i => ({ key: 'issue:' + i.id, tier: 3, title: `${TAXONOMY[i.type as IssueType].label} at ${chName(i.ch)}: open ${Math.round(hoursOpen(i))}h`, stake: `${Math.round(hoursOpen(i) - i.slaH)}h over SLA`, rsKind: '', href: `/issues?id=${i.id}`, why: [i.summary, `Owner ${i.owner}, SLA ${i.slaH}h`], sla: true }));
   const head = T.filter(r => r.tier <= 2), rest = T.filter(r => r.tier > 2);
-  const queue = [...head, ...reserved, ...rest].slice(0, 12);
+  const rankLine = (r: Row & { sla?: unknown }, n: number) => {
+    if (r.sla) return `Kept slot: one of the 3 issues furthest past SLA, placed after tiers 1 and 2`;
+    if (r.tier === 1) return r.key === 'msg:cold_room' ? 'Tier 1, food safety: cold rooms rank first, above supplier batches and 3PLs'
+      : r.key.startsWith('lot:') ? 'Tier 1, food safety: a bad batch, ranked after cold rooms and above the 3PL'
+      : 'Tier 1: one cause across several ClubHouses, ranked after food safety';
+    return `Tier ${r.tier}: ${n === 0 ? 'top of the queue' : 'ranked below every higher tier, whatever its rupees'}`;
+  };
+  const queue = [...head, ...reserved, ...rest].slice(0, 12).map((r, n) => ({ ...r, why: [rankLine(r as Row & { sla?: unknown }, n), ...r.why] }));
 
   // ---- city
   const orders7 = ch.reduce((a, c) => a + c.promise.n, 0);
   const on30 = ch.reduce((a, c) => a + (c.promise.on30 || 0) * c.promise.n, 0) / (orders7 || 1);
   const wastage = ch.reduce((a, c) => a + c.inventory.wastage, 0);
   const lost = ch.reduce((a, c) => a + c.inventory.lostSales, 0);
+  const refunds = ch.reduce((a, c) => a + c.inventory.byCause.refund, 0), writtenOff = wastage - refunds;
   const ridersCity = E.riders(x);
-  const city = { orders7, ordersPerDay: Math.round(orders7 / C.windowDays), on30, wastage, lost,
+  const city = { orders7, ordersPerDay: Math.round(orders7 / C.windowDays), on30, wastage, writtenOff, refunds, lost,
     writeOffPct: ch.reduce((a, c) => a + c.inventory.woFreshRs, 0) / (ch.reduce((a, c) => a + c.inventory.sentFreshRs, 0) || 1),
     penalty: ridersCity.reduce((a, r) => a + r.penalty, 0), openIssues: open.length, breached: breached.length };
 

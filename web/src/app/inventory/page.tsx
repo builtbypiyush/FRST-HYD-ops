@@ -56,7 +56,7 @@ export default async function Inventory({ searchParams }: { searchParams: Promis
 
   return <>
     <PageHeader eyebrow={`Inventory and shrinkage · last ${C.windowDays} days`} title={head}
-      sub={<>Fresh write-off is {pct(fresh)} of what arrived, at cost, plus {rs(step.refund)} refunded to customers. FirstClub's FY26 accounts show ₹10 Cr of goods written off for quality or expiry against ₹53.9 Cr of materials (Entrackr, Nov 2026); that is about 18.6% by my calculation, company-wide and in a launch year. For scale, Blinkit says it loses about 1.8% of order value to expiry, damage, theft and transit across all categories (Q1 FY27 shareholder letter).</>}
+      sub={<>Fresh write-off is {pct(fresh)} of what arrived, at cost, plus {rs(step.refund)} refunded to customers. FirstClub's FY26 accounts show ₹10 Cr of goods written off for quality or expiry (Entrackr, Nov 2026), in a launch year. It is the biggest cost line a city team can move, so this page splits it by when it is found.</>}
       right={<div className="seg">{[['', 'All'], ...v.ch.map(c => [c.id, c.name])].map(([id, n]) => <Link key={id} href={id ? `/inventory?ch=${id}` : '/inventory'} prefetch={false} aria-current={(sp.ch || '') === id ? 'true' : undefined}>{n}</Link>)}</div>} />
 
     <Card title="When it is found" sub="in the order a ClubHouse day runs; money is this week at cost, refunds at price">
@@ -85,7 +85,7 @@ export default async function Inventory({ searchParams }: { searchParams: Promis
             {Object.entries(x.subs).sort((a, b) => excess(g, b[1], b[0]) - excess(g, a[1], a[0])).map(([s, y]) => <div key={s}>{row(LINES[s] ? <>{s} <small className="muted">line {pct(LINES[s].good, 0)}</small></> : s, y, 'sub', s)}</div>)}
           </details>; })}
       </div>
-      <div className="read" style={{ fontSize: 13 }}>Arrived is what passed inbound QC, at cost. Written off is opening QC + midday sweep + closing QC + floor damage. Each group is judged against its own line (leafy greens get their own), set at the low end of what mature grocers run, because a leafy green and a bag of rice do not age the same way. Subcategories are sorted by money lost above that line. Others is staples, snacks and drinks, and personal and home care.<Explain title="Written off %" formula={'(opening + midday + closing + damage) ÷ (sent − rejected at the door)\nall at cost, ' + C.costRatio * 100 + '% of price (assumption)'} /></div>
+      <div className="read" style={{ fontSize: 13 }}>Arrived is what passed inbound QC, at cost. Written off is opening QC + midday sweep + closing QC + floor damage. Each group is judged against its own line (leafy greens get their own), set at the low end of what mature grocers run (for context only: Blinkit reports about 1.8% of order value lost across all categories, a different base from cost of fresh stock), because a leafy green and a bag of rice do not age the same way. Subcategories are sorted by money lost above that line. Others is staples, snacks and drinks, and personal and home care.<Explain title="Written off %" formula={'(opening + midday + closing + damage) ÷ (sent − rejected at the door)\nall at cost, ' + C.costRatio * 100 + '% of price (assumption)'} /></div>
     </Card>
 
     {!sel ? <Card title="ClubHouse by ClubHouse" sub="what the numbers say, and what to fix first">
@@ -100,8 +100,8 @@ export default async function Inventory({ searchParams }: { searchParams: Promis
 
     <div className="grid g2">
       <Card title="Sent more than sells" sub={`fresh items sent at over ${C.overOrderRatio}x sales on ${C.overOrderDays}+ of ${C.windowDays} days`}>
-        {over.length ? <div className="tw"><table><thead><tr><th>Item</th><th>ClubHouse</th><th className="n">Sent a day</th><th className="n">Sold a day</th><th className="n">Thrown away</th></tr></thead>
-          <tbody>{over.slice(0, 12).map(o => <tr key={o.ch.id + o.sku}><td>{v.sku(o.sku).name}</td><td>{o.ch.name}</td><td className="n">{o.sent}</td><td className="n">{o.sold}</td><td className="n">{rs(o.woRs)}</td></tr>)}</tbody></table></div> : <p className="muted">Nothing over-sent this week.</p>}
+        {over.length ? <div className="tw"><table><thead><tr><th>Item</th><th className="hide-m">ClubHouse</th><th className="n">Sent a day</th><th className="n">Sold a day</th><th className="n">Thrown away</th></tr></thead>
+          <tbody>{over.slice(0, 12).map(o => <tr key={o.ch.id + o.sku}><td>{v.sku(o.sku).name}<span className="mob muted"> · {o.ch.name}</span></td><td className="hide-m">{o.ch.name}</td><td className="n">{o.sent}</td><td className="n">{o.sold}</td><td className="n">{rs(o.woRs)}</td></tr>)}</tbody></table></div> : <p className="muted">Nothing over-sent this week.</p>}
       </Card>
       <Card title="Out of stock instead" sub="the other side of the same indent">
         <p className="read">Lost sales on items that ran out: <b>{rs(lost)}</b> at price. A ClubHouse with low wastage and high lost sales is sending too little, not too much. Fix both from the same order sheet.</p>

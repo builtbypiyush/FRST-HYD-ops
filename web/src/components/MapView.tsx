@@ -48,6 +48,7 @@ export default function MapView({ points, launches = [], cells = [], legend, hei
             ev.preventDefault(); (row as HTMLDetailsElement).open = true;
             row.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); history.replaceState(null, '', a.getAttribute('href')!);
           });
+          (a as unknown as { setAvoid?: (p: [number, number][]) => void }).setAvoid?.(all);
           if (all.length) setTimeout(() => { if (dead) return; m.stop(); m.options.zoomSnap = 0.25; m.invalidateSize(); m.fitBounds(L.latLngBounds(all).pad(all.length > 1 ? 0.04 : 2), { maxZoom: 14, animate: false }); (el.current as HTMLDivElement & { _z?: number })._z = m.getZoom(); }, 350);
         } });
     })().catch(() => setMsg('Map could not load'));

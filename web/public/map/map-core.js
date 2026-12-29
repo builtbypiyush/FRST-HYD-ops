@@ -87,7 +87,7 @@
     for (const n of ['roads', 'labels', 'mask']) map.getPane(n).style.pointerEvents = 'none';
 
     const D = {}, ROADS = { arterial: [], tertiary: [], minor: new Map(), corr: [] }, LBL = {};
-    let minorMeta = null, roadLabels = [], L_ = {}, roadLayer, labelLayer, extraLabels = [];
+    let minorMeta = null, roadLabels = [], L_ = {}, roadLayer, labelLayer, extraLabels = [], avoid = [];
 
     function prepRoads(recs, names, minor) {
       return recs.map(r => { const f = minor ? r[2] : r[4], n = f.length / 2, u = new Float64Array(f.length); let a = 1e9, b = 1e9, c = -1e9, d = -1e9;
@@ -116,12 +116,15 @@
       roadLabels = z >= 15 ? vis.filter(r => r.name && r.c <= 5) : [];
     }
     function drawLabels(ctx, v) {
-      const { z, S, ox, oy, w, h } = v, P = pal(), boxes = [];
+      // label tiers are set per whole zoom; a fitted map sits on quarter zooms (12.75), which matched no tier and drew no names
+      const { S, ox, oy, w, h } = v, z = Math.floor(v.z + 0.01), P = pal(), boxes = [];
       const fits = (x, y, tw, th) => { const bx = [x - tw / 2 - 3, y - th / 2 - 2, x + tw / 2 + 3, y + th / 2 + 2]; if (bx[2] < 0 || bx[0] > w || bx[3] < 0 || bx[1] > h) return false;
         for (const q of boxes) if (bx[0] < q[2] && bx[2] > q[0] && bx[1] < q[3] && bx[3] > q[1]) return false; boxes.push(bx); return true; };
       const put = (t, lat, lon, font, col, size, ls = '0px', gap = 0) => { const x = mx(lon) * S - ox, y = my(lat) * S - oy; if (x < -200 || x > w + 200 || y < -50 || y > h + 50) return; ctx.font = font; ctx.letterSpacing = ls; const tw = ctx.measureText(t).width;
         if (!fits(x, y, tw + gap * 2, size + gap)) { ctx.letterSpacing = '0px'; return; } ctx.lineWidth = 3; ctx.strokeStyle = P.halo; ctx.strokeText(t, x, y); ctx.fillStyle = col; ctx.fillText(t, x, y); ctx.letterSpacing = '0px'; };
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+      // keep place names off the markers drawn above this layer
+      for (const a of avoid) { const x = mx(a[1]) * S - ox, y = my(a[0]) * S - oy; boxes.push([x - 24, y - 16, x + 24, y + 16]); }
       for (const e of extraLabels) put(e.t, e.lat, e.lon, e.font || `500 13px ${SANS}`, e.col || P.ink, e.size || 13);
       // Place names in three tiers, so the zoomed-out city stays quiet:
       // zoom 11 and out: 12 anchor areas only; zoom 12: 28 well-known areas; zoom 13: every area; zoom 14 and in: micro-areas.
@@ -233,7 +236,7 @@
     }
 
     const api = { map, D, lay, L: L_, where, highlight, search, go, sync, restyle, pal, isDark, km, esc, hitIn, bboxes, mx, my, CanvasLayer,
-      setExtraLabels(a) { extraLabels = a || []; labelLayer && labelLayer.redraw(); }, redrawLabels() { labelLayer && labelLayer.redraw(); } };
+      setAvoid(a) { avoid = a || []; labelLayer && labelLayer.redraw(); }, setExtraLabels(a) { extraLabels = a || []; labelLayer && labelLayer.redraw(); }, redrawLabels() { labelLayer && labelLayer.redraw(); } };
 
     (async () => {
       let bytes = 0;

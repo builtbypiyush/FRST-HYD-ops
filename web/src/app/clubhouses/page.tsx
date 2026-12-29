@@ -22,7 +22,7 @@ export default async function ClubHouses({ searchParams }: { searchParams: Promi
     <h1>{head}</h1>
     <p className="lede">{v.ch.length} live, sorted weakest first. Health is out of 100: 30 for the promise, 20 for stock, 20 for wastage, 15 for quality, 15 for picking. Open a ClubHouse for its numbers.</p>
     {rank.map(h => { const d = h.promise.on30 != null && h.prevOn30 != null ? h.promise.on30 - h.prevOn30 : null;
-      return <Item key={h.id} id={h.id} open={h.id === first} code={h.id.slice(2)} dot={toneOf('band', h.health.band)} title={h.name} sub={`${h.status} since ${fmtDate(h.opened)} · ${h.manager}`}
+      return <Item key={h.id} id={h.id} open={h.id === first} code={h.id.slice(2)} dot={toneOf('band', h.health.band)} title={h.name} sub={`opened ${fmtDate(h.opened)}${h.status === 'ramping' ? ', still below target' : ''} · ${h.manager}`}
         k={h.health.score ?? '-'} ksub="health">
         <p className="why">Weakest on {PART[weakest(h)]}. {pct(h.promise.on30)} of orders under 30 min{d == null ? '' : `, ${d >= 0 ? 'up' : 'down'} ${Math.abs(d * 100).toFixed(1)} pts on last week`}.</p>
         <KV rows={[

@@ -15,13 +15,13 @@ export default async function Detail({ params }: { params: Promise<{ id: string 
   const flags = v.flags.filter(f => f.chs.includes(id));
   const money = [['Opening QC (overnight decay)', h.inventory.byCause.am], ['Midday sweep', h.inventory.byCause.mid], ['Closing QC (won’t last, or dated)', h.inventory.byCause.pm], ['Floor damage', h.inventory.byCause.damage], ['Quality refunds', h.inventory.byCause.refund], ['Count gap at weekly count', h.inventory.shrink], ['Lost sales, out of stock', h.inventory.lostSales], ['Rejected at the door (charged back)', h.inventory.byCause.door]] as [string, number][];
   return <>
-    <PageHeader eyebrow={`ClubHouse ${h.id} · ${h.status} since ${fmtDate(h.opened)} · manager ${h.manager}`} title={h.name} sub={<><BandChip band={h.health.band} score={h.health.score} /> <span className="muted">7-day health</span></>} />
+    <PageHeader eyebrow={`ClubHouse ${h.id} · opened ${fmtDate(h.opened)}${h.status === 'ramping' ? ', still below target' : ''} · manager ${h.manager}`} title={h.name} sub={<><BandChip band={h.health.band} score={h.health.score} /> <span className="muted">7-day health</span></>} />
     <div className="grid g4" style={{ marginBottom: 16 }}>
       <Tile label="Under 30 min" value={pct(h.promise.on30)} tone={toneOf('higher', h.promise.on30, C.on30Tone.good, C.on30Tone.bad)} sub={`P90 ${h.promise.p90} min · ${h.promise.n} orders`}
         explain={<Explain title="Promise component" formula={`clamp((${pct(h.promise.on30)} − ${pct(H.promise.bad, 0)}) ÷ (${pct(H.promise.good, 0)} − ${pct(H.promise.bad, 0)}), 0, 1) = ${comps?.promise}\n× weight ${H.promise.w}`} />} />
       <Tile label="Top items in stock" value={pct(h.inventory.availability)} tone={toneOf('higher', h.inventory.availability, H.availability.good, H.availability.bad)} sub={`${rs(h.inventory.lostSales)} lost sales`}
         explain={<Explain title="Availability" formula={`Σ open hours in stock × city demand ÷ Σ open hours × city demand\nover the top 300 items\ncomponent = ${comps?.availability}`} />} />
-      <Tile label="Fresh thrown away" value={pct(h.inventory.writeOffPct)} tone={toneOf('lower', h.inventory.writeOffPct, H.wastage.good, H.wastage.bad)} sub={`${rs(h.inventory.wastage)} at cost`}
+      <Tile label="Fresh thrown away" value={pct(h.inventory.writeOffPct)} tone={toneOf('lower', h.inventory.writeOffPct, H.wastage.good, H.wastage.bad)} sub={`${rs(h.inventory.wastage - h.inventory.byCause.refund)} written off at cost`}
         explain={<Explain title="Wastage" formula={`${rs(h.inventory.woFreshRs)} written off ÷ ${rs(h.inventory.sentFreshRs)} fresh sent = ${pct(h.inventory.writeOffPct)}\ncomponent = ${comps?.wastage}`} />} />
       <Tile label="Orders picked right" value={pct(h.pickfloor.ordersRight)} tone={toneOf('higher', h.pickfloor.ordersRight, H.picking.good, H.picking.bad)} sub={`${h.pickfloor.badOrders} orders with a missing or wrong item`}
         explain={<Explain title="Picking" formula={`1 − ${h.pickfloor.badOrders} ÷ ${h.pickfloor.orders}\ncomponent = ${comps?.picking}`} />} />
@@ -29,7 +29,7 @@ export default async function Detail({ params }: { params: Promise<{ id: string 
     {flags.length ? <Card title="Part of a wider problem">{flags.map(f => <p key={f.key} style={{ margin: '4px 0' }}><Chip tone="bad">{f.kind}</Chip> <Link href={`/patterns/${encodeURIComponent(f.key)}`} prefetch={false}>{f.title}</Link></p>)}</Card> : null}
     <div className="grid g2">
       <Card title="Where the minutes go" sub="average order"><TimeSplit parts={h.promise.parts} />
-        <p className="read">Hours short of riders at the ClubHouse: {h.promise.short.length ? h.promise.short.map(s => `${hh(s.h)} on ${s.days} of 7 days${s.gap ? `, ${s.gap} riders short` : ''}`).join('; ') : 'none this week'}.</p></Card>
+        <p className="read">Hours short of riders at the ClubHouse: {h.promise.short.length ? h.promise.short.map(s => `${hh(s.h)} on ${s.days} of 7 days${s.gap ? `, ${s.gap} ${s.gap === 1 ? 'rider' : 'riders'} short` : ''}`).join('; ') : 'none this week'}.</p></Card>
       <Card title="Money lost this week" sub="by cause, at cost">
         <table><tbody>{money.map(([l, x]) => <tr key={l}><td>{l}</td><td className="n">{rs(x)}</td></tr>)}</tbody></table>
         <p className="read">Lost sales are at selling price; write-offs at cost ({C.costRatio * 100}% of price, assumption).</p></Card>

@@ -15,7 +15,7 @@ export default async function How() {
         <i aria-hidden>→</i>
         <div><div className="fb big"><b>Engine</b><span>launches, promise, riders, inventory, quality, pick floor, Mornings, health. Pure maths, matched against a Python copy.</span></div></div>
         <i aria-hidden>→</i>
-        <div>{[['Patterns', 'one cause at 3 or more ClubHouses'], ['Today', 'strict tiers, top 12, 3 overdue slots'], ['Outbox', 'digest, alerts, briefs, customer updates']].map(([t, x]) => <div key={t} className="fb"><b>{t}</b><span>{x}</span></div>)}</div>
+        <div>{[['Patterns', 'one cause at 3+ ClubHouses; one item over-sent at 2+'], ['Today', 'strict tiers, top 12, 3 overdue slots'], ['Outbox', 'digest, alerts, briefs, customer updates']].map(([t, x]) => <div key={t} className="fb"><b>{t}</b><span>{x}</span></div>)}</div>
       </div>
     </Card>
     <div className="grid g2">
@@ -31,9 +31,9 @@ export default async function How() {
       </Card>
       <Card title="Today queue tiers">
         <ol style={{ margin: 0, paddingLeft: 18 }}>
-          <li><b>One cause at 3 or more ClubHouses:</b> food safety first (a bad supplier batch), then riders (a 3PL's evening), then stock. Ranked by rupees inside each.</li>
+          <li><b>One cause at 3 or more ClubHouses:</b> food safety first (cold rooms, then a bad supplier batch), then riders (a 3PL's evening). Order inside the tier is by kind, not rupees, because food safety comes before money.</li>
           <li><b>The promise:</b> rain spells where a ClubHouse fell under {pct(C.rainBreachOn30, 0)} over the whole spell, and ClubHouses under {pct(H.promise.bad, 0)} for the week.</li>
-          <li><b>Stock and SLA:</b> wastage over {pct(H.wastage.bad, 0)}, availability under {pct(H.availability.bad, 0)}, count accuracy under {pct(C.accuracyMin, 0)}, and up to 3 issues furthest past their SLA.</li>
+          <li><b>Stock and SLA:</b> wastage over {pct(H.wastage.bad, 0)}, availability under {pct(H.availability.bad, 0)}, count accuracy under {pct(C.accuracyMin, 0)}, one item over-sent at 2+ ClubHouses, and up to 3 issues furthest past their SLA.</li>
           <li><b>People and launches:</b> shifts under {pct(C.shiftFillMin, 0)} filled, launches past their stage limit.</li>
         </ol>
         <p className="read">A big rupee number in a small problem never jumps a tier.</p>
