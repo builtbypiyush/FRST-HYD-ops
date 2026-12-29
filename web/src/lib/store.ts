@@ -23,7 +23,9 @@ function within<T>(p: Promise<T>, ms: number, what: string): Promise<T | null> {
   return Promise.race([p, new Promise<null>(res => setTimeout(() => { log(`${what} timed out after ${ms}ms`); res(null); }, ms))])
     .catch(e => { log(`${what} failed: ${(e as Error).message}`); return null; });
 }
-async function blobStore() { const { getStore } = await import('@netlify/blobs'); return getStore({ name: 'firstclub-ops', consistency: 'strong' }); }
+// eventual reads: the first strong read on a cold function took 5 to 10 s on Netlify, while writes took ~70 ms.
+// A demo can live with another instance seeing a change up to a minute late; this instance keeps its own write in memory.
+async function blobStore() { const { getStore } = await import('@netlify/blobs'); return getStore({ name: 'firstclub-ops' }); }
 
 // ---- big tables, read once per process and shifted by the demo offset
 function loadBig(offset: number) {
@@ -59,7 +61,7 @@ function freshState(offset: number): State {
 async function readState(): Promise<State> {
   if (g.__fcState && Date.now() - g.__fcState.at < (useBlobs() ? 3000 : 600_000)) return g.__fcState.s;
   let s: State | null = null;
-  if (useBlobs()) { s = (await within(blobStore().then(st => st.get('state', { type: 'json' })), 5000, 'blob read')) as State | null; log('state read from blobs: ' + (s ? 'found' : 'none')); }
+  if (useBlobs()) { s = (await within(blobStore().then(st => st.get('state', { type: 'json' })), 3000, 'blob read')) as State | null; log('state read from blobs: ' + (s ? 'found' : 'none')); }
   else if (fs.existsSync(LOCAL)) s = JSON.parse(fs.readFileSync(LOCAL, 'utf8'));
   if (!s) { s = g.__fcState?.s || freshState(0); log('fresh state built'); await writeState(s); }
   // same version as the copy in memory: keep that object, so the engine built for it is reused
