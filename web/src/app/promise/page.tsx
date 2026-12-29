@@ -1,30 +1,24 @@
 import Link from 'next/link';
 import { getDb } from '@/lib/store';
-import { getEngine, pct, hh, fmtDate, cellStats } from '@/lib/selectors';
-import { Card, PageHeader, TimeSplit, SplitLegend, Hours, toneOf, Explain } from '@/components/ui';
+import { getEngine, pct, hh, fmtDate, cellStats, mapPoints } from '@/lib/selectors';
+import { Card, TimeSplit, SplitLegend, Hours, toneOf } from '@/components/ui';
+import { Atlas, Item, KV } from '@/components/Atlas';
 import MapView from '@/components/MapView';
 
 export const dynamic = 'force-dynamic';
-export default async function Promise_() {
-  const v = getEngine(await getDb()), C = v.C, H = C.health.promise;
+export default async function Promise_({ searchParams }: { searchParams: Promise<{ ch?: string }> }) {
+  const { ch: sel } = await searchParams;
+  const v = getEngine(await getDb()), C = v.C;
   const rain = v.flags.filter(f => f.kind === 'Rain');
   const rainCh = v.ch.filter(c => c.rain.length);
-  return <>
-    <PageHeader eyebrow="B1 · Promise" title="Under 30 minutes, by ClubHouse and hour" sub="Where the minutes go, which hours run short of riders, and what rain did to the promise." />
-    <Card title="By ClubHouse" sub="last 7 days">
-      <div className="desk"><SplitLegend />
-      <div className="tw"><table><thead><tr><th>ClubHouse</th><th className="n">Under 30</th><th className="n">Under shown ETA</th><th className="n">Typical</th><th className="n">P90</th><th style={{ width: '34%' }}>Minutes</th><th>Rider-short hours<Explain title="Rider-short hour" formula={`median rider wait ≥ ${C.riderShortWaitMin} min on ≥ ${C.riderShortDays} of ${C.windowDays} days\nriders needed = orders × (2 × ride + door + ${C.handoverMin}) ÷ 60 ÷ ${C.batchFactor} batching\ngap = needed − logged in, on those days`} /></th></tr></thead>
-        <tbody>{v.ch.map(h => <tr key={h.id}><td><Link href={`/clubhouses/${h.id}`} prefetch={false}>{h.name}</Link></td>
-          <td className={`n tx-${toneOf('higher', h.promise.on30, C.on30Tone.good, C.on30Tone.bad)}`}>{pct(h.promise.on30)}</td><td className="n">{pct(h.promise.onEta)}</td><td className="n">{h.promise.p50}m</td><td className="n">{h.promise.p90}m</td>
-          <td style={{ minWidth: 260 }}><TimeSplit compact parts={h.promise.parts} /></td>
-          <td>{h.promise.short.length ? h.promise.short.map(s => <div key={s.h} className="num" style={{ fontSize: 13 }}>{hh(s.h)} · {s.days}/7 days · {s.gap ? `${s.gap} rider${s.gap > 1 ? 's' : ''} short` : 'riders there, wait from handover'}</div>) : <span className="muted">none</span>}</td></tr>)}</tbody></table></div></div>
-      <div className="mob">{v.ch.map(h => { const p = h.promise.parts; const big = p ? (Object.entries(p).sort((a, b) => b[1] - a[1])[0]) : null;
-        const names: Record<string, string> = { pick: 'pick', qc: 'QC and pack', wait: 'rider wait', ride: 'ride', door: 'gate and door' };
-        return <div key={h.id} className="pcard"><h4><Link href={`/clubhouses/${h.id}`} prefetch={false}>{h.name}</Link><span className={`num tx-${toneOf('higher', h.promise.on30, C.on30Tone.good, C.on30Tone.bad)}`}>{pct(h.promise.on30)}</span></h4>
-          <TimeSplit compact parts={p} />
-          <div className="kv"><span className="muted">P90</span><span className="num">{h.promise.p90} min</span><span className="muted">Biggest slice</span><span>{big ? `${names[big[0]]}, ${big[1]} min` : '-'}</span>
-            <span className="muted">Rider-short hours</span><span className="num">{h.promise.short.length ? h.promise.short.map(s => `${hh(s.h)} (${s.gap ? `${s.gap} short` : 'wait at handover'})`).join(', ') : 'none'}</span></div></div>; })}</div>
-    </Card>
+  const cityOn = v.city.on30, worst = [...v.ch].sort((a, b) => (a.promise.on30 ?? 1) - (b.promise.on30 ?? 1))[0];
+  const ws = [...worst.promise.short].sort((a, b) => b.days - a.days || (b.gap || 0) - (a.gap || 0))[0];
+  const big = (p: Record<string, number> | null) => p ? Object.entries(p).sort((a, b) => b[1] - a[1])[0] : null;
+  const NAMES: Record<string, string> = { pick: 'picking', qc: 'QC and packing', wait: 'waiting for a rider', ride: 'the ride', door: 'the gate and door' };
+  const lead = `${pct(cityOn)} of Hyderabad orders land in 30 minutes. ${worst.name} is lowest at ${pct(worst.promise.on30)}${ws ? `, and runs short of riders at ${hh(ws.h)} on ${ws.days} of 7 days` : ''}.`;
+  return <Atlas map={<MapView points={mapPoints(v, id => `/promise?ch=${id}#${id}`)} cells={cellStats(v)} lines={[C.on30Tone.good, C.on30Tone.bad]}
+      legend={`Each dot is a street, coloured by its share of orders under 30 min this week. Green ${pct(C.on30Tone.good, 0)}+, red at ${pct(C.on30Tone.bad, 0)} or below.`} />}
+    below={<>
     <Card title="City, by hour" sub="share under 30 min, all ClubHouses">
       <Hours label="City share under 30 min by hour" min={0.7} max={1} fmt={n => `${Math.round(n * 100)}%`} values target={C.on30Tone.good} targetLabel={`target ${pct(C.on30Tone.good, 0)}`} rows={v.ch[0].promise.byHour.map((r, i) => { const n = v.ch.reduce((a, c) => a + (c.promise.byHour[i]?.n || 0), 0), ok = v.ch.reduce((a, c) => a + (c.promise.byHour[i]?.on30 || 0) * (c.promise.byHour[i]?.n || 0), 0);
         return { h: r.h, v: n ? ok / n : null, tip: `${hh(r.h)}: ${pct(n ? ok / n : null, 0)} of ${n}`, tone: toneOf('higher', n ? ok / n : null, C.on30Tone.good, C.on30Tone.bad) }; })} />
@@ -38,7 +32,19 @@ export default async function Promise_() {
           <td className="n">{Math.max(...h.rain.map(r => r.wait))}m</td></tr>)}</tbody></table>
         <p className="read" style={{ fontSize: 13 }}>Share of orders under 30 min in each rain hour, and over the whole spell weighted by orders. A ClubHouse is flagged when the whole spell is below {pct(C.rainBreachOn30, 0)} (red).</p></div>; })() : <p className="muted">No rain spells in the window.</p>}
       <p className="read"><b>When rain starts:</b> stretch the shown ETA by 10 minutes for drops beyond 3 km, ask each 3PL for 20% more riders for the next 3 hours, pause the farthest ring if rider wait passes 10 minutes, and switch shift leads to dispatching by distance.</p>
-      {rain.length ? <MapView height={340} lines={[C.on30Tone.good, C.on30Tone.bad]} points={v.ch.map(c => ({ id: c.id, name: c.name, lat: c.lat, lon: c.lon, band: c.health.band, label: c.id.slice(2), href: `/clubhouses/${c.id}` }))} cells={cellStats(v, undefined, o => !!o.rain, 1)} legend="Every street delivered to during the rain spell (3 hours, so most have 1 or 2 orders), coloured by share under 30 min." /> : null}
+      {rain.length ? <MapView height={380} lines={[C.on30Tone.good, C.on30Tone.bad]} points={v.ch.map(c => ({ id: c.id, name: c.name, lat: c.lat, lon: c.lon, band: c.health.band, label: c.id.slice(2), href: `/clubhouses/${c.id}` }))} cells={cellStats(v, undefined, o => !!o.rain, 1)} legend="Every street delivered to during the rain spell (3 hours, so most have 1 or 2 orders), coloured by share under 30 min." /> : null}
     </Card>
-  </>;
+    </>}>
+    <h1>{lead}</h1>
+    <p className="lede">An order is pick, QC and pack, rider wait, ride, then gate and door. Open a ClubHouse to see which slice is eating its minutes and when riders run short.</p>
+    <SplitLegend />
+    {[...v.ch].sort((a, b) => (a.promise.on30 ?? 1) - (b.promise.on30 ?? 1)).map(h => { const b = big(h.promise.parts);
+      return <Item key={h.id} id={h.id} open={h.id === (sel || worst.id)} code={h.id.slice(2)} dot={toneOf('higher', h.promise.on30, C.on30Tone.good, C.on30Tone.bad)} title={h.name}
+        sub={`typical ${h.promise.p50} min · P90 ${h.promise.p90} min`} k={pct(h.promise.on30)} ksub="under 30">
+        <TimeSplit compact parts={h.promise.parts} />
+        <p className="why">{b ? `Biggest slice is ${NAMES[b[0]]}, ${b[1]} min.` : ''} {h.promise.short.length ? `Short of riders at ${h.promise.short.map(s => `${hh(s.h)} (${s.days} of 7 days${s.gap ? `, ${s.gap} short` : ''})`).join(', ')}.` : 'No rider-short hours this week.'}</p>
+        <KV rows={[['Under shown ETA', pct(h.promise.onEta)], ['Orders this week', h.promise.n], ['Vs last week', h.prevOn30 != null && h.promise.on30 != null ? `${h.promise.on30 - h.prevOn30 >= 0 ? '+' : ''}${((h.promise.on30 - h.prevOn30) * 100).toFixed(1)} pts` : '-']]} />
+        <Link className="more" href={`/clubhouses/${h.id}`} prefetch={false}>Full view of {h.name}</Link>
+      </Item>; })}
+  </Atlas>;
 }

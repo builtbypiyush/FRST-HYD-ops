@@ -41,8 +41,8 @@ CATS = [  # name, n skus, price range, fresh?, temp, shelf days, demand weight
     ('Fruits', 50, (60, 420), True, 'ambient', 4, 1.3),
     ('Vegetables', 55, (25, 160), True, 'ambient', 4, 1.4),
     ('Leafy greens', 20, (20, 70), True, 'chilled', 2, 0.9),
-    ('Dairy', 40, (30, 260), True, 'chilled', 5, 1.6),
-    ('Bakery', 30, (45, 220), True, 'ambient', 3, 0.9),
+    ('Dairy', 40, (30, 260), True, 'chilled', 7, 1.6),
+    ('Bakery', 30, (45, 220), True, 'ambient', 4, 0.9),
     ('Eggs', 10, (70, 160), True, 'chilled', 10, 0.8),
     ('Staples', 90, (60, 650), False, 'ambient', 180, 1.0),
     ('Snacks & drinks', 75, (40, 350), False, 'ambient', 120, 1.0),
@@ -129,6 +129,35 @@ for cat, n, (lo, hi), fresh, temp, shelf, w in CATS:
         pop = w * (1.0 / (1 + k)) ** 0.75
         skus.append(dict(id='K%03d' % (len(skus) + 1), name=nm, cat=cat, price=price, fresh=fresh, temp=temp,
                          shelf=shelf, sup=R.choice(CAT_SUP[cat]), pop=pop))
+# Shrink is reported in four groups. Three carry almost all of it (fruit and veg, dairy and eggs, bakery);
+# everything packaged sits in Others. Each SKU also gets a subcategory for the drill-down.
+GROUP = {'Fruits': 'Fruits & vegetables', 'Vegetables': 'Fruits & vegetables', 'Leafy greens': 'Fruits & vegetables',
+         'Dairy': 'Dairy & eggs', 'Eggs': 'Dairy & eggs', 'Bakery': 'Bakery',
+         'Staples': 'Others', 'Snacks & drinks': 'Others', 'Home & personal': 'Others'}
+def subcat(cat, name):
+    n = name.lower()
+    if cat == 'Leafy greens': return 'Leafy greens & herbs'
+    if cat == 'Fruits': return 'Berries & exotic' if any(w in n for w in ('berry', 'avocado', 'kiwi', 'dragon', 'persimmon')) else 'Fruits'
+    if cat == 'Vegetables': return 'Mushroom & salad veg' if any(w in n for w in ('mushroom', 'zucchini', 'broccoli', 'cucumber')) else 'Vegetables'
+    if cat == 'Dairy':
+        if 'milk' in n or 'buttermilk' in n or 'lassi' in n: return 'Milk & milk drinks'
+        if 'curd' in n or 'yogurt' in n: return 'Curd & yogurt'
+        if 'paneer' in n or 'cheese' in n or 'mozzarella' in n: return 'Paneer & cheese'
+        return 'Butter, ghee & cream'
+    if cat == 'Eggs': return 'Eggs'
+    if cat == 'Bakery':
+        if any(w in n for w in ('croissant', 'focaccia', 'brioche')): return 'Pastry & speciality'
+        if any(w in n for w in ('rusk', 'cookies')): return 'Rusk & cookies'
+        if any(w in n for w in ('pav', 'bagel')): return 'Buns & pav'
+        return 'Breads'
+    return {'Staples': 'Staples', 'Snacks & drinks': 'Snacks & drinks', 'Home & personal': 'Personal & home care'}[cat]
+for s in skus: s['group'] = GROUP[s['cat']]; s['sub'] = subcat(s['cat'], s['name'])
+# Where spoilage is found: opening QC at 06:30 (overnight decay), the 13:00 sweep of fast-turning fresh (greens, berries,
+# bakery), or closing QC at 21:00 (won't last the night, or hits its date). HYPOTHESIS, tuned to how each kind of item
+# fails: greens wilt overnight, dairy runs out of date. No operator publishes these splits.
+AM_SHARE = {'Leafy greens': 0.5, 'Fruits': 0.4, 'Vegetables': 0.45, 'Dairy': 0.2, 'Eggs': 0.35, 'Bakery': 0.3}
+MID_SHARE = {'Leafy greens': 0.2, 'Fruits': 0.15, 'Vegetables': 0.1, 'Dairy': 0.05, 'Eggs': 0.0, 'Bakery': 0.25}
+
 # Paneer gets a named supplier for the story
 PANEER = next(s['id'] for s in skus if s['name'] == 'Paneer 200g')
 for s in skus:
@@ -241,7 +270,7 @@ for d in days:
                                miss, wrong, subbed])
 
 # ---------------------------------------------------------------- stock, wastage, lots, counts
-stock = []      # ch, date, sku, demand, sent, sold, stockout_h, wo_expiry, wo_qc, wo_damage, wo_quality
+stock = []      # ch, date, sku, demand, sent, sold, stockout_h, wo_qc (rejected at the door), wo_am (opening QC), wo_mid (13:00 sweep), wo_pm (closing QC), wo_damage, wo_quality (customer refund)
 lots = []       # lot, supplier, sku, ch, date, qty, rejected, reason
 counts = []     # ch, date, sku, system_qty, counted_qty
 lot_n = 0
@@ -258,7 +287,7 @@ for c in CH:
             fc = plan * 10.6 * s['pop'] / totpop
             demand = pois(rate)
             if s['fresh']:
-                mult = 1.08
+                mult = 1.03 if s['cat'] in ('Dairy', 'Eggs') else 1.08   # dairy is ordered tighter: dated stock, steady demand
                 if s['cat'] == 'Leafy greens' and chid in GREENS_OVER: mult = 1.65
                 sent = int(round(fc * mult + R.gauss(0, 0.6)))
                 sent = max(0, sent)
@@ -296,7 +325,9 @@ for c in CH:
             if story:
                 wo_q = max(wo_q, 3)
             on_hand[s['id']] = max(0.0, left)
-            stock.append([chid, d.isoformat(), s['id'], demand, sent, sold, so_h, rej, wo_exp, wo_dmg, wo_q])
+            wo_am = int(round(wo_exp * AM_SHARE.get(s['cat'], 0.0)))      # deterministic split, no extra random draws
+            wo_mid = min(wo_exp - wo_am, int(round(wo_exp * MID_SHARE.get(s['cat'], 0.0))))
+            stock.append([chid, d.isoformat(), s['id'], demand, sent, sold, so_h, rej, wo_am, wo_mid, wo_exp - wo_am - wo_mid, wo_dmg, wo_q])
         if d.weekday() == 6:   # weekly cycle count of 20% of SKUs, on Sunday night
             for s in R.sample(skus, 80):
                 sysq = round(on_hand[s['id']])
@@ -371,7 +402,10 @@ for d in days[-7:]:
         if R.random() < 0.8:
             mi += 1; msgs.append(['MS%04d' % mi, d.isoformat(), round(R.uniform(19, 21), 2), '3pl_hub', chid, f'Partner B: 4 riders short at {nm} for 7 to 9 pm slot', ''])
 mi += 1; msgs.append(['MS%04d' % mi, '2026-12-22', 19.4, 'shift_lead', 'CH03', 'Jubilee Hills: heavy shower, riders sheltering, 20 orders waiting', ''])
+# story: one chiller vendor's compressors failing at three ClubHouses on the last morning (no random draws, so nothing else moves)
 mi += 1; msgs.append(['MS%04d' % mi, AS_OF.isoformat(), 10.2, 'shift_lead', 'CH08', 'Himayatnagar: cold room compressor tripping again', ''])
+mi += 1; msgs.append(['MS%04d' % mi, AS_OF.isoformat(), 11.1, 'shift_lead', 'CH03', 'Jubilee Hills: cold room at 9 degrees since morning, compressor tripping', ''])
+mi += 1; msgs.append(['MS%04d' % mi, AS_OF.isoformat(), 12.4, 'shift_lead', 'CH06', 'Nizampet: dairy chiller not cooling, moved milk to the walk-in', ''])
 msgs.sort(key=lambda m: (m[1], m[2]))
 
 # ---------------------------------------------------------------- write
@@ -384,12 +418,12 @@ db = {
     'launches': [dict(id=l[0], name=l[1], lat=l[2], lon=l[3], stage=l[4], entered=l[5], gate=l[6]) for l in LAUNCHES],
     'partners': [dict(id=p, name=n) for p, n in PARTNERS],
     'suppliers': [dict(id=s, name=n) for s, n in SUPPLIERS],
-    'skus': [dict(id=s['id'], name=s['name'], cat=s['cat'], price=s['price'], fresh=s['fresh'], temp=s['temp'], shelf=s['shelf'], sup=s['sup'], top=s['id'] in top300) for s in skus],
+    'skus': [dict(id=s['id'], name=s['name'], cat=s['cat'], price=s['price'], fresh=s['fresh'], temp=s['temp'], shelf=s['shelf'], sup=s['sup'], group=s['group'], sub=s['sub'], top=s['id'] in top300) for s in skus],
     'cells': cell_out,
     'orders': cols(['id', 'ch', 'date', 'min', 'cell', 'km', 'lines', 'value', 'partner', 'pick', 'qc', 'wait', 'ride', 'door', 'eta', 'rain', 'chilled', 'dwell', 'missing', 'wrong', 'subbed'], orders),
     'rider_hours': cols(['ch', 'date', 'hour', 'partner', 'requested', 'logged'], rider_hours),
     'pick_shifts': cols(['ch', 'date', 'shift', 'rostered', 'present', 'picker_hours', 'overtime'], pick_shifts),
-    'stock': cols(['ch', 'date', 'sku', 'demand', 'sent', 'sold', 'stockout_h', 'wo_qc', 'wo_expiry', 'wo_damage', 'wo_quality'], stock),
+    'stock': cols(['ch', 'date', 'sku', 'demand', 'sent', 'sold', 'stockout_h', 'wo_qc', 'wo_am', 'wo_mid', 'wo_pm', 'wo_damage', 'wo_quality'], stock),
     'lots': cols(['lot', 'sup', 'sku', 'ch', 'date', 'qty', 'rejected', 'reason'], lots),
     'counts': cols(['ch', 'date', 'sku', 'system', 'counted'], counts),
     'subs': cols(['id', 'ch', 'cell', 'km', 'items'], subs),

@@ -8,10 +8,10 @@ export default async function Quality() {
   const v = getEngine(await getDb()), C = v.C;
   const lots = v.flags.filter(f => f.kind === 'Supplier batch');
   return <>
-    <PageHeader eyebrow="B4 · Quality and cold chain" title="Batches, cold chain and refunds" sub="FirstClub checks goods at the warehouse, at the ClubHouse and once more before dispatch (Inc42, Sep 2025). This page watches all three." />
+    <PageHeader eyebrow="Quality and cold chain · last 7 days" title={lots.length ? `${lots[0].title}. ${lots.length > 1 ? `${lots.length - 1} more batch${lots.length > 2 ? 'es' : ''} failing too.` : 'Hold it everywhere before it reaches more customers.'}` : 'No supplier batch is failing at more than one ClubHouse.'} sub="Inbound QC by supplier and batch, time chilled orders spend out of the cold, and refunds customers ask for. A batch failing at two or more ClubHouses is held everywhere." />
     <Card title="Supplier batches failing at more than one ClubHouse" sub={`${lots.length}`}>
       {lots.length ? lots.map(f => <div key={f.key} style={{ marginBottom: 8 }}><Chip tone="bad">Hold</Chip> <Link href={`/patterns/${encodeURIComponent(f.key)}`} prefetch={false}><b>{f.title}</b></Link>
-        <div className="muted" style={{ fontSize: 13 }}>{f.why.join(' · ')} · {rs(f.rs)} at cost</div></div>) : <p className="muted">No batch failing at two or more ClubHouses this week.</p>}
+        <div className="muted" style={{ fontSize: 13 }}>{f.why.join(' · ')} · {rs(f.rs)} lost (rejected units at cost, refunds at price)</div></div>) : <p className="muted">No batch failing at two or more ClubHouses this week.</p>}
       <p className="read">Rule: same supplier and item, {pct(C.lotRejectShare, 0)}+ rejected (at least {C.lotMinRejected} units) at {C.lotFlagClubhouses}+ ClubHouses within {C.lotFlagDays} days.</p>
     </Card>
     <div className="grid g2">

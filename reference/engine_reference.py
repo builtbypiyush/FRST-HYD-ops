@@ -114,16 +114,28 @@ def inventory(ch, win=in_win):
     den = sum(hours * (CITY_POP[r['sku']] + 1) for r in top)
     num = sum((hours - r['stockout_h']) * (CITY_POP[r['sku']] + 1) for r in top)
     lost = sum((r['demand'] - r['sold']) * SKU[r['sku']]['price'] for r in rs)
-    causes = {k: 0.0 for k in ('wo_qc', 'wo_expiry', 'wo_damage', 'wo_quality')}
-    bycat = {}
+    # Shrink by the step where it is found. Rejected at the door is charged back to the supplier, so it is shown
+    # but not counted as the ClubHouse's loss. Morning check, evening check and floor damage are written off at cost;
+    # quality refunds cost the selling price.
+    STEPS = ('door', 'am', 'mid', 'pm', 'damage', 'refund')
+    def blank(): return {k: 0.0 for k in STEPS + ('recv',)}
+    causes = blank(); groups = {}
     sent_f = 0.0; wo_f = 0.0
     for r in rs:
-        p = SKU[r['sku']]['price'] * COST
-        for k in causes:
-            causes[k] += r[k] * p
-            bycat[SKU[r['sku']]['cat']] = bycat.get(SKU[r['sku']]['cat'], 0) + r[k] * p
-        if SKU[r['sku']]['fresh']:
-            sent_f += r['sent'] * p; wo_f += sum(r[k] for k in causes) * p
+        sk = SKU[r['sku']]; p = sk['price'] * COST
+        v = dict(door=r['wo_qc'] * p, am=r['wo_am'] * p, mid=r['wo_mid'] * p, pm=r['wo_pm'] * p, damage=r['wo_damage'] * p, refund=r['wo_quality'] * sk['price'],
+                 recv=(r['sent'] - r['wo_qc']) * p)
+        g = groups.setdefault(sk['group'], dict(blank(), subs={}))
+        sb = g['subs'].setdefault(sk['sub'], blank())
+        for k in v: causes[k] += v[k]; g[k] += v[k]; sb[k] += v[k]
+        if sk['fresh']:
+            sent_f += v['recv']; wo_f += v['am'] + v['mid'] + v['pm'] + v['damage']
+    def fin(d):
+        out = {k: round(d[k]) for k in STEPS + ('recv',)}
+        lost = d['am'] + d['mid'] + d['pm'] + d['damage']
+        out['writtenOff'] = round(lost); out['pct'] = r4(lost / d['recv']) if d['recv'] else None
+        return out
+    bygroup = {k: dict(fin(g), subs={sk: fin(sv) for sk, sv in sorted(g['subs'].items())}) for k, g in sorted(groups.items())}
     # over-order: fresh SKU sent > ratio x sold on >= N days, avg sent >= min
     over = []
     by = {}
@@ -133,14 +145,15 @@ def inventory(ch, win=in_win):
         days = sum(1 for r in v if r['sent'] > CFG['overOrderRatio'] * max(r['sold'], 1))
         avg = sum(r['sent'] for r in v) / len(v)
         if days >= CFG['overOrderDays'] and avg >= CFG['overOrderMinUnits']:
-            wo = sum((r['wo_expiry']) * SKU[k]['price'] * COST for r in v)
+            wo = sum((r['wo_am'] + r['wo_mid'] + r['wo_pm']) * SKU[k]['price'] * COST for r in v)
             over.append(dict(sku=k, days=days, sent=r1(avg), sold=r1(sum(r['sold'] for r in v) / len(v)), woRs=round(wo)))
     cs = [c for c in CNT if c['ch'] == ch and win(c['date'])]
     sysq = sum(c['system'] for c in cs)
     acc = 1 - sum(abs(c['system'] - c['counted']) for c in cs) / sysq if sysq else None
     shrink = sum(max(0, c['system'] - c['counted']) * SKU[c['sku']]['price'] * COST for c in cs)
-    return dict(availability=r4(num / den) if den else None, lostSales=round(lost), wastage=round(sum(causes.values())),
-                byCause={k[3:]: round(v) for k, v in causes.items()}, byCat={k: round(v) for k, v in sorted(bycat.items())},
+    return dict(availability=r4(num / den) if den else None, lostSales=round(lost),
+                wastage=round(causes['am'] + causes['mid'] + causes['pm'] + causes['damage'] + causes['refund']),
+                byCause={k: round(causes[k]) for k in STEPS}, byGroup=bygroup,
                 writeOffPct=r4(wo_f / sent_f) if sent_f else None, overOrder=over, accuracy=r4(acc), shrink=round(shrink))
 
 # ---------------------------------------------------------------- B4 quality

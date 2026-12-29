@@ -8,19 +8,15 @@ export default async function How() {
   const v = getEngine(await getDb()), C = v.C, H = C.health;
   const box = (x: number, y: number, w: number, t: string, s: string) => <g key={t}><rect x={x} y={y} width={w} height={54} rx={8} fill="var(--surface-card)" stroke="var(--border-moderate)" /><text x={x + 10} y={y + 22} fontSize="13" fontWeight="600" fill="var(--ink-primary)">{t}</text><text x={x + 10} y={y + 40} fontSize="11.5" fill="var(--ink-tertiary)">{s}</text></g>;
   return <>
-    <PageHeader eyebrow="How it works" title="What the engine reads, and how it decides" sub="Built for the City Operations Head, Hyderabad role FirstClub posted in Nov-Dec 2026. Every number on every page can be traced to a formula on this page." />
+    <PageHeader eyebrow="How it works" title="What it reads, and how it decides" sub="Piyush Verma built this for the City Operations Head, Hyderabad role FirstClub posted in Nov-Dec 2026. Every number on every page traces to a formula on this page." />
     <Card title="Flow">
-      <svg viewBox="0 0 900 200" width="100%" role="img" aria-label="Data flows from orders, stock, riders, shifts and messages into eight blocks, then into the Today queue and the Outbox">
-        {[['Orders', 'tap to door, 7 days'], ['Stock and batches', 'sent, sold, written off'], ['Rider hours', 'asked vs logged in'], ['Shifts', 'rostered vs present'], ['Messages', 'customers, leads, 3PL']].map(([t, s], i) => box(10, 4 + i * 38, 170, t, s))}
-        <path d="M185 100 H260" stroke="var(--ink-quaternary)" strokeWidth="2" markerEnd="url(#a)" />
-        {box(265, 40, 250, 'Engine: 8 blocks', 'promise, riders, inventory, quality,')}
-        <text x={275} y={113} fontSize="11.5" fill="var(--ink-tertiary)">pick floor, Mornings, launches, health</text>
-        <path d="M520 100 H595" stroke="var(--ink-quaternary)" strokeWidth="2" markerEnd="url(#a)" />
-        {box(600, 20, 290, 'Patterns', 'one cause at several ClubHouses')}
-        {box(600, 80, 290, 'Today queue', 'strict tiers, top 12, 3 SLA slots')}
-        {box(600, 140, 290, 'Outbox', 'digest, alerts, briefs, updates')}
-        <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink-quaternary)" /></marker></defs>
-      </svg>
+      <div className="flow">
+        <div>{[['Orders', 'tap to door, 7 days'], ['Stock and batches', 'sent, sold, written off'], ['Rider hours', 'asked for vs logged in'], ['Shifts', 'rostered vs present'], ['Messages', 'customers, shift leads, 3PLs']].map(([t, x]) => <div key={t} className="fb"><b>{t}</b><span>{x}</span></div>)}</div>
+        <i aria-hidden>→</i>
+        <div><div className="fb big"><b>Engine</b><span>launches, promise, riders, inventory, quality, pick floor, Mornings, health. Pure maths, matched against a Python copy.</span></div></div>
+        <i aria-hidden>→</i>
+        <div>{[['Patterns', 'one cause at 3 or more ClubHouses'], ['Today', 'strict tiers, top 12, 3 overdue slots'], ['Outbox', 'digest, alerts, briefs, customer updates']].map(([t, x]) => <div key={t} className="fb"><b>{t}</b><span>{x}</span></div>)}</div>
+      </div>
     </Card>
     <div className="grid g2">
       <Card title="Health score" sub="per ClubHouse, last 7 days">
@@ -35,9 +31,9 @@ export default async function How() {
       </Card>
       <Card title="Today queue tiers">
         <ol style={{ margin: 0, paddingLeft: 18 }}>
-          <li><b>One cause, several ClubHouses:</b> supplier batches, 3PL peaks, over-ordering rules, complaints at 3+ ClubHouses. Ranked by rupees.</li>
-          <li><b>The promise:</b> rain spells and ClubHouses under {pct(H.promise.bad, 0)} in 30 minutes.</li>
-          <li><b>Stock and SLA:</b> wastage over {pct(H.wastage.bad, 0)}, availability under {pct(H.availability.bad, 0)}, count accuracy under {pct(C.accuracyMin, 0)}, and up to 3 oldest issues past SLA.</li>
+          <li><b>One cause at 3 or more ClubHouses:</b> food safety first (a bad supplier batch), then riders (a 3PL's evening), then stock. Ranked by rupees inside each.</li>
+          <li><b>The promise:</b> rain spells where a ClubHouse fell under {pct(C.rainBreachOn30, 0)} over the whole spell, and ClubHouses under {pct(H.promise.bad, 0)} for the week.</li>
+          <li><b>Stock and SLA:</b> wastage over {pct(H.wastage.bad, 0)}, availability under {pct(H.availability.bad, 0)}, count accuracy under {pct(C.accuracyMin, 0)}, and up to 3 issues furthest past their SLA.</li>
           <li><b>People and launches:</b> shifts under {pct(C.shiftFillMin, 0)} filled, launches past their stage limit.</li>
         </ol>
         <p className="read">A big rupee number in a small problem never jumps a tier.</p>

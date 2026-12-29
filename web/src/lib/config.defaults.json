@@ -129,5 +129,27 @@
     "good": 0.9,
     "bad": 0.85
   },
-  "pickRateStd": 90
+  "pickRateStd": 90,
+  "shrinkLines": {
+    "Fruits & vegetables": {
+      "good": 0.08,
+      "bad": 0.12
+    },
+    "Dairy & eggs": {
+      "good": 0.03,
+      "bad": 0.05
+    },
+    "Bakery": {
+      "good": 0.06,
+      "bad": 0.09
+    },
+    "Others": {
+      "good": 0.005,
+      "bad": 0.015
+    },
+    "Leafy greens & herbs": {
+      "good": 0.15,
+      "bad": 0.2
+    }
+  }
 }

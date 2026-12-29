@@ -14,13 +14,13 @@ export type Clubhouse = { id: string; name: string; lat: number; lon: number; st
 export type Launch = { id: string; name: string; lat: number; lon: number; stage: string; entered: string;
   gate: { licences: boolean; cold_room: boolean; top_sku_pct: number; roster_pct: number; riders_confirmed: boolean };
   history?: { stage: string; at: string; note?: string }[] };
-export type Sku = { id: string; name: string; cat: string; price: number; fresh: boolean; temp: string; shelf: number; sup: string; top: boolean };
+export type Sku = { id: string; name: string; cat: string; price: number; fresh: boolean; temp: string; shelf: number; sup: string; group: string; sub: string; top: boolean };
 export type Order = { id: string; ch: string; date: string; min: number; cell: number; km: number; lines: number; value: number; partner: string;
   pick: number; qc: number; wait: number; ride: number; door: number; eta: number; rain: number; chilled: number; dwell: number; missing: number; wrong: number; subbed: number };
 export type RiderHour = { ch: string; date: string; hour: number; partner: string; requested: number; logged: number };
 export type PickShift = { ch: string; date: string; shift: string; rostered: number; present: number; picker_hours: number; overtime: number };
 export type StockRow = { ch: string; date: string; sku: string; demand: number; sent: number; sold: number; stockout_h: number;
-  wo_qc: number; wo_expiry: number; wo_damage: number; wo_quality: number };
+  wo_qc: number; wo_am: number; wo_mid: number; wo_pm: number; wo_damage: number; wo_quality: number };
 export type Lot = { lot: string; sup: string; sku: string; ch: string; date: string; qty: number; rejected: number; reason: string };
 export type Count = { ch: string; date: string; sku: string; system: number; counted: number };
 export type Sub = { id: string; ch: string; cell: number; km: number; items: number };

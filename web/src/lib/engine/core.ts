@@ -106,22 +106,30 @@ export function riders(x: Ctx, ch?: string) {
 }
 
 // ---------------------------------------------------------------- B3 inventory
-const CAUSES = ['wo_qc', 'wo_expiry', 'wo_damage', 'wo_quality'] as const;
+// Shrink by the step where it is found. Rejected at the door is charged back to the supplier: shown, not counted as loss.
+// Morning check, evening check and floor damage are written off at cost; quality refunds cost the selling price.
+export const STEPS = ['door', 'am', 'mid', 'pm', 'damage', 'refund'] as const;
+type Acc = Record<(typeof STEPS)[number] | 'recv', number>;
+const blank = (): Acc => ({ door: 0, am: 0, mid: 0, pm: 0, damage: 0, refund: 0, recv: 0 });
+export type ShrinkLine = Record<(typeof STEPS)[number] | 'recv' | 'writtenOff', number> & { pct: number | null };
+const fin = (d: Acc): ShrinkLine => { const lost = d.am + d.mid + d.pm + d.damage;
+  return { door: pyRound(d.door), am: pyRound(d.am), mid: pyRound(d.mid), pm: pyRound(d.pm), damage: pyRound(d.damage), refund: pyRound(d.refund), recv: pyRound(d.recv), writtenOff: pyRound(lost), pct: d.recv ? r4(lost / d.recv) : null }; };
 export function inventory(x: Ctx, ch: string, w = x.win) {
   const { D, C } = x, hours = D.db.meta.close - D.db.meta.open, COST = C.costRatio;
   const rs = (D.stockBy.get(ch) || []).filter(r => inWin(r.date, w));
   let num = 0, den = 0, lost = 0, sentF = 0, woF = 0;
-  const causes: Record<string, number> = { wo_qc: 0, wo_expiry: 0, wo_damage: 0, wo_quality: 0 };
-  const byCat: Record<string, number> = {};
+  const causes = blank(); const groups = new Map<string, { g: Acc; subs: Map<string, Acc> }>();
   const fresh = new Map<string, typeof rs>();
   for (const r of rs) {
     const s = D.sku.get(r.sku)!;
     if (s.top) { const pop = (D.cityPop.get(r.sku) || 0) + 1; den += hours * pop; num += (hours - r.stockout_h) * pop; }
     lost += (r.demand - r.sold) * s.price;
     const p = s.price * COST;
-    let woRow = 0;
-    for (const k of CAUSES) { causes[k] += r[k] * p; byCat[s.cat] = (byCat[s.cat] || 0) + r[k] * p; woRow += r[k]; }
-    if (s.fresh) { sentF += r.sent * p; woF += woRow * p; let a = fresh.get(r.sku); if (!a) fresh.set(r.sku, (a = [])); a.push(r); }
+    const v: Acc = { door: r.wo_qc * p, am: r.wo_am * p, mid: r.wo_mid * p, pm: r.wo_pm * p, damage: r.wo_damage * p, refund: r.wo_quality * s.price, recv: (r.sent - r.wo_qc) * p };
+    let G = groups.get(s.group); if (!G) groups.set(s.group, (G = { g: blank(), subs: new Map() }));
+    let sb = G.subs.get(s.sub); if (!sb) G.subs.set(s.sub, (sb = blank()));
+    for (const k of Object.keys(v) as (keyof Acc)[]) { causes[k] += v[k]; G.g[k] += v[k]; sb[k] += v[k]; }
+    if (s.fresh) { sentF += v.recv; woF += v.am + v.mid + v.pm + v.damage; let a = fresh.get(r.sku); if (!a) fresh.set(r.sku, (a = [])); a.push(r); }
   }
   const overOrder: { sku: string; days: number; sent: number; sold: number; woRs: number }[] = [];
   for (const k of [...fresh.keys()].sort()) {
@@ -130,16 +138,19 @@ export function inventory(x: Ctx, ch: string, w = x.win) {
     const avg = sum(v.map(r => r.sent)) / v.length;
     if (days >= C.overOrderDays && avg >= C.overOrderMinUnits) {
       const s = D.sku.get(k)!;
-      overOrder.push({ sku: k, days, sent: r1(avg)!, sold: r1(sum(v.map(r => r.sold)) / v.length)!, woRs: pyRound(sum(v.map(r => r.wo_expiry * s.price * COST))) });
+      overOrder.push({ sku: k, days, sent: r1(avg)!, sold: r1(sum(v.map(r => r.sold)) / v.length)!, woRs: pyRound(sum(v.map(r => (r.wo_am + r.wo_mid + r.wo_pm) * s.price * COST))) });
     }
   }
   const cs = (D.countsBy.get(ch) || []).filter(c => inWin(c.date, w));
   const sysq = sum(cs.map(c => c.system));
   const accuracy = sysq ? 1 - sum(cs.map(c => Math.abs(c.system - c.counted))) / sysq : null;
   const shrink = sum(cs.map(c => Math.max(0, c.system - c.counted) * D.sku.get(c.sku)!.price * COST));
-  const bc: Record<string, number> = {}; for (const k of CAUSES) bc[k.slice(3)] = pyRound(causes[k]);
-  const bcat: Record<string, number> = {}; for (const k of Object.keys(byCat).sort()) bcat[k] = pyRound(byCat[k]);
-  return { availability: den ? r4(num / den) : null, lostSales: pyRound(lost), wastage: pyRound(sum(Object.values(causes))), byCause: bc, byCat: bcat,
+  const bc: Record<string, number> = {}; for (const k of STEPS) bc[k] = pyRound(causes[k]);
+  const byGroup: Record<string, ShrinkLine & { subs: Record<string, ShrinkLine> }> = {};
+  for (const k of [...groups.keys()].sort()) { const G = groups.get(k)!, subs: Record<string, ShrinkLine> = {};
+    for (const sk of [...G.subs.keys()].sort()) subs[sk] = fin(G.subs.get(sk)!);
+    byGroup[k] = { ...fin(G.g), subs }; }
+  return { availability: den ? r4(num / den) : null, lostSales: pyRound(lost), wastage: pyRound(causes.am + causes.mid + causes.pm + causes.damage + causes.refund), byCause: bc, byGroup,
     writeOffPct: sentF ? r4(woF / sentF) : null, overOrder, accuracy: r4(accuracy), shrink: pyRound(shrink), counted: cs.length, sentFreshRs: pyRound(sentF), woFreshRs: pyRound(woF) };
 }
 

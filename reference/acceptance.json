@@ -192,42 +192,266 @@
     }
    ],
    "inventory": {
-    "availability": 0.9941,
-    "lostSales": 46647,
-    "wastage": 220017,
+    "availability": 0.9931,
+    "lostSales": 49602,
+    "wastage": 180043,
     "byCause": {
-     "qc": 19429,
-     "expiry": 192894,
-     "damage": 5481,
-     "quality": 2213
+     "door": 22758,
+     "am": 51437,
+     "mid": 11876,
+     "pm": 108379,
+     "damage": 6564,
+     "refund": 1786
     },
-    "byCat": {
-     "Bakery": 30568,
-     "Dairy": 56514,
-     "Eggs": 10548,
-     "Fruits": 68521,
-     "Home & personal": 848,
-     "Leafy greens": 12655,
-     "Snacks & drinks": 908,
-     "Staples": 2904,
-     "Vegetables": 36552
-    },
-    "writeOffPct": 0.0762,
-    "overOrder": [
-     {
-      "sku": "K193",
-      "days": 5,
-      "sent": 8.3,
-      "sold": 5.7,
-      "woRs": 1788
+    "byGroup": {
+     "Bakery": {
+      "door": 3329,
+      "am": 9940,
+      "mid": 5146,
+      "pm": 18298,
+      "damage": 523,
+      "refund": 125,
+      "recv": 369948,
+      "writtenOff": 33907,
+      "pct": 0.0917,
+      "subs": {
+       "Breads": {
+        "door": 2261,
+        "am": 5586,
+        "mid": 3758,
+        "pm": 9354,
+        "damage": 194,
+        "refund": 0,
+        "recv": 209929,
+        "writtenOff": 18892,
+        "pct": 0.09
+       },
+       "Buns & pav": {
+        "door": 669,
+        "am": 2241,
+        "mid": 577,
+        "pm": 3538,
+        "damage": 0,
+        "refund": 0,
+        "recv": 62805,
+        "writtenOff": 6356,
+        "pct": 0.1012
+       },
+       "Pastry & speciality": {
+        "door": 164,
+        "am": 1438,
+        "mid": 811,
+        "pm": 3018,
+        "damage": 206,
+        "refund": 0,
+        "recv": 60873,
+        "writtenOff": 5473,
+        "pct": 0.0899
+       },
+       "Rusk & cookies": {
+        "door": 235,
+        "am": 675,
+        "mid": 0,
+        "pm": 2388,
+        "damage": 123,
+        "refund": 125,
+        "recv": 36341,
+        "writtenOff": 3186,
+        "pct": 0.0877
+       }
+      }
+     },
+     "Dairy & eggs": {
+      "door": 8940,
+      "am": 2825,
+      "mid": 0,
+      "pm": 24961,
+      "damage": 610,
+      "refund": 994,
+      "recv": 972822,
+      "writtenOff": 28395,
+      "pct": 0.0292,
+      "subs": {
+       "Butter, ghee & cream": {
+        "door": 688,
+        "am": 0,
+        "mid": 0,
+        "pm": 3365,
+        "damage": 147,
+        "refund": 144,
+        "recv": 83634,
+        "writtenOff": 3512,
+        "pct": 0.042
+       },
+       "Curd & yogurt": {
+        "door": 913,
+        "am": 108,
+        "mid": 0,
+        "pm": 4000,
+        "damage": 0,
+        "refund": 0,
+        "recv": 127830,
+        "writtenOff": 4108,
+        "pct": 0.0321
+       },
+       "Eggs": {
+        "door": 1196,
+        "am": 855,
+        "mid": 0,
+        "pm": 3156,
+        "damage": 181,
+        "refund": 153,
+        "recv": 190184,
+        "writtenOff": 4192,
+        "pct": 0.022
+       },
+       "Milk & milk drinks": {
+        "door": 3398,
+        "am": 1542,
+        "mid": 0,
+        "pm": 9416,
+        "damage": 226,
+        "refund": 184,
+        "recv": 423778,
+        "writtenOff": 11184,
+        "pct": 0.0264
+       },
+       "Paneer & cheese": {
+        "door": 2745,
+        "am": 319,
+        "mid": 0,
+        "pm": 5024,
+        "damage": 56,
+        "refund": 513,
+        "recv": 147396,
+        "writtenOff": 5399,
+        "pct": 0.0366
+       }
+      }
+     },
+     "Fruits & vegetables": {
+      "door": 10489,
+      "am": 38672,
+      "mid": 6731,
+      "pm": 64087,
+      "damage": 836,
+      "refund": 440,
+      "recv": 1414237,
+      "writtenOff": 110326,
+      "pct": 0.078,
+      "subs": {
+       "Berries & exotic": {
+        "door": 945,
+        "am": 7759,
+        "mid": 1455,
+        "pm": 10655,
+        "damage": 258,
+        "refund": 0,
+        "recv": 209416,
+        "writtenOff": 20127,
+        "pct": 0.0961
+       },
+       "Fruits": {
+        "door": 5996,
+        "am": 14535,
+        "mid": 2592,
+        "pm": 28753,
+        "damage": 69,
+        "refund": 104,
+        "recv": 646859,
+        "writtenOff": 45949,
+        "pct": 0.071
+       },
+       "Leafy greens & herbs": {
+        "door": 634,
+        "am": 5522,
+        "mid": 1877,
+        "pm": 4008,
+        "damage": 68,
+        "refund": 0,
+        "recv": 111126,
+        "writtenOff": 11475,
+        "pct": 0.1033
+       },
+       "Mushroom & salad veg": {
+        "door": 275,
+        "am": 1696,
+        "mid": 0,
+        "pm": 3730,
+        "damage": 108,
+        "refund": 60,
+        "recv": 67384,
+        "writtenOff": 5535,
+        "pct": 0.0821
+       },
+       "Vegetables": {
+        "door": 2640,
+        "am": 9161,
+        "mid": 806,
+        "pm": 16940,
+        "damage": 333,
+        "refund": 276,
+        "recv": 379453,
+        "writtenOff": 27240,
+        "pct": 0.0718
+       }
+      }
+     },
+     "Others": {
+      "door": 0,
+      "am": 0,
+      "mid": 0,
+      "pm": 1033,
+      "damage": 4596,
+      "refund": 227,
+      "recv": 2088551,
+      "writtenOff": 5629,
+      "pct": 0.0027,
+      "subs": {
+       "Personal & home care": {
+        "door": 0,
+        "am": 0,
+        "mid": 0,
+        "pm": 94,
+        "damage": 731,
+        "refund": 0,
+        "recv": 365437,
+        "writtenOff": 824,
+        "pct": 0.0023
+       },
+       "Snacks & drinks": {
+        "door": 0,
+        "am": 0,
+        "mid": 0,
+        "pm": 51,
+        "damage": 1490,
+        "refund": 0,
+        "recv": 494988,
+        "writtenOff": 1541,
+        "pct": 0.0031
+       },
+       "Staples": {
+        "door": 0,
+        "am": 0,
+        "mid": 0,
+        "pm": 888,
+        "damage": 2375,
+        "refund": 227,
+        "recv": 1228126,
+        "writtenOff": 3264,
+        "pct": 0.0027
+       }
+      }
      }
-    ],
-    "accuracy": 0.9872,
-    "shrink": 1463
+    },
+    "writeOffPct": 0.0626,
+    "overOrder": [],
+    "accuracy": 0.982,
+    "shrink": 3513
    },
    "quality": {
     "coldBreach": 0.0127,
-    "refundsPer100": 0.6504,
+    "refundsPer100": 0.4181,
     "qcReject": 0.021
    },
    "pickfloor": {
@@ -239,19 +463,19 @@
    },
    "mornings": {
     "history": {
-     "drops": 915,
-     "onTime": 0.9432,
+     "drops": 925,
+     "onTime": 0.9362,
      "causes": {
-      "stock not at ClubHouse": 22,
-      "rider late": 25,
-      "address or gate": 5
+      "stock not at ClubHouse": 28,
+      "address or gate": 10,
+      "rider late": 21
      }
     },
     "plan": {
      "4-6": {
       "drops": 132,
       "routes": 6,
-      "routeMin": 50.4,
+      "routeMin": 50.0,
       "riders": 6,
       "overlap": 0,
       "overlapH": 0,
@@ -261,7 +485,7 @@
      "5-7": {
       "drops": 132,
       "routes": 6,
-      "routeMin": 60.2,
+      "routeMin": 59.7,
       "riders": 6,
       "overlap": 6,
       "overlapH": 1,
@@ -271,7 +495,7 @@
      "6-8": {
       "drops": 132,
       "routes": 6,
-      "routeMin": 78.4,
+      "routeMin": 77.8,
       "riders": 6,
       "overlap": 6,
       "overlapH": 2,
@@ -281,13 +505,13 @@
     }
    },
    "health": {
-    "score": 83.1,
+    "score": 85.9,
     "band": "green",
     "comps": {
      "promise": 0.584,
      "availability": 1.0,
-     "wastage": 0.8843,
-     "quality": 0.9398,
+     "wastage": 0.9814,
+     "quality": 1.0,
      "picking": 0.9167
     }
    }
@@ -468,99 +692,338 @@
     }
    ],
    "inventory": {
-    "availability": 0.9954,
-    "lostSales": 40120,
-    "wastage": 266941,
+    "availability": 0.9933,
+    "lostSales": 52277,
+    "wastage": 233086,
     "byCause": {
-     "qc": 20185,
-     "expiry": 239703,
-     "damage": 4972,
-     "quality": 2081
+     "door": 20523,
+     "am": 77448,
+     "mid": 21831,
+     "pm": 124607,
+     "damage": 6240,
+     "refund": 2960
     },
-    "byCat": {
-     "Bakery": 37363,
-     "Dairy": 46119,
-     "Eggs": 14574,
-     "Fruits": 71642,
-     "Home & personal": 1104,
-     "Leafy greens": 61218,
-     "Snacks & drinks": 1526,
-     "Staples": 2583,
-     "Vegetables": 30812
+    "byGroup": {
+     "Bakery": {
+      "door": 2143,
+      "am": 6895,
+      "mid": 2660,
+      "pm": 14738,
+      "damage": 163,
+      "refund": 355,
+      "recv": 342671,
+      "writtenOff": 24456,
+      "pct": 0.0714,
+      "subs": {
+       "Breads": {
+        "door": 1141,
+        "am": 3634,
+        "mid": 2249,
+        "pm": 6520,
+        "damage": 0,
+        "refund": 68,
+        "recv": 195469,
+        "writtenOff": 12403,
+        "pct": 0.0635
+       },
+       "Buns & pav": {
+        "door": 460,
+        "am": 411,
+        "mid": 0,
+        "pm": 2671,
+        "damage": 0,
+        "refund": 154,
+        "recv": 57754,
+        "writtenOff": 3082,
+        "pct": 0.0534
+       },
+       "Pastry & speciality": {
+        "door": 358,
+        "am": 1709,
+        "mid": 199,
+        "pm": 3172,
+        "damage": 46,
+        "refund": 133,
+        "recv": 56132,
+        "writtenOff": 5126,
+        "pct": 0.0913
+       },
+       "Rusk & cookies": {
+        "door": 184,
+        "am": 1142,
+        "mid": 213,
+        "pm": 2374,
+        "damage": 117,
+        "refund": 0,
+        "recv": 33316,
+        "writtenOff": 3846,
+        "pct": 0.1154
+       }
+      }
+     },
+     "Dairy & eggs": {
+      "door": 6890,
+      "am": 4590,
+      "mid": 0,
+      "pm": 28972,
+      "damage": 358,
+      "refund": 186,
+      "recv": 906430,
+      "writtenOff": 33920,
+      "pct": 0.0374,
+      "subs": {
+       "Butter, ghee & cream": {
+        "door": 647,
+        "am": 881,
+        "mid": 0,
+        "pm": 3634,
+        "damage": 0,
+        "refund": 0,
+        "recv": 78208,
+        "writtenOff": 4515,
+        "pct": 0.0577
+       },
+       "Curd & yogurt": {
+        "door": 285,
+        "am": 266,
+        "mid": 0,
+        "pm": 3273,
+        "damage": 93,
+        "refund": 0,
+        "recv": 120176,
+        "writtenOff": 3632,
+        "pct": 0.0302
+       },
+       "Eggs": {
+        "door": 1665,
+        "am": 1579,
+        "mid": 0,
+        "pm": 3770,
+        "damage": 81,
+        "refund": 0,
+        "recv": 176082,
+        "writtenOff": 5430,
+        "pct": 0.0308
+       },
+       "Milk & milk drinks": {
+        "door": 3630,
+        "am": 1829,
+        "mid": 0,
+        "pm": 13633,
+        "damage": 0,
+        "refund": 186,
+        "recv": 393588,
+        "writtenOff": 15462,
+        "pct": 0.0393
+       },
+       "Paneer & cheese": {
+        "door": 662,
+        "am": 35,
+        "mid": 0,
+        "pm": 4662,
+        "damage": 184,
+        "refund": 0,
+        "recv": 138376,
+        "writtenOff": 4882,
+        "pct": 0.0353
+       }
+      }
+     },
+     "Fruits & vegetables": {
+      "door": 11490,
+      "am": 65963,
+      "mid": 19171,
+      "pm": 80622,
+      "damage": 1128,
+      "refund": 1883,
+      "recv": 1362534,
+      "writtenOff": 166883,
+      "pct": 0.1225,
+      "subs": {
+       "Berries & exotic": {
+        "door": 2192,
+        "am": 5977,
+        "mid": 778,
+        "pm": 10501,
+        "damage": 405,
+        "refund": 0,
+        "recv": 192048,
+        "writtenOff": 17662,
+        "pct": 0.092
+       },
+       "Fruits": {
+        "door": 4601,
+        "am": 18271,
+        "mid": 5358,
+        "pm": 31210,
+        "damage": 436,
+        "refund": 1193,
+        "recv": 600571,
+        "writtenOff": 55274,
+        "pct": 0.092
+       },
+       "Leafy greens & herbs": {
+        "door": 1521,
+        "am": 30444,
+        "mid": 12200,
+        "pm": 18613,
+        "damage": 99,
+        "refund": 81,
+        "recv": 157341,
+        "writtenOff": 61357,
+        "pct": 0.39
+       },
+       "Mushroom & salad veg": {
+        "door": 614,
+        "am": 1453,
+        "mid": 0,
+        "pm": 3558,
+        "damage": 0,
+        "refund": 283,
+        "recv": 61842,
+        "writtenOff": 5010,
+        "pct": 0.081
+       },
+       "Vegetables": {
+        "door": 2562,
+        "am": 9818,
+        "mid": 835,
+        "pm": 16740,
+        "damage": 186,
+        "refund": 326,
+        "recv": 350733,
+        "writtenOff": 27580,
+        "pct": 0.0786
+       }
+      }
+     },
+     "Others": {
+      "door": 0,
+      "am": 0,
+      "mid": 0,
+      "pm": 275,
+      "damage": 4591,
+      "refund": 536,
+      "recv": 1992895,
+      "writtenOff": 4866,
+      "pct": 0.0024,
+      "subs": {
+       "Personal & home care": {
+        "door": 0,
+        "am": 0,
+        "mid": 0,
+        "pm": 0,
+        "damage": 752,
+        "refund": 325,
+        "recv": 382629,
+        "writtenOff": 752,
+        "pct": 0.002
+       },
+       "Snacks & drinks": {
+        "door": 0,
+        "am": 0,
+        "mid": 0,
+        "pm": 42,
+        "damage": 226,
+        "refund": 79,
+        "recv": 496493,
+        "writtenOff": 268,
+        "pct": 0.0005
+       },
+       "Staples": {
+        "door": 0,
+        "am": 0,
+        "mid": 0,
+        "pm": 233,
+        "damage": 3613,
+        "refund": 132,
+        "recv": 1113773,
+        "writtenOff": 3846,
+        "pct": 0.0035
+       }
+      }
+     }
     },
-    "writeOffPct": 0.0978,
+    "writeOffPct": 0.0863,
     "overOrder": [
+     {
+      "sku": "K106",
+      "days": 7,
+      "sent": 141.7,
+      "sold": 81.7,
+      "woRs": 11765
+     },
      {
       "sku": "K107",
       "days": 5,
-      "sent": 84.6,
-      "sold": 53.7,
-      "woRs": 9882
-     },
-     {
-      "sku": "K108",
-      "days": 6,
-      "sent": 61.9,
-      "sold": 36.4,
-      "woRs": 3944
+      "sent": 84.0,
+      "sold": 51.7,
+      "woRs": 9618
      },
      {
       "sku": "K109",
+      "days": 6,
+      "sent": 50.1,
+      "sold": 28.3,
+      "woRs": 3192
+     },
+     {
+      "sku": "K110",
       "days": 5,
-      "sent": 50.4,
-      "sold": 31.7,
-      "woRs": 2857
+      "sent": 42.7,
+      "sold": 27.3,
+      "woRs": 3894
      },
      {
       "sku": "K111",
       "days": 6,
-      "sent": 37.3,
-      "sold": 23.1,
-      "woRs": 1728
+      "sent": 37.1,
+      "sold": 21.0,
+      "woRs": 2056
      },
      {
       "sku": "K112",
-      "days": 5,
-      "sent": 32.9,
-      "sold": 20.0,
-      "woRs": 1925
+      "days": 7,
+      "sent": 33.0,
+      "sold": 18.6,
+      "woRs": 2186
      },
      {
-      "sku": "K114",
+      "sku": "K117",
       "days": 6,
-      "sent": 27.3,
-      "sold": 17.0,
-      "woRs": 2102
+      "sent": 22.1,
+      "sold": 12.7,
+      "woRs": 3279
      },
      {
-      "sku": "K115",
-      "days": 5,
-      "sent": 24.9,
-      "sold": 15.9,
-      "woRs": 2534
-     },
-     {
-      "sku": "K124",
-      "days": 5,
-      "sent": 16.1,
-      "sold": 8.3,
-      "woRs": 2099
-     },
-     {
-      "sku": "K125",
+      "sku": "K118",
       "days": 6,
-      "sent": 15.1,
-      "sold": 7.0,
-      "woRs": 1374
+      "sent": 20.7,
+      "sold": 12.6,
+      "woRs": 2589
+     },
+     {
+      "sku": "K119",
+      "days": 5,
+      "sent": 20.0,
+      "sold": 10.7,
+      "woRs": 2722
+     },
+     {
+      "sku": "K204",
+      "days": 5,
+      "sent": 15.4,
+      "sold": 10.4,
+      "woRs": 583
      }
     ],
-    "accuracy": 0.9817,
-    "shrink": 2288
+    "accuracy": 0.9863,
+    "shrink": 2071
    },
    "quality": {
     "coldBreach": 0.0062,
-    "refundsPer100": 0.5952,
-    "qcReject": 0.0198
+    "refundsPer100": 0.5704,
+    "qcReject": 0.0199
    },
    "pickfloor": {
     "linesPerHour": 70.2,
@@ -571,19 +1034,19 @@
    },
    "mornings": {
     "history": {
-     "drops": 731,
-     "onTime": 0.9466,
+     "drops": 722,
+     "onTime": 0.928,
      "causes": {
-      "rider late": 16,
-      "address or gate": 3,
-      "stock not at ClubHouse": 20
+      "stock not at ClubHouse": 25,
+      "rider late": 20,
+      "address or gate": 7
      }
     },
     "plan": {
      "4-6": {
       "drops": 103,
       "routes": 5,
-      "routeMin": 47.9,
+      "routeMin": 46.9,
       "riders": 5,
       "overlap": 0,
       "overlapH": 0,
@@ -593,7 +1056,7 @@
      "5-7": {
       "drops": 103,
       "routes": 5,
-      "routeMin": 57.1,
+      "routeMin": 56.0,
       "riders": 5,
       "overlap": 5,
       "overlapH": 1,
@@ -603,7 +1066,7 @@
      "6-8": {
       "drops": 103,
       "routes": 5,
-      "routeMin": 74.3,
+      "routeMin": 72.9,
       "riders": 5,
       "overlap": 5,
       "overlapH": 2,
@@ -613,13 +1076,13 @@
     }
    },
    "health": {
-    "score": 78.8,
-    "band": "amber",
+    "score": 80.6,
+    "band": "green",
     "comps": {
      "promise": 0.6107,
      "availability": 1.0,
-     "wastage": 0.73,
-     "quality": 0.9619,
+     "wastage": 0.8121,
+     "quality": 0.9718,
      "picking": 0.7633
     }
    }
@@ -808,43 +1271,267 @@
     }
    ],
    "inventory": {
-    "availability": 0.9962,
-    "lostSales": 30737,
-    "wastage": 278873,
+    "availability": 0.9958,
+    "lostSales": 32979,
+    "wastage": 207373,
     "byCause": {
-     "qc": 19159,
-     "expiry": 250942,
-     "damage": 7132,
-     "quality": 1639
+     "door": 19827,
+     "am": 59777,
+     "mid": 14000,
+     "pm": 123916,
+     "damage": 7409,
+     "refund": 2272
     },
-    "byCat": {
-     "Bakery": 40407,
-     "Dairy": 75344,
-     "Eggs": 13595,
-     "Fruits": 86581,
-     "Home & personal": 1416,
-     "Leafy greens": 14743,
-     "Snacks & drinks": 1466,
-     "Staples": 3390,
-     "Vegetables": 41931
-    },
-    "writeOffPct": 0.1001,
-    "overOrder": [
-     {
-      "sku": "K043",
-      "days": 6,
-      "sent": 8.4,
-      "sold": 5.4,
-      "woRs": 2994
+    "byGroup": {
+     "Bakery": {
+      "door": 2539,
+      "am": 10441,
+      "mid": 5548,
+      "pm": 18436,
+      "damage": 105,
+      "refund": 415,
+      "recv": 354351,
+      "writtenOff": 34530,
+      "pct": 0.0974,
+      "subs": {
+       "Breads": {
+        "door": 1249,
+        "am": 5650,
+        "mid": 3892,
+        "pm": 9037,
+        "damage": 0,
+        "refund": 163,
+        "recv": 203247,
+        "writtenOff": 18579,
+        "pct": 0.0914
+       },
+       "Buns & pav": {
+        "door": 410,
+        "am": 1825,
+        "mid": 803,
+        "pm": 3354,
+        "damage": 0,
+        "refund": 0,
+        "recv": 58542,
+        "writtenOff": 5982,
+        "pct": 0.1022
+       },
+       "Pastry & speciality": {
+        "door": 815,
+        "am": 1840,
+        "mid": 633,
+        "pm": 3314,
+        "damage": 105,
+        "refund": 90,
+        "recv": 58451,
+        "writtenOff": 5892,
+        "pct": 0.1008
+       },
+       "Rusk & cookies": {
+        "door": 64,
+        "am": 1126,
+        "mid": 220,
+        "pm": 2730,
+        "damage": 0,
+        "refund": 162,
+        "recv": 34111,
+        "writtenOff": 4077,
+        "pct": 0.1195
+       }
+      }
+     },
+     "Dairy & eggs": {
+      "door": 8216,
+      "am": 5031,
+      "mid": 0,
+      "pm": 34484,
+      "damage": 341,
+      "refund": 620,
+      "recv": 941427,
+      "writtenOff": 39855,
+      "pct": 0.0423,
+      "subs": {
+       "Butter, ghee & cream": {
+        "door": 775,
+        "am": 632,
+        "mid": 0,
+        "pm": 4515,
+        "damage": 35,
+        "refund": 75,
+        "recv": 80896,
+        "writtenOff": 5182,
+        "pct": 0.0641
+       },
+       "Curd & yogurt": {
+        "door": 1466,
+        "am": 570,
+        "mid": 0,
+        "pm": 6502,
+        "damage": 0,
+        "refund": 0,
+        "recv": 123477,
+        "writtenOff": 7073,
+        "pct": 0.0573
+       },
+       "Eggs": {
+        "door": 433,
+        "am": 2220,
+        "mid": 0,
+        "pm": 5852,
+        "damage": 0,
+        "refund": 0,
+        "recv": 184818,
+        "writtenOff": 8072,
+        "pct": 0.0437
+       },
+       "Milk & milk drinks": {
+        "door": 2719,
+        "am": 1425,
+        "mid": 0,
+        "pm": 11197,
+        "damage": 149,
+        "refund": 0,
+        "recv": 409478,
+        "writtenOff": 12771,
+        "pct": 0.0312
+       },
+       "Paneer & cheese": {
+        "door": 2824,
+        "am": 184,
+        "mid": 0,
+        "pm": 6417,
+        "damage": 157,
+        "refund": 545,
+        "recv": 142759,
+        "writtenOff": 6758,
+        "pct": 0.0473
+       }
+      }
+     },
+     "Fruits & vegetables": {
+      "door": 9072,
+      "am": 44304,
+      "mid": 8451,
+      "pm": 69787,
+      "damage": 1424,
+      "refund": 447,
+      "recv": 1361307,
+      "writtenOff": 123967,
+      "pct": 0.0911,
+      "subs": {
+       "Berries & exotic": {
+        "door": 1752,
+        "am": 5191,
+        "mid": 1284,
+        "pm": 10574,
+        "damage": 48,
+        "refund": 0,
+        "recv": 199295,
+        "writtenOff": 17097,
+        "pct": 0.0858
+       },
+       "Fruits": {
+        "door": 3016,
+        "am": 21278,
+        "mid": 3784,
+        "pm": 34180,
+        "damage": 824,
+        "refund": 70,
+        "recv": 624442,
+        "writtenOff": 60066,
+        "pct": 0.0962
+       },
+       "Leafy greens & herbs": {
+        "door": 1061,
+        "am": 5480,
+        "mid": 2278,
+        "pm": 3810,
+        "damage": 135,
+        "refund": 190,
+        "recv": 106470,
+        "writtenOff": 11703,
+        "pct": 0.1099
+       },
+       "Mushroom & salad veg": {
+        "door": 657,
+        "am": 1773,
+        "mid": 0,
+        "pm": 4002,
+        "damage": 115,
+        "refund": 95,
+        "recv": 64914,
+        "writtenOff": 5891,
+        "pct": 0.0908
+       },
+       "Vegetables": {
+        "door": 2586,
+        "am": 10582,
+        "mid": 1105,
+        "pm": 17221,
+        "damage": 302,
+        "refund": 92,
+        "recv": 366187,
+        "writtenOff": 29210,
+        "pct": 0.0798
+       }
+      }
+     },
+     "Others": {
+      "door": 0,
+      "am": 0,
+      "mid": 0,
+      "pm": 1210,
+      "damage": 5539,
+      "refund": 790,
+      "recv": 1949506,
+      "writtenOff": 6749,
+      "pct": 0.0035,
+      "subs": {
+       "Personal & home care": {
+        "door": 0,
+        "am": 0,
+        "mid": 0,
+        "pm": 0,
+        "damage": 1106,
+        "refund": 440,
+        "recv": 360047,
+        "writtenOff": 1106,
+        "pct": 0.0031
+       },
+       "Snacks & drinks": {
+        "door": 0,
+        "am": 0,
+        "mid": 0,
+        "pm": 174,
+        "damage": 1614,
+        "refund": 174,
+        "recv": 477716,
+        "writtenOff": 1788,
+        "pct": 0.0037
+       },
+       "Staples": {
+        "door": 0,
+        "am": 0,
+        "mid": 0,
+        "pm": 1036,
+        "damage": 2819,
+        "refund": 176,
+        "recv": 1111743,
+        "writtenOff": 3855,
+        "pct": 0.0035
+       }
+      }
      }
-    ],
-    "accuracy": 0.9849,
-    "shrink": 1986
+    },
+    "writeOffPct": 0.0747,
+    "overOrder": [],
+    "accuracy": 0.9838,
+    "shrink": 2140
    },
    "quality": {
     "coldBreach": 0.0158,
-    "refundsPer100": 0.4172,
-    "qcReject": 0.0186
+    "refundsPer100": 0.5153,
+    "qcReject": 0.0216
    },
    "pickfloor": {
     "linesPerHour": 68.7,
@@ -855,19 +1542,19 @@
    },
    "mornings": {
     "history": {
-     "drops": 832,
-     "onTime": 0.9351,
+     "drops": 851,
+     "onTime": 0.9424,
      "causes": {
-      "rider late": 18,
-      "stock not at ClubHouse": 29,
-      "address or gate": 7
+      "rider late": 19,
+      "stock not at ClubHouse": 20,
+      "address or gate": 10
      }
     },
     "plan": {
      "4-6": {
       "drops": 121,
       "routes": 5,
-      "routeMin": 54.3,
+      "routeMin": 54.1,
       "riders": 5,
       "overlap": 0,
       "overlapH": 0,
@@ -877,7 +1564,7 @@
      "5-7": {
       "drops": 121,
       "routes": 5,
-      "routeMin": 64.9,
+      "routeMin": 64.6,
       "riders": 5,
       "overlap": 5,
       "overlapH": 1,
@@ -887,7 +1574,7 @@
      "6-8": {
       "drops": 121,
       "routes": 5,
-      "routeMin": 84.6,
+      "routeMin": 84.3,
       "riders": 5,
       "overlap": 5,
       "overlapH": 2,
@@ -897,13 +1584,13 @@
     }
    },
    "health": {
-    "score": 77.6,
-    "band": "amber",
+    "score": 81.1,
+    "band": "green",
     "comps": {
      "promise": 0.592,
      "availability": 1.0,
-     "wastage": 0.7136,
-     "quality": 1.0,
+     "wastage": 0.895,
+     "quality": 0.9939,
      "picking": 0.7033
     }
    }
@@ -1084,43 +1771,282 @@
     }
    ],
    "inventory": {
-    "availability": 0.9944,
-    "lostSales": 35493,
-    "wastage": 180474,
+    "availability": 0.9927,
+    "lostSales": 40357,
+    "wastage": 146031,
     "byCause": {
-     "qc": 9910,
-     "expiry": 162293,
-     "damage": 6328,
-     "quality": 1943
+     "door": 10653,
+     "am": 37176,
+     "mid": 7284,
+     "pm": 94894,
+     "damage": 5414,
+     "refund": 1263
     },
-    "byCat": {
-     "Bakery": 23960,
-     "Dairy": 47462,
-     "Eggs": 9392,
-     "Fruits": 51367,
-     "Home & personal": 1243,
-     "Leafy greens": 10562,
-     "Snacks & drinks": 1258,
-     "Staples": 3271,
-     "Vegetables": 31958
+    "byGroup": {
+     "Bakery": {
+      "door": 1463,
+      "am": 5883,
+      "mid": 3078,
+      "pm": 13947,
+      "damage": 141,
+      "refund": 240,
+      "recv": 238332,
+      "writtenOff": 23049,
+      "pct": 0.0967,
+      "subs": {
+       "Breads": {
+        "door": 387,
+        "am": 3903,
+        "mid": 2633,
+        "pm": 6831,
+        "damage": 0,
+        "refund": 150,
+        "recv": 136828,
+        "writtenOff": 13367,
+        "pct": 0.0977
+       },
+       "Buns & pav": {
+        "door": 217,
+        "am": 496,
+        "mid": 307,
+        "pm": 2573,
+        "damage": 0,
+        "refund": 0,
+        "recv": 39846,
+        "writtenOff": 3376,
+        "pct": 0.0847
+       },
+       "Pastry & speciality": {
+        "door": 526,
+        "am": 436,
+        "mid": 138,
+        "pm": 2343,
+        "damage": 141,
+        "refund": 90,
+        "recv": 38928,
+        "writtenOff": 3058,
+        "pct": 0.0786
+       },
+       "Rusk & cookies": {
+        "door": 334,
+        "am": 1048,
+        "mid": 0,
+        "pm": 2200,
+        "damage": 0,
+        "refund": 0,
+        "recv": 22731,
+        "writtenOff": 3249,
+        "pct": 0.1429
+       }
+      }
+     },
+     "Dairy & eggs": {
+      "door": 4763,
+      "am": 3312,
+      "mid": 0,
+      "pm": 25345,
+      "damage": 358,
+      "refund": 100,
+      "recv": 626862,
+      "writtenOff": 29015,
+      "pct": 0.0463,
+      "subs": {
+       "Butter, ghee & cream": {
+        "door": 357,
+        "am": 312,
+        "mid": 0,
+        "pm": 3192,
+        "damage": 54,
+        "refund": 0,
+        "recv": 54027,
+        "writtenOff": 3558,
+        "pct": 0.0659
+       },
+       "Curd & yogurt": {
+        "door": 1309,
+        "am": 648,
+        "mid": 0,
+        "pm": 3352,
+        "damage": 0,
+        "refund": 0,
+        "recv": 81044,
+        "writtenOff": 4000,
+        "pct": 0.0494
+       },
+       "Eggs": {
+        "door": 1263,
+        "am": 457,
+        "mid": 0,
+        "pm": 3718,
+        "damage": 158,
+        "refund": 100,
+        "recv": 122596,
+        "writtenOff": 4334,
+        "pct": 0.0353
+       },
+       "Milk & milk drinks": {
+        "door": 1056,
+        "am": 1894,
+        "mid": 0,
+        "pm": 9296,
+        "damage": 89,
+        "refund": 0,
+        "recv": 273081,
+        "writtenOff": 11280,
+        "pct": 0.0413
+       },
+       "Paneer & cheese": {
+        "door": 778,
+        "am": 0,
+        "mid": 0,
+        "pm": 5788,
+        "damage": 56,
+        "refund": 0,
+        "recv": 96114,
+        "writtenOff": 5844,
+        "pct": 0.0608
+       }
+      }
+     },
+     "Fruits & vegetables": {
+      "door": 4427,
+      "am": 27981,
+      "mid": 4206,
+      "pm": 54682,
+      "damage": 892,
+      "refund": 923,
+      "recv": 909807,
+      "writtenOff": 87762,
+      "pct": 0.0965,
+      "subs": {
+       "Berries & exotic": {
+        "door": 374,
+        "am": 3464,
+        "mid": 0,
+        "pm": 8842,
+        "damage": 166,
+        "refund": 0,
+        "recv": 133741,
+        "writtenOff": 12472,
+        "pct": 0.0933
+       },
+       "Fruits": {
+        "door": 1513,
+        "am": 12048,
+        "mid": 2023,
+        "pm": 25966,
+        "damage": 464,
+        "refund": 510,
+        "recv": 418362,
+        "writtenOff": 40502,
+        "pct": 0.0968
+       },
+       "Leafy greens & herbs": {
+        "door": 438,
+        "am": 3846,
+        "mid": 1475,
+        "pm": 2807,
+        "damage": 50,
+        "refund": 272,
+        "recv": 71829,
+        "writtenOff": 8178,
+        "pct": 0.1139
+       },
+       "Mushroom & salad veg": {
+        "door": 585,
+        "am": 2112,
+        "mid": 0,
+        "pm": 4334,
+        "damage": 93,
+        "refund": 60,
+        "recv": 42748,
+        "writtenOff": 6538,
+        "pct": 0.153
+       },
+       "Vegetables": {
+        "door": 1517,
+        "am": 6512,
+        "mid": 708,
+        "pm": 12733,
+        "damage": 119,
+        "refund": 81,
+        "recv": 243128,
+        "writtenOff": 20071,
+        "pct": 0.0826
+       }
+      }
+     },
+     "Others": {
+      "door": 0,
+      "am": 0,
+      "mid": 0,
+      "pm": 919,
+      "damage": 4023,
+      "refund": 0,
+      "recv": 1279920,
+      "writtenOff": 4942,
+      "pct": 0.0039,
+      "subs": {
+       "Personal & home care": {
+        "door": 0,
+        "am": 0,
+        "mid": 0,
+        "pm": 114,
+        "damage": 593,
+        "refund": 0,
+        "recv": 246621,
+        "writtenOff": 706,
+        "pct": 0.0029
+       },
+       "Snacks & drinks": {
+        "door": 0,
+        "am": 0,
+        "mid": 0,
+        "pm": 89,
+        "damage": 451,
+        "refund": 0,
+        "recv": 327282,
+        "writtenOff": 540,
+        "pct": 0.0016
+       },
+       "Staples": {
+        "door": 0,
+        "am": 0,
+        "mid": 0,
+        "pm": 717,
+        "damage": 2979,
+        "refund": 0,
+        "recv": 706017,
+        "writtenOff": 3696,
+        "pct": 0.0052
+       }
+      }
+     }
     },
-    "writeOffPct": 0.0965,
+    "writeOffPct": 0.0788,
     "overOrder": [
      {
-      "sku": "K123",
+      "sku": "K114",
       "days": 5,
-      "sent": 8.0,
-      "sold": 5.0,
-      "woRs": 451
+      "sent": 12.9,
+      "sold": 9.1,
+      "woRs": 806
+     },
+     {
+      "sku": "K185",
+      "days": 5,
+      "sent": 6.9,
+      "sold": 4.4,
+      "woRs": 833
      }
     ],
-    "accuracy": 0.967,
-    "shrink": 4236
+    "accuracy": 0.9564,
+    "shrink": 5382
    },
    "quality": {
     "coldBreach": 0.0059,
-    "refundsPer100": 0.9246,
-    "qcReject": 0.0151
+    "refundsPer100": 0.5547,
+    "qcReject": 0.0183
    },
    "pickfloor": {
     "linesPerHour": 64.4,
@@ -1131,19 +2057,19 @@
    },
    "mornings": {
     "history": {
-     "drops": 333,
-     "onTime": 0.9429,
+     "drops": 339,
+     "onTime": 0.9322,
      "causes": {
-      "rider late": 7,
-      "address or gate": 3,
-      "stock not at ClubHouse": 9
+      "stock not at ClubHouse": 9,
+      "rider late": 11,
+      "address or gate": 3
      }
     },
     "plan": {
      "4-6": {
       "drops": 48,
       "routes": 2,
-      "routeMin": 53.1,
+      "routeMin": 52.8,
       "riders": 2,
       "overlap": 0,
       "overlapH": 0,
@@ -1153,7 +2079,7 @@
      "5-7": {
       "drops": 48,
       "routes": 2,
-      "routeMin": 63.5,
+      "routeMin": 63.2,
       "riders": 2,
       "overlap": 2,
       "overlapH": 1,
@@ -1163,7 +2089,7 @@
      "6-8": {
       "drops": 48,
       "routes": 2,
-      "routeMin": 82.8,
+      "routeMin": 82.4,
       "riders": 2,
       "overlap": 2,
       "overlapH": 2,
@@ -1173,13 +2099,13 @@
     }
    },
    "health": {
-    "score": 82.9,
+    "score": 87.7,
     "band": "green",
     "comps": {
      "promise": 0.838,
      "availability": 1.0,
-     "wastage": 0.7393,
-     "quality": 0.8302,
+     "wastage": 0.8657,
+     "quality": 0.9781,
      "picking": 0.7033
     }
    }
@@ -1368,50 +2294,289 @@
     }
    ],
    "inventory": {
-    "availability": 0.9964,
-    "lostSales": 19817,
-    "wastage": 209437,
+    "availability": 0.9953,
+    "lostSales": 31160,
+    "wastage": 164967,
     "byCause": {
-     "qc": 14333,
-     "expiry": 186291,
-     "damage": 6610,
-     "quality": 2203
+     "door": 12547,
+     "am": 44821,
+     "mid": 9479,
+     "pm": 104472,
+     "damage": 4297,
+     "refund": 1898
     },
-    "byCat": {
-     "Bakery": 31549,
-     "Dairy": 56444,
-     "Eggs": 12648,
-     "Fruits": 60294,
-     "Home & personal": 639,
-     "Leafy greens": 9460,
-     "Snacks & drinks": 2139,
-     "Staples": 2778,
-     "Vegetables": 33487
+    "byGroup": {
+     "Bakery": {
+      "door": 2344,
+      "am": 7306,
+      "mid": 2757,
+      "pm": 14937,
+      "damage": 261,
+      "refund": 531,
+      "recv": 216798,
+      "writtenOff": 25261,
+      "pct": 0.1165,
+      "subs": {
+       "Breads": {
+        "door": 1471,
+        "am": 3282,
+        "mid": 1642,
+        "pm": 6710,
+        "damage": 0,
+        "refund": 299,
+        "recv": 123501,
+        "writtenOff": 11634,
+        "pct": 0.0942
+       },
+       "Buns & pav": {
+        "door": 264,
+        "am": 1930,
+        "mid": 623,
+        "pm": 3519,
+        "damage": 145,
+        "refund": 163,
+        "recv": 36377,
+        "writtenOff": 6217,
+        "pct": 0.1709
+       },
+       "Pastry & speciality": {
+        "door": 58,
+        "am": 1231,
+        "mid": 0,
+        "pm": 3097,
+        "damage": 0,
+        "refund": 69,
+        "recv": 36519,
+        "writtenOff": 4328,
+        "pct": 0.1185
+       },
+       "Rusk & cookies": {
+        "door": 550,
+        "am": 862,
+        "mid": 492,
+        "pm": 1611,
+        "damage": 117,
+        "refund": 0,
+        "recv": 20401,
+        "writtenOff": 3082,
+        "pct": 0.151
+       }
+      }
+     },
+     "Dairy & eggs": {
+      "door": 4887,
+      "am": 4202,
+      "mid": 0,
+      "pm": 27148,
+      "damage": 634,
+      "refund": 560,
+      "recv": 573006,
+      "writtenOff": 31984,
+      "pct": 0.0558,
+      "subs": {
+       "Butter, ghee & cream": {
+        "door": 682,
+        "am": 0,
+        "mid": 0,
+        "pm": 3320,
+        "damage": 138,
+        "refund": 56,
+        "recv": 48918,
+        "writtenOff": 3458,
+        "pct": 0.0707
+       },
+       "Curd & yogurt": {
+        "door": 231,
+        "am": 875,
+        "mid": 0,
+        "pm": 4067,
+        "damage": 89,
+        "refund": 0,
+        "recv": 75503,
+        "writtenOff": 5031,
+        "pct": 0.0666
+       },
+       "Eggs": {
+        "door": 713,
+        "am": 1566,
+        "mid": 0,
+        "pm": 4438,
+        "damage": 58,
+        "refund": 0,
+        "recv": 112269,
+        "writtenOff": 6062,
+        "pct": 0.054
+       },
+       "Milk & milk drinks": {
+        "door": 1470,
+        "am": 1761,
+        "mid": 0,
+        "pm": 11015,
+        "damage": 165,
+        "refund": 177,
+        "recv": 249233,
+        "writtenOff": 12941,
+        "pct": 0.0519
+       },
+       "Paneer & cheese": {
+        "door": 1792,
+        "am": 0,
+        "mid": 0,
+        "pm": 4307,
+        "damage": 184,
+        "refund": 327,
+        "recv": 87083,
+        "writtenOff": 4491,
+        "pct": 0.0516
+       }
+      }
+     },
+     "Fruits & vegetables": {
+      "door": 5316,
+      "am": 33314,
+      "mid": 6722,
+      "pm": 61183,
+      "damage": 729,
+      "refund": 582,
+      "recv": 834221,
+      "writtenOff": 101948,
+      "pct": 0.1222,
+      "subs": {
+       "Berries & exotic": {
+        "door": 1035,
+        "am": 2439,
+        "mid": 0,
+        "pm": 7735,
+        "damage": 99,
+        "refund": 0,
+        "recv": 124112,
+        "writtenOff": 10272,
+        "pct": 0.0828
+       },
+       "Fruits": {
+        "door": 2405,
+        "am": 16039,
+        "mid": 4452,
+        "pm": 29719,
+        "damage": 346,
+        "refund": 104,
+        "recv": 381880,
+        "writtenOff": 50556,
+        "pct": 0.1324
+       },
+       "Leafy greens & herbs": {
+        "door": 624,
+        "am": 3714,
+        "mid": 1179,
+        "pm": 3083,
+        "damage": 44,
+        "refund": 131,
+        "recv": 65303,
+        "writtenOff": 8021,
+        "pct": 0.1228
+       },
+       "Mushroom & salad veg": {
+        "door": 125,
+        "am": 1044,
+        "mid": 0,
+        "pm": 3143,
+        "damage": 107,
+        "refund": 0,
+        "recv": 39741,
+        "writtenOff": 4293,
+        "pct": 0.108
+       },
+       "Vegetables": {
+        "door": 1126,
+        "am": 10077,
+        "mid": 1090,
+        "pm": 17504,
+        "damage": 134,
+        "refund": 347,
+        "recv": 223185,
+        "writtenOff": 28805,
+        "pct": 0.1291
+       }
+      }
+     },
+     "Others": {
+      "door": 0,
+      "am": 0,
+      "mid": 0,
+      "pm": 1204,
+      "damage": 2673,
+      "refund": 225,
+      "recv": 1210755,
+      "writtenOff": 3876,
+      "pct": 0.0032,
+      "subs": {
+       "Personal & home care": {
+        "door": 0,
+        "am": 0,
+        "mid": 0,
+        "pm": 554,
+        "damage": 607,
+        "refund": 0,
+        "recv": 249738,
+        "writtenOff": 1161,
+        "pct": 0.0046
+       },
+       "Snacks & drinks": {
+        "door": 0,
+        "am": 0,
+        "mid": 0,
+        "pm": 285,
+        "damage": 631,
+        "refund": 84,
+        "recv": 319211,
+        "writtenOff": 917,
+        "pct": 0.0029
+       },
+       "Staples": {
+        "door": 0,
+        "am": 0,
+        "mid": 0,
+        "pm": 365,
+        "damage": 1434,
+        "refund": 141,
+        "recv": 641806,
+        "writtenOff": 1799,
+        "pct": 0.0028
+       }
+      }
+     }
     },
-    "writeOffPct": 0.1225,
+    "writeOffPct": 0.098,
     "overOrder": [
      {
-      "sku": "K031",
-      "days": 5,
-      "sent": 6.6,
-      "sold": 4.0,
-      "woRs": 609
+      "sku": "K075",
+      "days": 6,
+      "sent": 8.0,
+      "sold": 5.1,
+      "woRs": 216
      },
      {
-      "sku": "K179",
+      "sku": "K122",
       "days": 5,
-      "sent": 8.4,
-      "sold": 5.0,
-      "woRs": 1885
+      "sent": 6.9,
+      "sold": 4.9,
+      "woRs": 634
+     },
+     {
+      "sku": "K183",
+      "days": 5,
+      "sent": 7.0,
+      "sold": 4.1,
+      "woRs": 562
      }
     ],
-    "accuracy": 0.9832,
-    "shrink": 1162
+    "accuracy": 0.9827,
+    "shrink": 1528
    },
    "quality": {
     "coldBreach": 0.0084,
-    "refundsPer100": 0.9885,
-    "qcReject": 0.0215
+    "refundsPer100": 0.9473,
+    "qcReject": 0.0207
    },
    "pickfloor": {
     "linesPerHour": 58.3,
@@ -1422,19 +2587,19 @@
    },
    "mornings": {
     "history": {
-     "drops": 429,
-     "onTime": 0.9114,
+     "drops": 454,
+     "onTime": 0.9493,
      "causes": {
-      "rider late": 14,
       "stock not at ClubHouse": 14,
-      "address or gate": 10
+      "rider late": 6,
+      "address or gate": 3
      }
     },
     "plan": {
      "4-6": {
       "drops": 63,
       "routes": 3,
-      "routeMin": 47.6,
+      "routeMin": 48.2,
       "riders": 3,
       "overlap": 0,
       "overlapH": 0,
@@ -1444,7 +2609,7 @@
      "5-7": {
       "drops": 63,
       "routes": 3,
-      "routeMin": 56.8,
+      "routeMin": 57.5,
       "riders": 3,
       "overlap": 3,
       "overlapH": 1,
@@ -1454,7 +2619,7 @@
      "6-8": {
       "drops": 63,
       "routes": 3,
-      "routeMin": 74.0,
+      "routeMin": 74.9,
       "riders": 3,
       "overlap": 3,
       "overlapH": 2,
@@ -1464,13 +2629,13 @@
     }
    },
    "health": {
-    "score": 74.9,
+    "score": 78.7,
     "band": "amber",
     "comps": {
      "promise": 0.6747,
      "availability": 1.0,
-     "wastage": 0.5536,
-     "quality": 0.8046,
+     "wastage": 0.7286,
+     "quality": 0.8211,
      "picking": 0.77
     }
    }
@@ -1680,35 +2845,267 @@
     }
    ],
    "inventory": {
-    "availability": 0.9796,
-    "lostSales": 89832,
-    "wastage": 96993,
+    "availability": 0.9767,
+    "lostSales": 99133,
+    "wastage": 75450,
     "byCause": {
-     "qc": 10586,
-     "expiry": 78609,
-     "damage": 5905,
-     "quality": 1893
+     "door": 11060,
+     "am": 12054,
+     "mid": 1202,
+     "pm": 55744,
+     "damage": 4329,
+     "refund": 2121
     },
-    "byCat": {
-     "Bakery": 14280,
-     "Dairy": 22646,
-     "Eggs": 5008,
-     "Fruits": 27027,
-     "Home & personal": 1490,
-     "Leafy greens": 4815,
-     "Snacks & drinks": 1571,
-     "Staples": 3749,
-     "Vegetables": 16406
+    "byGroup": {
+     "Bakery": {
+      "door": 742,
+      "am": 1266,
+      "mid": 367,
+      "pm": 9455,
+      "damage": 514,
+      "refund": 245,
+      "recv": 193077,
+      "writtenOff": 11602,
+      "pct": 0.0601,
+      "subs": {
+       "Breads": {
+        "door": 484,
+        "am": 832,
+        "mid": 367,
+        "pm": 3486,
+        "damage": 108,
+        "refund": 0,
+        "recv": 109737,
+        "writtenOff": 4793,
+        "pct": 0.0437
+       },
+       "Buns & pav": {
+        "door": 0,
+        "am": 235,
+        "mid": 0,
+        "pm": 2728,
+        "damage": 249,
+        "refund": 245,
+        "recv": 32457,
+        "writtenOff": 3212,
+        "pct": 0.099
+       },
+       "Pastry & speciality": {
+        "door": 154,
+        "am": 199,
+        "mid": 0,
+        "pm": 1652,
+        "damage": 0,
+        "refund": 0,
+        "recv": 32101,
+        "writtenOff": 1850,
+        "pct": 0.0576
+       },
+       "Rusk & cookies": {
+        "door": 104,
+        "am": 0,
+        "mid": 0,
+        "pm": 1590,
+        "damage": 157,
+        "refund": 0,
+        "recv": 18783,
+        "writtenOff": 1747,
+        "pct": 0.093
+       }
+      }
+     },
+     "Dairy & eggs": {
+      "door": 5658,
+      "am": 991,
+      "mid": 0,
+      "pm": 11726,
+      "damage": 224,
+      "refund": 571,
+      "recv": 503492,
+      "writtenOff": 12941,
+      "pct": 0.0257,
+      "subs": {
+       "Butter, ghee & cream": {
+        "door": 393,
+        "am": 441,
+        "mid": 0,
+        "pm": 3188,
+        "damage": 0,
+        "refund": 0,
+        "recv": 43396,
+        "writtenOff": 3629,
+        "pct": 0.0836
+       },
+       "Curd & yogurt": {
+        "door": 649,
+        "am": 0,
+        "mid": 0,
+        "pm": 754,
+        "damage": 0,
+        "refund": 150,
+        "recv": 66671,
+        "writtenOff": 754,
+        "pct": 0.0113
+       },
+       "Eggs": {
+        "door": 674,
+        "am": 551,
+        "mid": 0,
+        "pm": 1452,
+        "damage": 67,
+        "refund": 100,
+        "recv": 98358,
+        "writtenOff": 2070,
+        "pct": 0.021
+       },
+       "Milk & milk drinks": {
+        "door": 3007,
+        "am": 0,
+        "mid": 0,
+        "pm": 4076,
+        "damage": 0,
+        "refund": 321,
+        "recv": 217660,
+        "writtenOff": 4076,
+        "pct": 0.0187
+       },
+       "Paneer & cheese": {
+        "door": 936,
+        "am": 0,
+        "mid": 0,
+        "pm": 2256,
+        "damage": 157,
+        "refund": 0,
+        "recv": 77406,
+        "writtenOff": 2413,
+        "pct": 0.0312
+       }
+      }
+     },
+     "Fruits & vegetables": {
+      "door": 4659,
+      "am": 9797,
+      "mid": 835,
+      "pm": 33957,
+      "damage": 1046,
+      "refund": 1194,
+      "recv": 732304,
+      "writtenOff": 45635,
+      "pct": 0.0623,
+      "subs": {
+       "Berries & exotic": {
+        "door": 744,
+        "am": 1821,
+        "mid": 60,
+        "pm": 5664,
+        "damage": 172,
+        "refund": 193,
+        "recv": 109415,
+        "writtenOff": 7717,
+        "pct": 0.0705
+       },
+       "Fruits": {
+        "door": 1461,
+        "am": 3208,
+        "mid": 194,
+        "pm": 16541,
+        "damage": 280,
+        "refund": 803,
+        "recv": 335338,
+        "writtenOff": 20223,
+        "pct": 0.0603
+       },
+       "Leafy greens & herbs": {
+        "door": 434,
+        "am": 2156,
+        "mid": 581,
+        "pm": 2350,
+        "damage": 75,
+        "refund": 40,
+        "recv": 57633,
+        "writtenOff": 5162,
+        "pct": 0.0896
+       },
+       "Mushroom & salad veg": {
+        "door": 530,
+        "am": 887,
+        "mid": 0,
+        "pm": 2108,
+        "damage": 250,
+        "refund": 0,
+        "recv": 34790,
+        "writtenOff": 3245,
+        "pct": 0.0933
+       },
+       "Vegetables": {
+        "door": 1490,
+        "am": 1725,
+        "mid": 0,
+        "pm": 7294,
+        "damage": 269,
+        "refund": 158,
+        "recv": 195128,
+        "writtenOff": 9288,
+        "pct": 0.0476
+       }
+      }
+     },
+     "Others": {
+      "door": 0,
+      "am": 0,
+      "mid": 0,
+      "pm": 606,
+      "damage": 2544,
+      "refund": 111,
+      "recv": 1214217,
+      "writtenOff": 3151,
+      "pct": 0.0026,
+      "subs": {
+       "Personal & home care": {
+        "door": 0,
+        "am": 0,
+        "mid": 0,
+        "pm": 325,
+        "damage": 445,
+        "refund": 0,
+        "recv": 209638,
+        "writtenOff": 770,
+        "pct": 0.0037
+       },
+       "Snacks & drinks": {
+        "door": 0,
+        "am": 0,
+        "mid": 0,
+        "pm": 0,
+        "damage": 1153,
+        "refund": 0,
+        "recv": 299428,
+        "writtenOff": 1153,
+        "pct": 0.0038
+       },
+       "Staples": {
+        "door": 0,
+        "am": 0,
+        "mid": 0,
+        "pm": 282,
+        "damage": 947,
+        "refund": 111,
+        "recv": 705151,
+        "writtenOff": 1228,
+        "pct": 0.0017
+       }
+      }
+     }
     },
-    "writeOffPct": 0.0618,
+    "writeOffPct": 0.0491,
     "overOrder": [],
-    "accuracy": 0.9839,
-    "shrink": 1353
+    "accuracy": 0.9835,
+    "shrink": 1795
    },
    "quality": {
     "coldBreach": 0.019,
-    "refundsPer100": 0.917,
-    "qcReject": 0.0178
+    "refundsPer100": 0.7086,
+    "qcReject": 0.018
    },
    "pickfloor": {
     "linesPerHour": 77.6,
@@ -1719,19 +3116,19 @@
    },
    "mornings": {
     "history": {
-     "drops": 305,
-     "onTime": 0.9443,
+     "drops": 307,
+     "onTime": 0.9381,
      "causes": {
-      "stock not at ClubHouse": 7,
+      "stock not at ClubHouse": 12,
       "rider late": 6,
-      "address or gate": 4
+      "address or gate": 1
      }
     },
     "plan": {
      "4-6": {
       "drops": 43,
       "routes": 2,
-      "routeMin": 48.4,
+      "routeMin": 50.2,
       "riders": 2,
       "overlap": 0,
       "overlapH": 0,
@@ -1741,7 +3138,7 @@
      "5-7": {
       "drops": 43,
       "routes": 2,
-      "routeMin": 57.9,
+      "routeMin": 59.8,
       "riders": 2,
       "overlap": 2,
       "overlapH": 1,
@@ -1751,7 +3148,7 @@
      "6-8": {
       "drops": 43,
       "routes": 2,
-      "routeMin": 75.4,
+      "routeMin": 77.8,
       "riders": 2,
       "overlap": 2,
       "overlapH": 2,
@@ -1761,13 +3158,13 @@
     }
    },
    "health": {
-    "score": 67.1,
+    "score": 67.9,
     "band": "red",
     "comps": {
      "promise": 0.208,
-     "availability": 0.995,
-     "wastage": 0.9871,
-     "quality": 0.8332,
+     "availability": 0.9588,
+     "wastage": 1.0,
+     "quality": 0.9166,
      "picking": 0.5833
     }
    }
@@ -1970,85 +3367,345 @@
     }
    ],
    "inventory": {
-    "availability": 0.9915,
-    "lostSales": 40141,
-    "wastage": 140275,
+    "availability": 0.9911,
+    "lostSales": 38501,
+    "wastage": 124702,
     "byCause": {
-     "qc": 6708,
-     "expiry": 124420,
-     "damage": 7311,
-     "quality": 1837
+     "door": 8365,
+     "am": 27398,
+     "mid": 7928,
+     "pm": 79684,
+     "damage": 6719,
+     "refund": 2973
     },
-    "byCat": {
-     "Bakery": 17819,
-     "Dairy": 27760,
-     "Eggs": 6553,
-     "Fruits": 38782,
-     "Home & personal": 912,
-     "Leafy greens": 23542,
-     "Snacks & drinks": 1238,
-     "Staples": 4357,
-     "Vegetables": 19313
+    "byGroup": {
+     "Bakery": {
+      "door": 665,
+      "am": 4275,
+      "mid": 2156,
+      "pm": 12233,
+      "damage": 608,
+      "refund": 163,
+      "recv": 135148,
+      "writtenOff": 19272,
+      "pct": 0.1426,
+      "subs": {
+       "Breads": {
+        "door": 294,
+        "am": 3187,
+        "mid": 2120,
+        "pm": 5265,
+        "damage": 284,
+        "refund": 0,
+        "recv": 77100,
+        "writtenOff": 10857,
+        "pct": 0.1408
+       },
+       "Buns & pav": {
+        "door": 0,
+        "am": 692,
+        "mid": 36,
+        "pm": 2980,
+        "damage": 145,
+        "refund": 163,
+        "recv": 23171,
+        "writtenOff": 3853,
+        "pct": 0.1663
+       },
+       "Pastry & speciality": {
+        "door": 338,
+        "am": 364,
+        "mid": 0,
+        "pm": 2629,
+        "damage": 114,
+        "refund": 0,
+        "recv": 21804,
+        "writtenOff": 3108,
+        "pct": 0.1425
+       },
+       "Rusk & cookies": {
+        "door": 33,
+        "am": 33,
+        "mid": 0,
+        "pm": 1358,
+        "damage": 64,
+        "refund": 0,
+        "recv": 13072,
+        "writtenOff": 1455,
+        "pct": 0.1113
+       }
+      }
+     },
+     "Dairy & eggs": {
+      "door": 2305,
+      "am": 1621,
+      "mid": 0,
+      "pm": 20325,
+      "damage": 1020,
+      "refund": 867,
+      "recv": 352282,
+      "writtenOff": 22966,
+      "pct": 0.0652,
+      "subs": {
+       "Butter, ghee & cream": {
+        "door": 89,
+        "am": 0,
+        "mid": 0,
+        "pm": 1781,
+        "damage": 147,
+        "refund": 252,
+        "recv": 30378,
+        "writtenOff": 1928,
+        "pct": 0.0635
+       },
+       "Curd & yogurt": {
+        "door": 447,
+        "am": 0,
+        "mid": 0,
+        "pm": 3025,
+        "damage": 0,
+        "refund": 0,
+        "recv": 45474,
+        "writtenOff": 3025,
+        "pct": 0.0665
+       },
+       "Eggs": {
+        "door": 620,
+        "am": 389,
+        "mid": 0,
+        "pm": 3007,
+        "damage": 225,
+        "refund": 271,
+        "recv": 68871,
+        "writtenOff": 3621,
+        "pct": 0.0526
+       },
+       "Milk & milk drinks": {
+        "door": 742,
+        "am": 1154,
+        "mid": 0,
+        "pm": 8991,
+        "damage": 329,
+        "refund": 0,
+        "recv": 153703,
+        "writtenOff": 10474,
+        "pct": 0.0681
+       },
+       "Paneer & cheese": {
+        "door": 407,
+        "am": 78,
+        "mid": 0,
+        "pm": 3520,
+        "damage": 319,
+        "refund": 344,
+        "recv": 53857,
+        "writtenOff": 3918,
+        "pct": 0.0727
+       }
+      }
+     },
+     "Fruits & vegetables": {
+      "door": 5394,
+      "am": 21501,
+      "mid": 5772,
+      "pm": 46881,
+      "damage": 1215,
+      "refund": 1243,
+      "recv": 531757,
+      "writtenOff": 75369,
+      "pct": 0.1417,
+      "subs": {
+       "Berries & exotic": {
+        "door": 696,
+        "am": 1565,
+        "mid": 0,
+        "pm": 8248,
+        "damage": 159,
+        "refund": 239,
+        "recv": 75527,
+        "writtenOff": 9973,
+        "pct": 0.132
+       },
+       "Fruits": {
+        "door": 2549,
+        "am": 3985,
+        "mid": 153,
+        "pm": 19481,
+        "damage": 692,
+        "refund": 554,
+        "recv": 233945,
+        "writtenOff": 24311,
+        "pct": 0.1039
+       },
+       "Leafy greens & herbs": {
+        "door": 310,
+        "am": 12663,
+        "mid": 5135,
+        "pm": 7264,
+        "damage": 94,
+        "refund": 117,
+        "recv": 61417,
+        "writtenOff": 25157,
+        "pct": 0.4096
+       },
+       "Mushroom & salad veg": {
+        "door": 135,
+        "am": 24,
+        "mid": 0,
+        "pm": 1607,
+        "damage": 98,
+        "refund": 0,
+        "recv": 24669,
+        "writtenOff": 1729,
+        "pct": 0.0701
+       },
+       "Vegetables": {
+        "door": 1705,
+        "am": 3263,
+        "mid": 484,
+        "pm": 10281,
+        "damage": 171,
+        "refund": 333,
+        "recv": 136200,
+        "writtenOff": 14199,
+        "pct": 0.1043
+       }
+      }
+     },
+     "Others": {
+      "door": 0,
+      "am": 0,
+      "mid": 0,
+      "pm": 245,
+      "damage": 3877,
+      "refund": 700,
+      "recv": 792763,
+      "writtenOff": 4122,
+      "pct": 0.0052,
+      "subs": {
+       "Personal & home care": {
+        "door": 0,
+        "am": 0,
+        "mid": 0,
+        "pm": 0,
+        "damage": 135,
+        "refund": 451,
+        "recv": 154679,
+        "writtenOff": 135,
+        "pct": 0.0009
+       },
+       "Snacks & drinks": {
+        "door": 0,
+        "am": 0,
+        "mid": 0,
+        "pm": 173,
+        "damage": 1868,
+        "refund": 249,
+        "recv": 195975,
+        "writtenOff": 2040,
+        "pct": 0.0104
+       },
+       "Staples": {
+        "door": 0,
+        "am": 0,
+        "mid": 0,
+        "pm": 72,
+        "damage": 1874,
+        "refund": 0,
+        "recv": 442109,
+        "writtenOff": 1946,
+        "pct": 0.0044
+       }
+      }
+     }
     },
-    "writeOffPct": 0.1278,
+    "writeOffPct": 0.1154,
     "overOrder": [
      {
-      "sku": "K063",
+      "sku": "K107",
       "days": 5,
-      "sent": 8.4,
-      "sold": 4.4,
-      "woRs": 1368
-     },
-     {
-      "sku": "K106",
-      "days": 5,
-      "sent": 55.9,
-      "sold": 34.3,
-      "woRs": 4104
-     },
-     {
-      "sku": "K109",
-      "days": 5,
-      "sent": 19.7,
-      "sold": 11.7,
-      "woRs": 1116
+      "sent": 32.9,
+      "sold": 18.1,
+      "woRs": 4128
      },
      {
       "sku": "K110",
-      "days": 6,
-      "sent": 16.1,
-      "sold": 7.9,
-      "woRs": 2134
+      "days": 5,
+      "sent": 16.7,
+      "sold": 10.0,
+      "woRs": 1647
      },
      {
-      "sku": "K112",
+      "sku": "K111",
       "days": 5,
-      "sent": 12.6,
-      "sold": 6.9,
-      "woRs": 927
+      "sent": 14.3,
+      "sold": 7.4,
+      "woRs": 691
+     },
+     {
+      "sku": "K113",
+      "days": 5,
+      "sent": 11.4,
+      "sold": 6.4,
+      "woRs": 991
+     },
+     {
+      "sku": "K114",
+      "days": 6,
+      "sent": 11.1,
+      "sold": 6.1,
+      "woRs": 893
+     },
+     {
+      "sku": "K117",
+      "days": 5,
+      "sent": 8.9,
+      "sold": 4.1,
+      "woRs": 1739
      },
      {
       "sku": "K118",
       "days": 5,
-      "sent": 8.4,
-      "sold": 5.1,
-      "woRs": 1116
+      "sent": 8.3,
+      "sold": 4.9,
+      "woRs": 1071
      },
      {
-      "sku": "K122",
+      "sku": "K119",
       "days": 5,
+      "sent": 7.1,
+      "sold": 3.7,
+      "woRs": 998
+     },
+     {
+      "sku": "K121",
+      "days": 6,
       "sent": 6.7,
-      "sold": 3.3,
-      "woRs": 871
+      "sold": 3.6,
+      "woRs": 968
+     },
+     {
+      "sku": "K123",
+      "days": 5,
+      "sent": 6.6,
+      "sold": 3.0,
+      "woRs": 546
+     },
+     {
+      "sku": "K204",
+      "days": 5,
+      "sent": 6.1,
+      "sold": 3.0,
+      "woRs": 467
      }
     ],
-    "accuracy": 0.9813,
-    "shrink": 687
+    "accuracy": 0.9843,
+    "shrink": 1710
    },
    "quality": {
     "coldBreach": 0.0129,
-    "refundsPer100": 1.1509,
-    "qcReject": 0.0165
+    "refundsPer100": 1.2788,
+    "qcReject": 0.0191
    },
    "pickfloor": {
     "linesPerHour": 56.8,
@@ -2059,19 +3716,19 @@
    },
    "mornings": {
     "history": {
-     "drops": 376,
-     "onTime": 0.9335,
+     "drops": 384,
+     "onTime": 0.9375,
      "causes": {
-      "stock not at ClubHouse": 12,
-      "address or gate": 5,
-      "rider late": 8
+      "stock not at ClubHouse": 8,
+      "address or gate": 3,
+      "rider late": 13
      }
     },
     "plan": {
      "4-6": {
       "drops": 55,
       "routes": 3,
-      "routeMin": 45.3,
+      "routeMin": 44.6,
       "riders": 3,
       "overlap": 0,
       "overlapH": 0,
@@ -2081,7 +3738,7 @@
      "5-7": {
       "drops": 55,
       "routes": 3,
-      "routeMin": 53.8,
+      "routeMin": 53.1,
       "riders": 3,
       "overlap": 3,
       "overlapH": 1,
@@ -2091,7 +3748,7 @@
      "6-8": {
       "drops": 55,
       "routes": 3,
-      "routeMin": 69.7,
+      "routeMin": 68.9,
       "riders": 3,
       "overlap": 3,
       "overlapH": 2,
@@ -2101,13 +3758,13 @@
     }
    },
    "health": {
-    "score": 67.9,
+    "score": 68.9,
     "band": "red",
     "comps": {
      "promise": 0.4933,
      "availability": 1.0,
-     "wastage": 0.5157,
-     "quality": 0.7396,
+     "wastage": 0.6043,
+     "quality": 0.6885,
      "picking": 0.78
     }
    }
@@ -2296,35 +3953,267 @@
     }
    ],
    "inventory": {
-    "availability": 0.9735,
-    "lostSales": 80353,
-    "wastage": 68761,
+    "availability": 0.9733,
+    "lostSales": 78724,
+    "wastage": 56380,
     "byCause": {
-     "qc": 6563,
-     "expiry": 56712,
-     "damage": 3929,
-     "quality": 1557
+     "door": 4442,
+     "am": 5198,
+     "mid": 547,
+     "pm": 42257,
+     "damage": 6889,
+     "refund": 1489
     },
-    "byCat": {
-     "Bakery": 12433,
-     "Dairy": 15118,
-     "Eggs": 1854,
-     "Fruits": 23885,
-     "Home & personal": 754,
-     "Leafy greens": 2991,
-     "Snacks & drinks": 883,
-     "Staples": 2113,
-     "Vegetables": 8730
+    "byGroup": {
+     "Bakery": {
+      "door": 572,
+      "am": 488,
+      "mid": 0,
+      "pm": 7124,
+      "damage": 115,
+      "refund": 396,
+      "recv": 98522,
+      "writtenOff": 7727,
+      "pct": 0.0784,
+      "subs": {
+       "Breads": {
+        "door": 338,
+        "am": 245,
+        "mid": 0,
+        "pm": 2748,
+        "damage": 0,
+        "refund": 202,
+        "recv": 56738,
+        "writtenOff": 2993,
+        "pct": 0.0528
+       },
+       "Buns & pav": {
+        "door": 153,
+        "am": 153,
+        "mid": 0,
+        "pm": 1956,
+        "damage": 36,
+        "refund": 0,
+        "recv": 16349,
+        "writtenOff": 2145,
+        "pct": 0.1312
+       },
+       "Pastry & speciality": {
+        "door": 0,
+        "am": 0,
+        "mid": 0,
+        "pm": 832,
+        "damage": 0,
+        "refund": 69,
+        "recv": 15758,
+        "writtenOff": 832,
+        "pct": 0.0528
+       },
+       "Rusk & cookies": {
+        "door": 81,
+        "am": 90,
+        "mid": 0,
+        "pm": 1588,
+        "damage": 79,
+        "refund": 125,
+        "recv": 9677,
+        "writtenOff": 1757,
+        "pct": 0.1815
+       }
+      }
+     },
+     "Dairy & eggs": {
+      "door": 1720,
+      "am": 824,
+      "mid": 0,
+      "pm": 8716,
+      "damage": 603,
+      "refund": 231,
+      "recv": 262291,
+      "writtenOff": 10143,
+      "pct": 0.0387,
+      "subs": {
+       "Butter, ghee & cream": {
+        "door": 89,
+        "am": 0,
+        "mid": 0,
+        "pm": 1228,
+        "damage": 130,
+        "refund": 0,
+        "recv": 22449,
+        "writtenOff": 1357,
+        "pct": 0.0605
+       },
+       "Curd & yogurt": {
+        "door": 456,
+        "am": 0,
+        "mid": 0,
+        "pm": 892,
+        "damage": 108,
+        "refund": 0,
+        "recv": 34410,
+        "writtenOff": 1000,
+        "pct": 0.0291
+       },
+       "Eggs": {
+        "door": 479,
+        "am": 0,
+        "mid": 0,
+        "pm": 1205,
+        "damage": 256,
+        "refund": 153,
+        "recv": 50446,
+        "writtenOff": 1461,
+        "pct": 0.029
+       },
+       "Milk & milk drinks": {
+        "door": 607,
+        "am": 824,
+        "mid": 0,
+        "pm": 3959,
+        "damage": 109,
+        "refund": 0,
+        "recv": 113888,
+        "writtenOff": 4892,
+        "pct": 0.043
+       },
+       "Paneer & cheese": {
+        "door": 90,
+        "am": 0,
+        "mid": 0,
+        "pm": 1434,
+        "damage": 0,
+        "refund": 78,
+        "recv": 41098,
+        "writtenOff": 1434,
+        "pct": 0.0349
+       }
+      }
+     },
+     "Fruits & vegetables": {
+      "door": 2150,
+      "am": 3885,
+      "mid": 547,
+      "pm": 26282,
+      "damage": 654,
+      "refund": 545,
+      "recv": 375836,
+      "writtenOff": 31368,
+      "pct": 0.0835,
+      "subs": {
+       "Berries & exotic": {
+        "door": 338,
+        "am": 405,
+        "mid": 0,
+        "pm": 6284,
+        "damage": 220,
+        "refund": 138,
+        "recv": 55752,
+        "writtenOff": 6909,
+        "pct": 0.1239
+       },
+       "Fruits": {
+        "door": 861,
+        "am": 888,
+        "mid": 96,
+        "pm": 7467,
+        "damage": 153,
+        "refund": 92,
+        "recv": 171568,
+        "writtenOff": 8604,
+        "pct": 0.0501
+       },
+       "Leafy greens & herbs": {
+        "door": 276,
+        "am": 1526,
+        "mid": 371,
+        "pm": 2076,
+        "damage": 66,
+        "refund": 62,
+        "recv": 29102,
+        "writtenOff": 4038,
+        "pct": 0.1388
+       },
+       "Mushroom & salad veg": {
+        "door": 45,
+        "am": 40,
+        "mid": 0,
+        "pm": 2594,
+        "damage": 24,
+        "refund": 150,
+        "recv": 18232,
+        "writtenOff": 2658,
+        "pct": 0.1458
+       },
+       "Vegetables": {
+        "door": 630,
+        "am": 1027,
+        "mid": 81,
+        "pm": 7860,
+        "damage": 191,
+        "refund": 103,
+        "recv": 101181,
+        "writtenOff": 9158,
+        "pct": 0.0905
+       }
+      }
+     },
+     "Others": {
+      "door": 0,
+      "am": 0,
+      "mid": 0,
+      "pm": 135,
+      "damage": 5517,
+      "refund": 317,
+      "recv": 607553,
+      "writtenOff": 5652,
+      "pct": 0.0093,
+      "subs": {
+       "Personal & home care": {
+        "door": 0,
+        "am": 0,
+        "mid": 0,
+        "pm": 0,
+        "damage": 865,
+        "refund": 0,
+        "recv": 112993,
+        "writtenOff": 865,
+        "pct": 0.0077
+       },
+       "Snacks & drinks": {
+        "door": 0,
+        "am": 0,
+        "mid": 0,
+        "pm": 49,
+        "damage": 1224,
+        "refund": 224,
+        "recv": 155301,
+        "writtenOff": 1273,
+        "pct": 0.0082
+       },
+       "Staples": {
+        "door": 0,
+        "am": 0,
+        "mid": 0,
+        "pm": 86,
+        "damage": 3428,
+        "refund": 93,
+        "recv": 339258,
+        "writtenOff": 3514,
+        "pct": 0.0104
+       }
+      }
+     }
     },
-    "writeOffPct": 0.0861,
+    "writeOffPct": 0.0668,
     "overOrder": [],
-    "accuracy": 0.9793,
-    "shrink": 922
+    "accuracy": 0.9869,
+    "shrink": 732
    },
    "quality": {
     "coldBreach": 0.0124,
-    "refundsPer100": 1.2448,
-    "qcReject": 0.021
+    "refundsPer100": 1.0788,
+    "qcReject": 0.0175
    },
    "pickfloor": {
     "linesPerHour": 47.7,
@@ -2335,19 +4224,19 @@
    },
    "mornings": {
     "history": {
-     "drops": 197,
-     "onTime": 0.934,
+     "drops": 193,
+     "onTime": 0.9585,
      "causes": {
-      "stock not at ClubHouse": 7,
-      "rider late": 5,
-      "address or gate": 1
+      "rider late": 3,
+      "address or gate": 2,
+      "stock not at ClubHouse": 3
      }
     },
     "plan": {
      "4-6": {
       "drops": 30,
       "routes": 2,
-      "routeMin": 37.0,
+      "routeMin": 35.7,
       "riders": 2,
       "overlap": 0,
       "overlapH": 0,
@@ -2357,7 +4246,7 @@
      "5-7": {
       "drops": 30,
       "routes": 2,
-      "routeMin": 43.9,
+      "routeMin": 42.5,
       "riders": 2,
       "overlap": 2,
       "overlapH": 1,
@@ -2367,7 +4256,7 @@
      "6-8": {
       "drops": 30,
       "routes": 2,
-      "routeMin": 57.0,
+      "routeMin": 55.2,
       "riders": 2,
       "overlap": 2,
       "overlapH": 2,
@@ -2377,13 +4266,13 @@
     }
    },
    "health": {
-    "score": 78.9,
-    "band": "amber",
+    "score": 82.6,
+    "band": "green",
     "comps": {
      "promise": 0.7747,
-     "availability": 0.9188,
-     "wastage": 0.8136,
-     "quality": 0.7021,
+     "availability": 0.9163,
+     "wastage": 0.9514,
+     "quality": 0.7685,
      "picking": 0.6967
     }
    }
@@ -2418,101 +4307,101 @@
  "suppliers": [
   {
    "sup": "S01",
-   "lots": 537,
-   "qty": 9065,
-   "rejected": 233,
-   "rate": 0.0257
+   "lots": 475,
+   "qty": 7869,
+   "rejected": 238,
+   "rate": 0.0302
   },
   {
    "sup": "S02",
-   "lots": 595,
-   "qty": 9917,
-   "rejected": 199,
-   "rate": 0.0201
+   "lots": 602,
+   "qty": 10876,
+   "rejected": 223,
+   "rate": 0.0205
   },
   {
    "sup": "S03",
-   "lots": 290,
-   "qty": 6276,
-   "rejected": 117,
-   "rate": 0.0186
+   "lots": 300,
+   "qty": 7086,
+   "rejected": 140,
+   "rate": 0.0198
   },
   {
    "sup": "S04",
-   "lots": 589,
-   "qty": 7637,
-   "rejected": 152,
-   "rate": 0.0199
+   "lots": 616,
+   "qty": 8197,
+   "rejected": 158,
+   "rate": 0.0193
   },
   {
    "sup": "S05",
-   "lots": 32,
-   "qty": 526,
+   "lots": 26,
+   "qty": 349,
    "rejected": 0,
    "rate": 0.0
   },
   {
    "sup": "S06",
-   "lots": 895,
-   "qty": 13352,
-   "rejected": 261,
-   "rate": 0.0195
+   "lots": 837,
+   "qty": 12522,
+   "rejected": 217,
+   "rate": 0.0173
   },
   {
    "sup": "S07",
-   "lots": 207,
-   "qty": 4713,
-   "rejected": 81,
-   "rate": 0.0172
+   "lots": 206,
+   "qty": 4184,
+   "rejected": 79,
+   "rate": 0.0189
   },
   {
    "sup": "S08",
-   "lots": 17,
-   "qty": 357,
+   "lots": 18,
+   "qty": 307,
    "rejected": 0,
    "rate": 0.0
   },
   {
    "sup": "S09",
-   "lots": 43,
-   "qty": 1357,
+   "lots": 65,
+   "qty": 1210,
    "rejected": 0,
    "rate": 0.0
   },
   {
    "sup": "S10",
-   "lots": 186,
-   "qty": 2851,
-   "rejected": 53,
-   "rate": 0.0186
+   "lots": 203,
+   "qty": 3347,
+   "rejected": 69,
+   "rate": 0.0206
   },
   {
    "sup": "S11",
-   "lots": 36,
-   "qty": 859,
+   "lots": 27,
+   "qty": 756,
    "rejected": 0,
    "rate": 0.0
   },
   {
    "sup": "S12",
-   "lots": 31,
-   "qty": 653,
+   "lots": 28,
+   "qty": 691,
    "rejected": 0,
    "rate": 0.0
   },
   {
    "sup": "S13",
-   "lots": 430,
-   "qty": 4376,
-   "rejected": 88,
-   "rate": 0.0201
+   "lots": 440,
+   "qty": 4620,
+   "rejected": 99,
+   "rate": 0.0214
   },
   {
    "sup": "S14",
-   "lots": 360,
-   "qty": 5109,
-   "rejected": 94,
-   "rate": 0.0184
+   "lots": 375,
+   "qty": 5071,
+   "rejected": 114,
+   "rate": 0.0225
   }
  ],
  "flags": {
@@ -2526,12 +4415,12 @@
      "CH03",
      "CH05"
     ],
-    "rejected": 69,
-    "qty": 115,
+    "rejected": 70,
+    "qty": 110,
     "refunds": 9,
-    "rejectedRs": 5415,
+    "rejectedRs": 5494,
     "refundRs": 981,
-    "rs": 6396
+    "rs": 6475
    }
   ],
   "partners": [
@@ -2553,7 +4442,7 @@
      "CH02",
      "CH07"
     ],
-    "rs": 38713
+    "rs": 54973
    }
   ],
   "rain": [
@@ -2645,7 +4534,7 @@
    "tier": 1,
    "cls": 0,
    "key": "lot:S01:K131",
-   "rs": 6396
+   "rs": 6475
   },
   {
    "tier": 1,
@@ -2663,12 +4552,12 @@
    "tier": 3,
    "cls": 2,
    "key": "over:Leafy greens",
-   "rs": 38713
+   "rs": 54973
   },
   {
    "tier": 3,
    "key": "shrink:CH04",
-   "rs": 4236
+   "rs": 5382
   },
   {
    "tier": 4,

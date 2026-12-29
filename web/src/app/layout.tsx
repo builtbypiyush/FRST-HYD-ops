@@ -6,24 +6,24 @@ import { getDb } from '@/lib/store';
 import { getEngine, fmtDate } from '@/lib/selectors';
 
 export const dynamic = 'force-dynamic';
-export const metadata: Metadata = { title: 'FirstClub Hyderabad: ClubHouse ops engine', description: 'Daily operating cockpit for a City Operations Head: promise, riders, inventory, quality, pick floor, Mornings and launches. Demo data.' };
+export const metadata: Metadata = { title: 'FirstClub Hyderabad: ClubHouse ops engine', description: 'Daily operating cockpit for a City Operations Head: launches, ClubHouses, the 30-minute promise, riders, inventory, quality, pick floor and Mornings. Demo data.' };
 
 export default async function Root({ children }: { children: React.ReactNode }) {
   const db = await getDb(); const v = getEngine(db);
-  const groups: [string, [string, string, (number | string)?][]][] = [
-    ['RUN THE DAY', [['/', 'Today', v.queue.length], ['/patterns', 'Patterns', v.flags.length], ['/issues', 'Issues', v.open.length], ['/outbox', 'Outbox']]],
-    ['CLUBHOUSES', [['/clubhouses', 'ClubHouses', db.clubhouses.length], ['/promise', 'Promise'], ['/riders', 'Riders and 3PL'], ['/inventory', 'Inventory'], ['/quality', 'Quality'], ['/pick-floor', 'Pick floor'], ['/mornings', 'Mornings']]],
-    ['GROW', [['/launches', 'Launches', db.launches.length]]],
-    ['ABOUT', [['/how-it-works', 'How it works'], ['/settings', 'Settings']]],
+  const stuck = v.launches.filter(l => l.stuck).length;
+  const items: [string, string, (number | string)?][] = [
+    ['/launches', 'Launches', stuck ? `${stuck} stuck` : undefined], ['/clubhouses', 'ClubHouses'], ['/promise', 'Promise'],
+    ['/inventory', 'Inventory'], ['/riders', 'Riders'], ['/quality', 'Quality'], ['/pick-floor', 'Pick floor'], ['/mornings', 'Mornings'],
+    ['/today', 'Today', v.queue.length], ['/patterns', 'Patterns', v.flags.length], ['/issues', 'Issues', v.open.length], ['/outbox', 'Outbox'], ['/how-it-works', 'How it works'],
   ];
   return <html lang="en"><body>
-    <div className="shell">
-      <aside className="side">
-        <div className="brand">FIRSTCLUB · HYDERABAD<b>ClubHouse ops</b></div>
-        <Nav groups={groups} />
-        {db.meta.isDemo ? <div className="demo"><b>Demo data.</b> Fictional numbers, people and suppliers, up to {fmtDate(db.meta.seed_as_of)}. ClubHouse points from a public store tracker. Not FirstClub data, not affiliated.</div> : null}
-      </aside>
-      <main className="main">{children}</main>
-    </div>
+    <header className="top">
+      <a className="brand" href="/launches">FirstClub Hyderabad <span>ops</span></a>
+      <Nav items={items} />
+      <a className="gear" href="/settings" aria-label="Settings">Settings</a>
+    </header>
+    <main className="main">{children}</main>
+    <footer className="foot"><b>Built by Piyush Verma</b> for FirstClub's City Operations Head role in Hyderabad. I've run city ops at Zomato Hyperpure and Amazon Fresh. <a href="https://github.com/builtbypiyush/FRST-HYD-ops">Code on GitHub</a>.</footer>
+    {db.meta.isDemo ? <footer className="foot">Demo data up to {fmtDate(db.meta.seed_as_of)}. ClubHouse points from a public store tracker; every number, person, partner and supplier here is made up. Not FirstClub data, not affiliated.</footer> : null}
   </body></html>;
 }

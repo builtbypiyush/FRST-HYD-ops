@@ -42,11 +42,15 @@ function build(db: Db) {
   const breached = open.filter(i => hoursOpen(i) > i.slaH);
   // complaint clusters: open issues of one type, last 7 days, at 3+ ClubHouses and 5+ issues; issues already explained by a data flag are left out later
   const recent = issues.filter(i => i.createdAt.slice(0, 10) >= addDays(asOf, -(C.windowDays - 1)) && i.status === 'open' && !NEVER_SYSTEMIC.includes(i.type as IssueType));
+  // a cold room or chiller failing is food safety, not a facility ticket: it gets its own cluster and a lower bar (3 issues)
+  const COLD = /cold room|chiller|compressor|freezer|temperature/i;
+  const isCold = (i: (typeof recent)[number]) => (i.type === 'facility' || i.type === 'cold_chain') && COLD.test(i.summary);
   const byType = new Map<string, typeof recent>();
-  for (const i of recent) { let a = byType.get(i.type); if (!a) byType.set(i.type, (a = [])); a.push(i); }
+  for (const i of recent) { const k = isCold(i) ? 'cold_room' : i.type; let a = byType.get(k); if (!a) byType.set(k, (a = [])); a.push(i); }
   const msgClusters = [...byType.entries()].map(([type, is]) => {
     const chs = [...new Set(is.map(i => i.ch))].sort();
-    return { key: `msg:${type}`, type, chs, issues: is, systemic: chs.length >= 3 && is.length >= 5, watching: chs.length >= 2 && !(chs.length >= 3 && is.length >= 5) };
+    const need = type === 'cold_room' ? 3 : 5, sys = chs.length >= 3 && is.length >= need;
+    return { key: `msg:${type}`, type, chs, issues: is, systemic: sys, watching: chs.length >= 2 && !sys };
   }).filter(cl => cl.systemic || cl.watching);
 
   // ---- flags (data first, then messages)
@@ -67,7 +71,7 @@ function build(db: Db) {
   }
   for (const f of E.overOrderFlags(x)) {
     flags.push({ key: f.key, kind: 'Over-ordering', title: `${f.cat} sent well above what sells at ${f.chs.length} ClubHouses`, chs: f.chs, rs: f.rs, rsKind: 'lost', owner: 'Inventory',
-      why: [`Fresh items sent more than ${C.overOrderRatio}x what sold on ${C.overOrderDays}+ of ${C.windowDays} days`, `Thrown away at expiry this week: ${rs(f.rs)} at cost`, 'Usually a stale par level or forecast in the replenishment plan'],
+      why: [`Fresh items sent more than ${C.overOrderRatio}x what sold on ${C.overOrderDays}+ of ${C.windowDays} days`, `Thrown away at the morning and evening checks this week: ${rs(f.rs)} at cost`, 'Usually a stale par level or forecast in the replenishment plan'],
       evidence: [], tier: 1 });
   }
   for (const f of E.rainFlags(x)) {
@@ -77,10 +81,12 @@ function build(db: Db) {
   const explained = new Set(flags.flatMap(f => f.evidence));
   for (const cl0 of msgClusters.filter(c => c.systemic)) {
     const left = cl0.issues.filter(i => !explained.has(i.id)), lc = [...new Set(left.map(i => i.ch))].sort();
-    if (lc.length < 3 || left.length < 5) continue;
+    const cold = cl0.type === 'cold_room';
+    if (lc.length < 3 || left.length < (cold ? 3 : 5)) continue;
     const cl = { ...cl0, issues: left, chs: lc };
-    flags.push({ key: cl.key, kind: 'Complaints', title: `${TAXONOMY[cl.type as IssueType].label}: open at ${cl.chs.length} ClubHouses`, chs: cl.chs, rs: 0, rsKind: '', owner: TAXONOMY[cl.type as IssueType].owner,
-      why: [`${cl.issues.length} open in 14 days across ${cl.chs.length} ClubHouses`], evidence: cl.issues.map(i => i.id), tier: 1 });
+    flags.push({ key: cl.key, kind: cold ? 'Cold chain' : 'Complaints', title: cold ? `Cold rooms failing at ${cl.chs.length} ClubHouses` : `${TAXONOMY[cl.type as IssueType].label}: open at ${cl.chs.length} ClubHouses`, chs: cl.chs, rs: 0, rsKind: '', owner: cold ? 'Facility vendor + Quality' : TAXONOMY[cl.type as IssueType].owner,
+      why: cold ? [`${cl.issues.length} reports of cold rooms or chillers failing across ${cl.chs.length} ClubHouses in ${C.windowDays} days`, 'Food safety: chilled stock in those rooms may already be out of range. Check temperature logs, move stock, call the vendor.']
+        : [`${cl.issues.length} open in ${C.windowDays} days across ${cl.chs.length} ClubHouses`], evidence: cl.issues.map(i => i.id), tier: 1 });
   }
 
   // ---- Today queue: strict tiers, label + stake + why
@@ -99,8 +105,12 @@ function build(db: Db) {
     if (kind === 'people' && c) T.push({ key: t.key, tier: 4, title: `${c.name}: shifts ${pct(c.pickfloor.shiftFill, 0)} filled`, stake: `${pct(c.pickfloor.shiftFill, 0)} present`, rsKind: '', href: `/pick-floor?ch=${id}`, ch: id,
       why: [`Below ${pct(C.shiftFillMin, 0)} of rostered pickers turning up`, `${c.pickfloor.overtime} overtime hours this week`] });
     if (kind === 'launch') { const l = db.launches.find(l => l.id === id)!, r = E.launch(x, l);
-      T.push({ key: t.key, tier: 4, title: `${l.name} launch stuck at ${stageLabel(C, l.stage)}`, stake: `${r.over}d over`, rsKind: '', href: `/launches#${id}`, why: [`${r.days} days in stage, limit ${r.limit}`] }); }
+      T.push({ key: t.key, tier: 4, title: `${l.name} launch stuck at ${stageLabel(C, l.stage)}`, stake: `${r.over}d over`, rsKind: '', href: `/launches?l=${id}#${id}`, why: [`${r.days} days in stage, limit ${r.limit}`] }); }
   }
+  // complaint patterns go in tier 1; a failing cold room is food safety and goes first
+  for (const f of flags.filter(f => f.key.startsWith('msg:'))) T.push({ key: f.key, tier: 1, title: f.title, stake: `${f.chs.length} ClubHouses`, rsKind: '', href: `/patterns/${encodeURIComponent(f.key)}`, why: f.why });
+  const first = (r: Row) => (r.key === 'msg:cold_room' ? 0 : r.key.startsWith('lot:') ? 1 : 2);
+  T.sort((a, b) => a.tier - b.tier || (a.tier === 1 ? first(a) - first(b) : 0));
   // breached SLA issues: up to 3 reserved slots, most hours over first, placed after the promise tiers
   const inFlags = new Set(flags.flatMap(f => f.evidence));
   const reserved = breached.filter(i => !inFlags.has(i.id)).sort((a, b) => (hoursOpen(b) - b.slaH) - (hoursOpen(a) - a.slaH)).slice(0, 3).map(i => ({ key: 'issue:' + i.id, tier: 3, title: `${TAXONOMY[i.type as IssueType].label} at ${chName(i.ch)}: open ${Math.round(hoursOpen(i))}h`, stake: `${Math.round(hoursOpen(i) - i.slaH)}h over SLA`, rsKind: '', href: `/issues?id=${i.id}`, why: [i.summary, `Owner ${i.owner}, SLA ${i.slaH}h`], sla: true }));
@@ -136,9 +146,10 @@ export function cellStats(v: ReturnType<typeof getEngine>, ch?: string, filter?:
   }
   return [...m.entries()].filter(([, e]) => e.n >= minN).map(([i, e]) => ({ lat: v.db.cells[i][0], lon: v.db.cells[i][1], v: e.ok / e.n, n: e.n }));
 }
-export function mapPoints(v: ReturnType<typeof getEngine>) {
-  return v.ch.map(c => ({ id: c.id, name: c.name, lat: c.lat, lon: c.lon, band: c.health.band, label: c.id.slice(2), href: `/clubhouses/${c.id}` }));
+// marker links open that place's row in the list beside the map
+export function mapPoints(v: ReturnType<typeof getEngine>, href: (id: string) => string = id => `/clubhouses?ch=${id}#${id}`) {
+  return v.ch.map(c => ({ id: c.id, name: c.name, lat: c.lat, lon: c.lon, band: c.health.band, label: c.id.slice(2), href: href(c.id) }));
 }
 export function launchPoints(v: ReturnType<typeof getEngine>) {
-  return v.db.launches.map(l => ({ id: l.id, name: l.name, lat: l.lat, lon: l.lon, band: null, label: l.id, href: `/launches#${l.id}` }));
+  return v.db.launches.map(l => ({ id: l.id, name: l.name, lat: l.lat, lon: l.lon, band: null, label: l.id, href: `/launches?l=${l.id}#${l.id}` }));
 }

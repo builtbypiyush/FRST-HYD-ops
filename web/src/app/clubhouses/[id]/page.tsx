@@ -13,7 +13,7 @@ export default async function Detail({ params }: { params: Promise<{ id: string 
   const H = C.health, comps = h.health.comps;
   const open = v.open.filter(i => i.ch === id);
   const flags = v.flags.filter(f => f.chs.includes(id));
-  const money = [['Expiry', h.inventory.byCause.expiry], ['QC reject', h.inventory.byCause.qc], ['Damage', h.inventory.byCause.damage], ['Quality returns', h.inventory.byCause.quality], ['Lost sales (out of stock)', h.inventory.lostSales], ['Shrinkage (count gap)', h.inventory.shrink]] as [string, number][];
+  const money = [['Opening QC (overnight decay)', h.inventory.byCause.am], ['Midday sweep', h.inventory.byCause.mid], ['Closing QC (won’t last, or dated)', h.inventory.byCause.pm], ['Floor damage', h.inventory.byCause.damage], ['Quality refunds', h.inventory.byCause.refund], ['Count gap at weekly count', h.inventory.shrink], ['Lost sales, out of stock', h.inventory.lostSales], ['Rejected at the door (charged back)', h.inventory.byCause.door]] as [string, number][];
   return <>
     <PageHeader eyebrow={`ClubHouse ${h.id} · ${h.status} since ${fmtDate(h.opened)} · manager ${h.manager}`} title={h.name} sub={<><BandChip band={h.health.band} score={h.health.score} /> <span className="muted">7-day health</span></>} />
     <div className="grid g4" style={{ marginBottom: 16 }}>
@@ -29,7 +29,7 @@ export default async function Detail({ params }: { params: Promise<{ id: string 
     {flags.length ? <Card title="Part of a wider problem">{flags.map(f => <p key={f.key} style={{ margin: '4px 0' }}><Chip tone="bad">{f.kind}</Chip> <Link href={`/patterns/${encodeURIComponent(f.key)}`} prefetch={false}>{f.title}</Link></p>)}</Card> : null}
     <div className="grid g2">
       <Card title="Where the minutes go" sub="average order"><TimeSplit parts={h.promise.parts} />
-        <p className="read">Rider-short hours: {h.promise.short.length ? h.promise.short.map(s => `${hh(s.h)} on ${s.days} of 7 days${s.gap ? `, ${s.gap} riders short` : ''}`).join('; ') : 'none this week'}.</p></Card>
+        <p className="read">Hours short of riders at the ClubHouse: {h.promise.short.length ? h.promise.short.map(s => `${hh(s.h)} on ${s.days} of 7 days${s.gap ? `, ${s.gap} riders short` : ''}`).join('; ') : 'none this week'}.</p></Card>
       <Card title="Money lost this week" sub="by cause, at cost">
         <table><tbody>{money.map(([l, x]) => <tr key={l}><td>{l}</td><td className="n">{rs(x)}</td></tr>)}</tbody></table>
         <p className="read">Lost sales are at selling price; write-offs at cost ({C.costRatio * 100}% of price, assumption).</p></Card>
@@ -39,7 +39,7 @@ export default async function Detail({ params }: { params: Promise<{ id: string 
     <Card title="Delivered streets"><MapView height={360} points={[{ id: h.id, name: h.name, lat: h.lat, lon: h.lon, band: h.health.band, label: h.id.slice(2), href: '#' }]} cells={cellStats(v, h.id)} /></Card>
     <div className="grid g2">
       <Card title="Riders by partner">
-        <div className="tw"><table><thead><tr><th>Partner</th><th className="n">No-show</th><th className="n">Peak no-show</th><th className="n">Riders short</th><th className="n">To claim</th></tr></thead>
+        <div className="tw"><table><thead><tr><th>Partner</th><th className="n">No-show</th><th className="n">Peak no-show</th><th className="n">Below contract (riders)</th><th className="n">To claim</th></tr></thead>
           <tbody>{h.riders.map(r => <tr key={r.partner}><td>{r.name}</td><td className="n">{pct(r.noShow)}</td><td className="n">{pct(r.peakNoShow)}</td><td className="n">{r.ridersShort}</td><td className="n">{r.penalty ? rs(r.penalty) : '-'}</td></tr>)}</tbody></table></div></Card>
       <Card title="Quality and floor">
         <table><tbody>

@@ -41,6 +41,13 @@ export default function MapView({ points, launches = [], cells = [], legend, hei
           for (const p of launches) { all.push([p.lat, p.lon]);
             L.marker([p.lat, p.lon], { pane: 'store', icon: L.divIcon({ className: '', html: `<a class="chm launch" href="${p.href}" aria-label="${p.name} launch">${p.label}</a>`, iconSize: [36, 24], iconAnchor: [18, 12] }) })
               .bindTooltip(`${p.name}: launch`, { direction: 'top', offset: [0, -12] }).addTo(m); }
+          el.current?.addEventListener('click', ev => {
+            const a = (ev.target as HTMLElement).closest('a.chm') as HTMLAnchorElement | null; if (!a) return;
+            const id = a.getAttribute('href')?.split('#')[1], row = id ? document.getElementById(id) : null;
+            if (!row || row.tagName !== 'DETAILS') return;
+            ev.preventDefault(); (row as HTMLDetailsElement).open = true;
+            row.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); history.replaceState(null, '', a.getAttribute('href')!);
+          });
           if (all.length) setTimeout(() => { if (dead) return; m.stop(); m.options.zoomSnap = 0.25; m.invalidateSize(); m.fitBounds(L.latLngBounds(all).pad(all.length > 1 ? 0.04 : 2), { maxZoom: 14, animate: false }); (el.current as HTMLDivElement & { _z?: number })._z = m.getZoom(); }, 350);
         } });
     })().catch(() => setMsg('Map could not load'));

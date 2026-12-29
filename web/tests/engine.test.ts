@@ -47,7 +47,11 @@ describe('story checks (SPEC acceptance)', () => {
   });
   it('wastage by cause sums to the ClubHouse total', () => {
     for (const c of Object.values(got.clubhouses) as { inventory: { byCause: Record<string, number>; wastage: number } }[]) {
-      const s = Object.values(c.inventory.byCause).reduce((a, b) => a + b, 0); expect(Math.abs(s - c.inventory.wastage)).toBeLessThanOrEqual(2);
+      const b = c.inventory.byCause; const s = b.am + b.mid + b.pm + b.damage + b.refund; expect(Math.abs(s - c.inventory.wastage)).toBeLessThanOrEqual(2);
+      // groups add up to the ClubHouse: every rupee written off sits in exactly one group and one subcategory
+      const g = Object.values((c.inventory as unknown as { byGroup: Record<string, { writtenOff: number; subs: Record<string, { writtenOff: number }> }> }).byGroup);
+      expect(Math.abs(g.reduce((a, x) => a + x.writtenOff, 0) - (b.am + b.mid + b.pm + b.damage))).toBeLessThanOrEqual(4);
+      for (const x of g) expect(Math.abs(Object.values(x.subs).reduce((a, y) => a + y.writtenOff, 0) - x.writtenOff)).toBeLessThanOrEqual(6);
     }
   });
 });

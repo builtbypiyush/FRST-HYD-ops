@@ -44,7 +44,9 @@ export function seedIssues(db: Db): Issue[] {
     const is = toIssue(m, type, out.length + 1);
     const h = [...m.id].reduce((a, ch) => a * 31 + ch.charCodeAt(0), 7) % 100;
     // demo: most issues older than today were closed in their shift; a few stay open past SLA
-    if (m.date < cutoff || (m.date < asOf && h < 88) || (m.date === asOf && h < 30)) { is.status = 'resolved'; is.resolvedAt = is.createdAt; is.note = 'Closed in shift (demo)'; }
+    // today's cold-room reports stay open: they are the live food-safety story in the demo
+    const coldToday = m.date === asOf && /cold room|chiller|compressor/i.test(m.text);
+    if (!coldToday && (m.date < cutoff || (m.date < asOf && h < 88) || (m.date === asOf && h < 30))) { is.status = 'resolved'; is.resolvedAt = is.createdAt; is.note = 'Closed in shift (demo)'; }
     // a late order from a past day has been delivered or cancelled by now: what is left is the customer recovery
     else if (type === 'late_delivery' && m.date < asOf) { is.status = 'resolved'; is.resolvedAt = is.createdAt; is.note = 'Order delivered; apology credit sent (demo)'; }
     out.push(is);
