@@ -20,7 +20,6 @@ export default async function Launches({ searchParams }: { searchParams: Promise
   return <Atlas map={<MapView points={mapPoints(v)} launches={launchPoints(v)} legend="Solid markers: live ClubHouses, coloured by health. Dashed: launches. Tap one to open it in the list." />}>
     <h1>{head}</h1>
     <p className="lede">{L.length} ClubHouses in launch, {v.ch.length} live. Each stage has a day limit, and nothing soft-launches until the gate is green. FirstClub has talked about a path to roughly 50 ClubHouses (StartupTalky, Jun 2026), so this list turns into a weekly job.</p>
-    <div className="by pin"><b>Piyush Verma built this</b> for your Hyderabad City Operations Head role. At Zomato Hyperpure I launched Mysore from zero and cut last-mile cost 30% in thin areas; at Amazon Fresh I ran Greater Noida and Ghaziabad with a team of 45. I'd like to run this one for real. 20 minutes this week? <a href="https://github.com/builtbypiyush/FRST-HYD-ops">See the code</a></div>
     {L.map(l => <Item key={l.id} id={l.id} code={l.id} open={l.id === first} dot={l.stuck ? 'bad' : l.fails.length && l.i >= 4 ? 'warn' : 'none'}
       title={l.name} sub={`${stageLabel(C, l.stage)} · day ${l.days} of ${l.limit}`} k={l.stuck ? <span className="tx-bad">{l.over}d over</span> : 'on time'}>
       <p className="why">{line(l)}.{l.fails.length ? ` ${l.fails.length} of 5 gate checks not met.` : ' Gate is green.'}</p>

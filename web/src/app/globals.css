@@ -238,3 +238,9 @@ table.cat tr.sub td{font-size:13.5px}
 .fb b{display:block;font-size:14px}.fb span{font-size:12.5px;color:var(--ink-tertiary);line-height:17px}
 .fb.big{padding:14px}
 @media (max-width:700px){.flow{grid-template-columns:1fr}.flow>i{transform:rotate(90deg);justify-self:center}}
+
+.byline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--ink-secondary);padding-top:18px;border-top:1px solid var(--border-subtle)}
+.byline b{color:var(--ink-primary)}
+.byline span{margin-right:6px}
+.fbtn{display:inline-block;padding:6px 12px;border:1px solid var(--border-moderate);border-radius:6px;color:var(--ink-primary);text-decoration:none;font-weight:500;font-size:13px;background:var(--surface-raised,#fff)}
+.fbtn:hover{border-color:var(--brand-primary);color:var(--brand-primary)}
